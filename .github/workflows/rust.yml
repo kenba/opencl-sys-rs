@@ -22,7 +22,8 @@ jobs:
 
   test:
     name: Tests
-    runs-on: ubuntu-latest
+    # TODO replace apt-key add for ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
     - name: Load OpenCL

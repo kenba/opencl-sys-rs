@@ -1,5 +1,11 @@
 # Releases
 
+## Version 0.6.6 (2026-12-12)
+
+### Changes
+
+* Issue [#5](https://github.com/kenba/opencl-sys-rs/issues/5) Change extension function type definitions.
+
 ## Version 0.6.5 (2026-10-18)
 
 ### Changes

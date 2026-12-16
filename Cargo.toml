@@ -56,6 +56,7 @@ cl_ext_image_requirements_info = []
 cl_khr_command_buffer = []
 cl_khr_command_buffer_multi_device = []
 cl_khr_command_buffer_mutable_dispatch = []
+cl_khr_cooperative_matrix = []
 
 cl_khr_gl_sharing = []
 cl_khr_gl_event = []

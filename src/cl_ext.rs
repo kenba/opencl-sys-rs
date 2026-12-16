@@ -3001,6 +3001,70 @@ unsafe extern "system" {
 pub const CL_UNSIGNED_INT_RAW10_EXT: cl_uint = 0x10E3;
 pub const CL_UNSIGNED_INT_RAW12_EXT: cl_uint = 0x10E4;
 
+// cl_khr_cooperative_matrix
+
+pub const CL_DEVICE_COOPERATIVE_MATRIX_POINTER_ALIGNMENT_KHR: cl_device_info = 0x107A;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_STRIDE_MULTIPLE_KHR: cl_device_info = 0x107B;
+
+pub type cl_device_cooperative_matrix_info_khr = cl_uint;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_DEFAULT_SUB_GROUP_VARIANTS_KHR:
+    cl_device_cooperative_matrix_info_khr = 0x1078;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_SUB_GROUP_VARIANTS_KHR:
+    cl_device_cooperative_matrix_info_khr = 0x1079;
+
+pub type cl_device_cooperative_matrix_component_type_khr = cl_uint;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP16_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 0;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP32_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 1;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP64_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 2;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT8_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 3;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT16_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 4;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT32_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 5;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_SINT64_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 6;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT8_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 7;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT16_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 8;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT32_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 9;
+pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT64_KHR:
+    cl_device_cooperative_matrix_component_type_khr = 10;
+
+pub type clGetDeviceCooperativeMatrixInfoKHR_t = Option<
+    unsafe extern "C" fn(
+        device: cl_device_id,
+        param_name: cl_device_cooperative_matrix_info_khr,
+        input_value_size: usize,
+        input_value: *const c_void,
+        param_value_size: usize,
+        param_value: *mut c_void,
+        param_value_size_ret: *mut usize,
+    ) -> cl_int,
+>;
+pub type clGetDeviceCooperativeMatrixInfoKHR_fn = clGetDeviceCooperativeMatrixInfoKHR_t;
+
+#[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
+#[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(feature = "cl_khr_cooperative_matrix")]
+#[cfg(feature = "static")]
+unsafe extern "system" {
+    pub fn clGetDeviceCooperativeMatrixInfoKHR(
+        device: cl_device_id,
+        param_name: cl_device_cooperative_matrix_info_khr,
+        input_value_size: usize,
+        input_value: *const c_void,
+        param_value_size: usize,
+        param_value: *mut c_void,
+        param_value_size_ret: *mut usize,
+    ) -> cl_int;
+}
+
 // cl_khr_external_memory_android_hardware_buffer (beta)
 
 pub const CL_EXTERNAL_MEMORY_HANDLE_ANDROID_HARDWARE_BUFFER_KHR: cl_uint = 0x2070;

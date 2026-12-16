@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2023 Via Technology Ltd.
+// Copyright (c) 2021-2026 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -60,89 +60,76 @@ pub type ID3D11Buffer_ptr = *mut c_void;
 pub type ID3D11Texture2D_ptr = *mut c_void;
 pub type ID3D11Texture3D_ptr = *mut c_void;
 
-pub type clGetDeviceIDsFromD3D11KHR_t = Option<
-    unsafe extern "C" fn(
-        platform: cl_platform_id,
-        d3d_device_source: cl_d3d11_device_source_khr,
-        d3d_object: *mut c_void,
-        d3d_device_set: cl_d3d11_device_set_khr,
-        num_entries: cl_uint,
-        devices: *mut cl_device_id,
-        num_devices: *mut cl_uint,
-    ) -> cl_int,
->;
-pub type clGetDeviceIDsFromD3D11KHR_fn = clGetDeviceIDsFromD3D11KHR_t;
+pub type clGetDeviceIDsFromD3D11KHR_t = unsafe extern "C" fn(
+    platform: cl_platform_id,
+    d3d_device_source: cl_d3d11_device_source_khr,
+    d3d_object: *mut c_void,
+    d3d_device_set: cl_d3d11_device_set_khr,
+    num_entries: cl_uint,
+    devices: *mut cl_device_id,
+    num_devices: *mut cl_uint,
+) -> cl_int;
+pub type clGetDeviceIDsFromD3D11KHR_fn = Option<clGetDeviceIDsFromD3D11KHR_t>;
 
-pub type clCreateFromD3D11BufferKHR_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        resource: ID3D11Buffer_ptr,
-        errcode_ret: *mut cl_int,
-    ) -> cl_mem,
->;
-pub type clCreateFromD3D11BufferKHR_fn = clCreateFromD3D11BufferKHR_t;
+pub type clCreateFromD3D11BufferKHR_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    resource: ID3D11Buffer_ptr,
+    errcode_ret: *mut cl_int,
+) -> cl_mem;
+pub type clCreateFromD3D11BufferKHR_fn = Option<clCreateFromD3D11BufferKHR_t>;
 
-pub type clCreateFromD3D11Texture2DKHR_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        resource: ID3D11Texture2D_ptr,
-        subresource: cl_uint,
-        errcode_ret: *mut cl_int,
-    ) -> cl_mem,
->;
-pub type clCreateFromD3D11Texture2DKHR_fn = clCreateFromD3D11Texture2DKHR_t;
+pub type clCreateFromD3D11Texture2DKHR_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    resource: ID3D11Texture2D_ptr,
+    subresource: cl_uint,
+    errcode_ret: *mut cl_int,
+) -> cl_mem;
+pub type clCreateFromD3D11Texture2DKHR_fn = Option<clCreateFromD3D11Texture2DKHR_t>;
 
-pub type clCreateFromD3D11Texture3DKHR_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        resource: ID3D11Texture3D_ptr,
-        subresource: cl_uint,
-        errcode_ret: *mut cl_int,
-    ) -> cl_mem,
->;
-pub type clCreateFromD3D11Texture3DKHR_fn = clCreateFromD3D11Texture3DKHR_t;
+pub type clCreateFromD3D11Texture3DKHR_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    resource: ID3D11Texture3D_ptr,
+    subresource: cl_uint,
+    errcode_ret: *mut cl_int,
+) -> cl_mem;
+pub type clCreateFromD3D11Texture3DKHR_fn = Option<clCreateFromD3D11Texture3DKHR_t>;
 
-pub type clEnqueueAcquireD3D11ObjectsKHR_t = Option<
-    unsafe extern "C" fn(
-        command_queue: cl_command_queue,
-        num_objects: cl_uint,
-        mem_objects: *const cl_mem,
-        num_events_in_wait_list: cl_uint,
-        event_wait_list: *const cl_event,
-        event: *mut cl_event,
-    ) -> cl_int,
->;
-pub type clEnqueueAcquireD3D11ObjectsKHR_fn = clEnqueueAcquireD3D11ObjectsKHR_t;
+pub type clEnqueueAcquireD3D11ObjectsKHR_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    num_objects: cl_uint,
+    mem_objects: *const cl_mem,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueAcquireD3D11ObjectsKHR_fn = Option<clEnqueueAcquireD3D11ObjectsKHR_t>;
 
-pub type clEnqueueReleaseD3D11ObjectsKHR_t = Option<
-    unsafe extern "C" fn(
-        command_queue: cl_command_queue,
-        num_objects: cl_uint,
-        mem_objects: *const cl_mem,
-        num_events_in_wait_list: cl_uint,
-        event_wait_list: *const cl_event,
-        event: *mut cl_event,
-    ) -> cl_int,
->;
-pub type clEnqueueReleaseD3D11ObjectsKHR_fn = clEnqueueReleaseD3D11ObjectsKHR_t;
+pub type clEnqueueReleaseD3D11ObjectsKHR_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    num_objects: cl_uint,
+    mem_objects: *const cl_mem,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueReleaseD3D11ObjectsKHR_fn = Option<clEnqueueReleaseD3D11ObjectsKHR_t>;
 
 // when cl_khr_d3d11_sharing is supported
 
-pub type clGetSupportedD3D11TextureFormatsINTEL_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        image_type: cl_mem_object_type,
-        plane: cl_uint,
-        num_entries: cl_uint,
-        d3d11_formats: *mut DXGI_FORMAT,
-        num_surface_formats: *mut cl_uint,
-    ) -> cl_int,
->;
-pub type clGetSupportedD3D11TextureFormatsINTEL_fn = clGetSupportedD3D11TextureFormatsINTEL_t;
+pub type clGetSupportedD3D11TextureFormatsINTEL_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    image_type: cl_mem_object_type,
+    plane: cl_uint,
+    num_entries: cl_uint,
+    d3d11_formats: *mut DXGI_FORMAT,
+    num_surface_formats: *mut cl_uint,
+) -> cl_int;
+pub type clGetSupportedD3D11TextureFormatsINTEL_fn =
+    Option<clGetSupportedD3D11TextureFormatsINTEL_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]

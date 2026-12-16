@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2023 Via Technology Ltd.
+// Copyright (c) 2021-2026 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -75,55 +75,47 @@ pub const CL_IMAGE_DX9_MEDIA_PLANE_KHR: cl_image_info = 0x202A;
 pub const CL_COMMAND_ACQUIRE_DX9_MEDIA_SURFACES_KHR: cl_command_type = 0x202B;
 pub const CL_COMMAND_RELEASE_DX9_MEDIA_SURFACES_KHR: cl_command_type = 0x202C;
 
-pub type clGetDeviceIDsFromDX9MediaAdapterKHR_t = Option<
-    unsafe extern "C" fn(
-        platform: cl_platform_id,
-        num_media_adapters: cl_uint,
-        media_adapter_type: *mut cl_dx9_media_adapter_type_khr,
-        media_adapters: *mut c_void,
-        media_adapter_set: cl_dx9_media_adapter_set_khr,
-        num_entries: cl_uint,
-        devices: *mut cl_device_id,
-        num_devices: *mut cl_uint,
-    ) -> cl_int,
->;
-pub type clGetDeviceIDsFromDX9MediaAdapterKHR_fn = clGetDeviceIDsFromDX9MediaAdapterKHR_t;
+pub type clGetDeviceIDsFromDX9MediaAdapterKHR_t = unsafe extern "C" fn(
+    platform: cl_platform_id,
+    num_media_adapters: cl_uint,
+    media_adapter_type: *mut cl_dx9_media_adapter_type_khr,
+    media_adapters: *mut c_void,
+    media_adapter_set: cl_dx9_media_adapter_set_khr,
+    num_entries: cl_uint,
+    devices: *mut cl_device_id,
+    num_devices: *mut cl_uint,
+) -> cl_int;
+pub type clGetDeviceIDsFromDX9MediaAdapterKHR_fn = Option<clGetDeviceIDsFromDX9MediaAdapterKHR_t>;
 
-pub type clCreateFromDX9MediaSurfaceKHR_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        adapter_type: cl_dx9_media_adapter_type_khr,
-        surface_info: *mut c_void,
-        plane: cl_uint,
-        errcode_ret: *mut cl_int,
-    ) -> cl_mem,
->;
-pub type clCreateFromDX9MediaSurfaceKHR_fn = clCreateFromDX9MediaSurfaceKHR_t;
+pub type clCreateFromDX9MediaSurfaceKHR_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    adapter_type: cl_dx9_media_adapter_type_khr,
+    surface_info: *mut c_void,
+    plane: cl_uint,
+    errcode_ret: *mut cl_int,
+) -> cl_mem;
+pub type clCreateFromDX9MediaSurfaceKHR_fn = Option<clCreateFromDX9MediaSurfaceKHR_t>;
 
-pub type clEnqueueAcquireDX9MediaSurfacesKHR_t = Option<
-    unsafe extern "C" fn(
-        command_queue: cl_command_queue,
-        num_objects: cl_uint,
-        mem_objects: *const cl_mem,
-        num_events_in_wait_list: cl_uint,
-        event_wait_list: *const cl_event,
-        event: *mut cl_event,
-    ) -> cl_int,
->;
-pub type clEnqueueAcquireDX9MediaSurfacesKHR_fn = clEnqueueAcquireDX9MediaSurfacesKHR_t;
+pub type clEnqueueAcquireDX9MediaSurfacesKHR_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    num_objects: cl_uint,
+    mem_objects: *const cl_mem,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueAcquireDX9MediaSurfacesKHR_fn = Option<clEnqueueAcquireDX9MediaSurfacesKHR_t>;
 
-pub type clEnqueueReleaseDX9MediaSurfacesKHR_t = Option<
-    unsafe extern "C" fn(
-        command_queue: cl_command_queue,
-        num_objects: cl_uint,
-        mem_objects: *const cl_mem,
-        num_events_in_wait_list: cl_uint,
-        event_wait_list: *const cl_event,
-        event: *mut cl_event,
-    ) -> cl_int,
->;
-pub type clEnqueueReleaseDX9MediaSurfacesKHR_fn = clEnqueueReleaseDX9MediaSurfacesKHR_t;
+pub type clEnqueueReleaseDX9MediaSurfacesKHR_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    num_objects: cl_uint,
+    mem_objects: *const cl_mem,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueReleaseDX9MediaSurfacesKHR_fn = Option<clEnqueueReleaseDX9MediaSurfacesKHR_t>;
 
 // cl_intel_dx9_media_sharing extension
 
@@ -161,67 +153,58 @@ pub const CL_IMAGE_DX9_PLANE_INTEL: cl_image_info = 0x4075;
 pub const CL_COMMAND_ACQUIRE_DX9_OBJECTS_INTEL: cl_command_type = 0x402A;
 pub const CL_COMMAND_RELEASE_DX9_OBJECTS_INTEL: cl_command_type = 0x402B;
 
-pub type clGetDeviceIDsFromDX9INTEL_t = Option<
-    unsafe extern "C" fn(
-        platform: cl_platform_id,
-        dx9_device_source: cl_dx9_device_source_intel,
-        dx9_object: *mut c_void,
-        dx9_device_set: cl_dx9_device_set_intel,
-        num_entries: cl_uint,
-        devices: *mut cl_device_id,
-        num_devices: *mut cl_uint,
-    ) -> cl_int,
->;
-pub type clGetDeviceIDsFromDX9INTEL_fn = clGetDeviceIDsFromDX9INTEL_t;
+pub type clGetDeviceIDsFromDX9INTEL_t = unsafe extern "C" fn(
+    platform: cl_platform_id,
+    dx9_device_source: cl_dx9_device_source_intel,
+    dx9_object: *mut c_void,
+    dx9_device_set: cl_dx9_device_set_intel,
+    num_entries: cl_uint,
+    devices: *mut cl_device_id,
+    num_devices: *mut cl_uint,
+) -> cl_int;
+pub type clGetDeviceIDsFromDX9INTEL_fn = Option<clGetDeviceIDsFromDX9INTEL_t>;
 
-pub type clCreateFromDX9MediaSurfaceINTEL_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        resource: IDirect3DSurface9_ptr,
-        shared_handle: HANDLE,
-        plane: cl_uint,
-        errcode_ret: *mut cl_int,
-    ) -> cl_mem,
->;
-pub type clCreateFromDX9MediaSurfaceINTEL_fn = clCreateFromDX9MediaSurfaceINTEL_t;
+pub type clCreateFromDX9MediaSurfaceINTEL_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    resource: IDirect3DSurface9_ptr,
+    shared_handle: HANDLE,
+    plane: cl_uint,
+    errcode_ret: *mut cl_int,
+) -> cl_mem;
+pub type clCreateFromDX9MediaSurfaceINTEL_fn = Option<clCreateFromDX9MediaSurfaceINTEL_t>;
 
-pub type clEnqueueAcquireDX9ObjectsINTEL_t = Option<
-    unsafe extern "C" fn(
-        command_queue: cl_command_queue,
-        num_objects: cl_uint,
-        mem_objects: *const cl_mem,
-        num_events_in_wait_list: cl_uint,
-        event_wait_list: *const cl_event,
-        event: *mut cl_event,
-    ) -> cl_int,
->;
-pub type clEnqueueAcquireDX9ObjectsINTEL_fn = clEnqueueAcquireDX9ObjectsINTEL_t;
+pub type clEnqueueAcquireDX9ObjectsINTEL_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    num_objects: cl_uint,
+    mem_objects: *const cl_mem,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueAcquireDX9ObjectsINTEL_fn = Option<clEnqueueAcquireDX9ObjectsINTEL_t>;
 
-pub type clEnqueueReleaseDX9ObjectsINTEL_t = Option<
-    unsafe extern "C" fn(
-        command_queue: cl_command_queue,
-        num_objects: cl_uint,
-        mem_objects: *const cl_mem,
-        num_events_in_wait_list: cl_uint,
-        event_wait_list: *const cl_event,
-        event: *mut cl_event,
-    ) -> cl_int,
->;
-pub type clEnqueueReleaseDX9ObjectsINTEL_fn = clEnqueueReleaseDX9ObjectsINTEL_t;
+pub type clEnqueueReleaseDX9ObjectsINTEL_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    num_objects: cl_uint,
+    mem_objects: *const cl_mem,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueReleaseDX9ObjectsINTEL_fn = Option<clEnqueueReleaseDX9ObjectsINTEL_t>;
 
-pub type clGetSupportedDX9MediaSurfaceFormatsINTEL_t = Option<
-    unsafe extern "C" fn(
-        context: cl_context,
-        flags: cl_mem_flags,
-        image_type: cl_mem_object_type,
-        plane: cl_uint,
-        num_entries: cl_uint,
-        dx9_formats: *mut D3DFORMAT,
-        num_surface_formats: *mut cl_uint,
-    ) -> cl_int,
->;
-pub type clGetSupportedDX9MediaSurfaceFormatsINTEL_fn = clGetSupportedDX9MediaSurfaceFormatsINTEL_t;
+pub type clGetSupportedDX9MediaSurfaceFormatsINTEL_t = unsafe extern "C" fn(
+    context: cl_context,
+    flags: cl_mem_flags,
+    image_type: cl_mem_object_type,
+    plane: cl_uint,
+    num_entries: cl_uint,
+    dx9_formats: *mut D3DFORMAT,
+    num_surface_formats: *mut cl_uint,
+) -> cl_int;
+pub type clGetSupportedDX9MediaSurfaceFormatsINTEL_fn =
+    Option<clGetSupportedDX9MediaSurfaceFormatsINTEL_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]

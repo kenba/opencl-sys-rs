@@ -1777,31 +1777,6 @@ pub type cl_import_properties_arm = intptr_t;
 /// Default and valid properties name for `cl_arm_import_memory`
 pub const CL_IMPORT_TYPE_ARM: cl_import_properties_arm = 0x40B2;
 
-/// Host process memory type default value for `CL_IMPORT_TYPE_ARM` property
-pub const CL_IMPORT_TYPE_HOST_ARM: cl_import_properties_arm = 0x40B3;
-
-/// DMA BUF memory type value for `CL_IMPORT_TYPE_ARM` property
-pub const CL_IMPORT_TYPE_DMA_BUF_ARM: cl_import_properties_arm = 0x40B4;
-
-/// Protected memory property
-pub const CL_IMPORT_TYPE_PROTECTED_ARM: cl_import_properties_arm = 0x40B5;
-
-/// Android hardware buffer type value for `CL_IMPORT_TYPE_ARM` property
-pub const CL_IMPORT_TYPE_ANDROID_HARDWARE_BUFFER_ARM: cl_import_properties_arm = 0x41E2;
-
-/// Data consistency with host property
-pub const CL_IMPORT_DMA_BUF_DATA_CONSISTENCY_WITH_HOST_ARM: cl_import_properties_arm = 0x41E3;
-
-/// Index of plane in a multiplanar hardware buffer
-pub const CL_IMPORT_ANDROID_HARDWARE_BUFFER_PLANE_INDEX_ARM: cl_import_properties_arm = 0x41EF;
-
-/// Index of layer in a multilayer hardware buffer
-pub const CL_IMPORT_ANDROID_HARDWARE_BUFFER_LAYER_INDEX_ARM: cl_import_properties_arm = 0x41F0;
-
-/// Import memory size value to indicate a size for the whole buffer.
-pub const CL_IMPORT_MEMORY_WHOLE_ALLOCATION_ARM: cl_import_properties_arm =
-    cl_import_properties_arm::MAX;
-
 /* This extension adds a new function that allows for direct memory import into
  * OpenCL via the clImportMemoryARM function.
  *
@@ -2049,11 +2024,6 @@ unsafe extern "system" {
         param_value: *const c_void,
     ) -> cl_int;
 }
-
-// cl_arm_get_core_id extension
-// #ifdef CL_VERSION_1_2
-pub const CL_DEVICE_COMPUTE_UNITS_BITFIELD_ARM: cl_device_info = 0x40BF;
-// #endif
 
 // cl_arm_job_slot_selection
 // cl_device_info
@@ -3317,6 +3287,68 @@ pub const CL_UNORM_INT14X2_EXT: cl_channel_type = 0x10EA;
 // cl_ext_immutable_memory_objects
 
 pub const CL_MEM_IMMUTABLE_EXT: cl_mem_flags = 1 << 6;
+
+// cl_arm_core_id
+
+pub const CL_DEVICE_COMPUTE_UNITS_BITFIELD_ARM: cl_device_info = 0x40BF;
+
+// cl_arm_import_memory_android_hardware_buffer
+
+/// Android hardware buffer type value for `CL_IMPORT_TYPE_ARM` property
+pub const CL_IMPORT_TYPE_ANDROID_HARDWARE_BUFFER_ARM: cl_import_properties_arm = 0x41E2;
+
+/// Index of plane in a multiplanar hardware buffer
+pub const CL_IMPORT_ANDROID_HARDWARE_BUFFER_PLANE_INDEX_ARM: cl_import_properties_arm = 0x41EF;
+
+/// Index of layer in a multilayer hardware buffer
+pub const CL_IMPORT_ANDROID_HARDWARE_BUFFER_LAYER_INDEX_ARM: cl_import_properties_arm = 0x41F0;
+
+/// Import memory size value to indicate a size for the whole buffer.
+pub const CL_IMPORT_MEMORY_WHOLE_ALLOCATION_ARM: cl_import_properties_arm =
+    cl_import_properties_arm::MAX;
+
+// cl_arm_import_memory_dma_buf
+
+/// DMA BUF memory type value for `CL_IMPORT_TYPE_ARM` property
+pub const CL_IMPORT_TYPE_DMA_BUF_ARM: cl_import_properties_arm = 0x40B4;
+
+/// Data consistency with host property
+pub const CL_IMPORT_DMA_BUF_DATA_CONSISTENCY_WITH_HOST_ARM: cl_import_properties_arm = 0x41E3;
+
+// cl_arm_import_memory_host
+
+/// Host process memory type default value for `CL_IMPORT_TYPE_ARM` property
+pub const CL_IMPORT_TYPE_HOST_ARM: cl_import_properties_arm = 0x40B3;
+
+// cl_arm_import_memory_protected
+
+/// Protected memory property
+pub const CL_IMPORT_TYPE_PROTECTED_ARM: cl_import_properties_arm = 0x40B5;
+
+// cl_arm_memory_controls
+
+pub type cl_device_memory_controls_capabilities_arm = cl_bitfield;
+pub type cl_mem_coherency_flags_arm = cl_bitfield;
+pub type cl_kernel_exec_info_local_memory_backing_arm = cl_uint;
+
+pub const CL_DEVICE_MEMORY_CONTROLS_CAPABILITIES_ARM: cl_device_info = 0x41F5;
+
+pub const CL_DEVICE_MEMORY_CONTROLS_COHERENCY_ARM: cl_device_memory_controls_capabilities_arm =
+    1 << 0;
+pub const CL_DEVICE_MEMORY_CONTROLS_LOCAL_MEMORY_ARM: cl_device_memory_controls_capabilities_arm =
+    1 << 1;
+
+pub const CL_MEM_COHERENCY_ARM: cl_mem_properties = 0x41F6;
+
+pub const CL_MEM_COHERENCY_INNER_SHAREABLE_ARM: cl_mem_coherency_flags_arm = 1 << 0;
+pub const CL_MEM_COHERENCY_OUTER_SHAREABLE_ARM: cl_mem_coherency_flags_arm = 1 << 1;
+
+pub const CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_ARM: cl_kernel_exec_info = 0x41F7;
+pub const CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_HASHING_ARM: cl_kernel_exec_info = 0x41F8;
+
+pub const CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_GLOBAL_ARM: cl_kernel_exec_info = 1;
+pub const CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_COMPUTE_UNIT_ARM: cl_kernel_exec_info = 2;
+pub const CL_KERNEL_EXEC_INFO_LOCAL_MEMORY_BACKING_AUTO_ARM: cl_kernel_exec_info = 3;
 
 // cl_img_cancel_command
 

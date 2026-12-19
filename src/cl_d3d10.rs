@@ -26,6 +26,11 @@ use super::cl::{
 use super::cl_platform::{DXGI_FORMAT, cl_int, cl_uint};
 use libc::c_void;
 
+// extension names
+pub const CL_KHR_D3D10_SHARING_EXTENSION_NAME: &str = "cl_khr_d3d10_sharing";
+pub const CL_INTEL_SHARING_FORMAT_QUERY_D3D10_EXTENSION_NAME: &str =
+    "cl_intel_sharing_format_query_d3d10";
+
 // cl_khr_d3d10_sharing
 
 pub type cl_d3d10_device_source_khr = cl_uint;

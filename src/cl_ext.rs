@@ -31,6 +31,213 @@ use super::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 #[allow(unused_imports)]
 use libc::{c_char, c_int, c_void, intptr_t, size_t};
 
+// extension names
+pub const CL_KHR_COMMAND_BUFFER_EXTENSION_NAME: &str = "cl_khr_command_buffer";
+pub const CL_KHR_COMMAND_BUFFER_MULTI_DEVICE_EXTENSION_NAME: &str =
+    "cl_khr_command_buffer_multi_device";
+pub const CL_KHR_COMMAND_BUFFER_MUTABLE_DISPATCH_EXTENSION_NAME: &str =
+    "cl_khr_command_buffer_mutable_dispatch";
+
+pub const CL_KHR_FP64_EXTENSION_NAME: &str = "cl_khr_fp64";
+pub const CL_KHR_FP16_EXTENSION_NAME: &str = "cl_khr_fp16";
+pub const CL_APPLE_SETMEMOBJECTDESTRUCTOR_EXTENSION_NAME: &str = "cl_APPLE_SetMemObjectDestructor";
+pub const CL_APPLE_CONTEXTLOGGINGFUNCTIONS_EXTENSION_NAME: &str =
+    "cl_APPLE_ContextLoggingFunctions";
+
+pub const CL_KHR_ICD_EXTENSION_NAME: &str = "cl_khr_icd";
+pub const CL_KHR_ICD_UNLOADABLE_EXTENSION_NAME: &str = "cl_khr_icd_unloadable";
+pub const CL_KHR_IL_PROGRAM_EXTENSION_NAME: &str = "cl_khr_il_program";
+pub const CL_KHR_IMAGE2D_FROM_BUFFER_EXTENSION_NAME: &str = "cl_khr_image2d_from_buffer";
+pub const CL_KHR_INITIALIZE_MEMORY_EXTENSION_NAME: &str = "cl_khr_initialize_memory";
+pub const CL_KHR_TERMINATE_CONTEXT_EXTENSION_NAME: &str = "cl_khr_terminate_context";
+
+pub const CL_KHR_SPIR_EXTENSION_NAME: &str = "cl_khr_spir";
+pub const CL_KHR_CREATE_COMMAND_QUEUE_EXTENSION_NAME: &str = "cl_khr_create_command_queue";
+pub const CL_NV_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_nv_device_attribute_query";
+pub const CL_AMD_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_amd_device_attribute_query";
+pub const CL_ARM_PRINTF_EXTENSION_NAME: &str = "cl_arm_printf";
+pub const CL_EXT_DEVICE_FISSION_EXTENSION_NAME: &str = "cl_ext_device_fission";
+pub const CL_EXT_MIGRATE_MEMOBJECT_EXTENSION_NAME: &str = "cl_ext_migrate_memobject";
+pub const CL_EXT_CXX_FOR_OPENCL_EXTENSION_NAME: &str = "cl_ext_cxx_for_opencl";
+
+pub const CL_QCOM_EXT_HOST_PTR_EXTENSION_NAME: &str = "cl_qcom_ext_host_ptr";
+pub const CL_QCOM_EXT_HOST_PTR_IOCOHERENT_EXTENSION_NAME: &str = "cl_qcom_ext_host_ptr_iocoherent";
+pub const CL_QCOM_ION_HOST_PTR_EXTENSION_NAME: &str = "cl_qcom_ion_host_ptr";
+pub const CL_QCOM_ANDROID_NATIVE_BUFFER_HOST_PTR_EXTENSION_NAME: &str =
+    "cl_qcom_android_native_buffer_host_ptr";
+
+pub const CL_IMG_YUV_IMAGE_EXTENSION_NAME: &str = "cl_img_yuv_image";
+pub const CL_IMG_CACHED_ALLOCATIONS_EXTENSION_NAME: &str = "cl_img_cached_allocations";
+pub const CL_IMG_USE_GRALLOC_PTR_EXTENSION_NAME: &str = "cl_img_use_gralloc_ptr";
+pub const CL_IMG_GENERATE_MIPMAP_EXTENSION_NAME: &str = "cl_img_generate_mipmap";
+pub const CL_IMG_MEM_PROPERTIES_EXTENSION_NAME: &str = "cl_img_mem_properties";
+
+pub const CL_KHR_SUBGROUPS_EXTENSION_NAME: &str = "cl_khr_subgroups";
+pub const CL_KHR_MIPMAP_IMAGE_EXTENSION_NAME: &str = "cl_khr_mipmap_image";
+pub const CL_KHR_PRIORITY_HINTS_EXTENSION_NAME: &str = "cl_khr_priority_hints";
+pub const CL_KHR_THROTTLE_HINTS_EXTENSION_NAME: &str = "cl_khr_throttle_hints";
+pub const CL_KHR_SUBGROUP_NAMED_BARRIER_EXTENSION_NAME: &str = "cl_khr_subgroup_named_barrier";
+pub const CL_KHR_EXTENDED_VERSIONING_EXTENSION_NAME: &str = "cl_khr_extended_versioning";
+
+pub const CL_KHR_DEVICE_UUID_EXTENSION_NAME: &str = "cl_khr_device_uuid";
+pub const CL_KHR_PCI_BUS_INFO_EXTENSION_NAME: &str = "cl_khr_pci_bus_info";
+pub const CL_KHR_SUGGESTED_LOCAL_WORK_SIZE_EXTENSION_NAME: &str =
+    "cl_khr_suggested_local_work_size";
+pub const CL_KHR_INTEGER_DOT_PRODUCT_EXTENSION_NAME: &str = "cl_khr_integer_dot_product";
+
+pub const CL_KHR_EXTERNAL_MEMORY_EXTENSION_NAME: &str = "cl_khr_external_memory";
+pub const CL_KHR_EXTERNAL_MEMORY_DMA_BUF_EXTENSION_NAME: &str = "cl_khr_external_memory_dma_buf";
+pub const CL_KHR_EXTERNAL_MEMORY_OPAQUE_FD_EXTENSION_NAME: &str =
+    "cl_khr_external_memory_opaque_fd";
+pub const CL_KHR_EXTERNAL_MEMORY_WIN32_EXTENSION_NAME: &str = "cl_khr_external_memory_win32";
+
+pub const CL_KHR_EXTERNAL_SEMAPHORE_EXTENSION_NAME: &str = "cl_khr_external_semaphore";
+pub const CL_KHR_EXTERNAL_SEMAPHORE_DX_FENCE_EXTENSION_NAME: &str =
+    "cl_khr_external_semaphore_dx_fence";
+pub const CL_KHR_EXTERNAL_SEMAPHORE_OPAQUE_FD_EXTENSION_NAME: &str =
+    "cl_khr_external_semaphore_opaque_fd";
+pub const CL_KHR_EXTERNAL_SEMAPHORE_SYNC_FD_EXTENSION_NAME: &str =
+    "cl_khr_external_semaphore_sync_fd";
+pub const CL_KHR_EXTERNAL_SEMAPHORE_WIN32_EXTENSION_NAME: &str = "cl_khr_external_semaphore_win32";
+pub const CL_KHR_SEMAPHORE_EXTENSION_NAME: &str = "cl_khr_semaphore";
+
+pub const CL_ARM_IMPORT_MEMORY_EXTENSION_NAME: &str = "cl_arm_import_memory";
+pub const CL_ARM_SHARED_VIRTUAL_MEMORY_EXTENSION_NAME: &str = "cl_arm_shared_virtual_memory";
+pub const CL_ARM_JOB_SLOT_SELECTION_EXTENSION_NAME: &str = "cl_arm_job_slot_selection";
+pub const CL_ARM_SCHEDULING_CONTROLS_EXTENSION_NAME: &str = "cl_arm_scheduling_controls";
+pub const CL_ARM_CONTROLLED_KERNEL_TERMINATION_EXTENSION_NAME: &str =
+    "cl_arm_controlled_kernel_termination";
+pub const CL_ARM_PROTECTED_MEMORY_ALLOCATION_EXTENSION_NAME: &str =
+    "cl_arm_protected_memory_allocation";
+
+pub const CL_INTEL_EXEC_BY_LOCAL_THREAD_EXTENSION_NAME: &str = "cl_intel_exec_by_local_thread";
+pub const CL_INTEL_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_intel_device_attribute_query";
+pub const CL_INTEL_DEVICE_PARTITION_BY_NAMES_EXTENSION_NAME: &str =
+    "cl_intel_device_partition_by_names";
+pub const CL_INTEL_ACCELERATOR_EXTENSION_NAME: &str = "cl_intel_accelerator";
+pub const CL_INTEL_MOTION_ESTIMATION_EXTENSION_NAME: &str = "cl_intel_motion_estimation";
+pub const CL_INTEL_ADVANCED_MOTION_ESTIMATION_EXTENSION_NAME: &str =
+    "cl_intel_advanced_motion_estimation";
+
+pub const CL_INTEL_SIMULTANEOUS_SHARING_EXTENSION_NAME: &str = "cl_intel_simultaneous_sharing";
+pub const CL_INTEL_EGL_IMAGE_YUV_EXTENSION_NAME: &str = "cl_intel_egl_image_yuv";
+pub const CL_INTEL_PACKED_YUV_EXTENSION_NAME: &str = "cl_intel_packed_yuv";
+pub const CL_INTEL_REQUIRED_SUBGROUP_SIZE_EXTENSION_NAME: &str = "cl_intel_required_subgroup_size";
+pub const CL_INTEL_DRIVER_DIAGNOSTICS_EXTENSION_NAME: &str = "cl_intel_driver_diagnostics";
+pub const CL_INTEL_PLANAR_YUV_EXTENSION_NAME: &str = "cl_intel_planar_yuv";
+pub const CL_INTEL_DEVICE_SIDE_AVC_MOTION_ESTIMATION_EXTENSION_NAME: &str =
+    "cl_intel_device_side_avc_motion_estimation";
+pub const CL_INTEL_UNIFIED_SHARED_MEMORY_EXTENSION_NAME: &str = "cl_intel_unified_shared_memory";
+pub const CL_INTEL_MEM_ALLOC_BUFFER_LOCATION_EXTENSION_NAME: &str =
+    "cl_intel_mem_alloc_buffer_location";
+pub const CL_INTEL_CREATE_BUFFER_WITH_PROPERTIES_EXTENSION_NAME: &str =
+    "cl_intel_create_buffer_with_properties";
+pub const CL_INTEL_PROGRAM_SCOPE_HOST_PIPE_EXTENSION_NAME: &str =
+    "cl_intel_program_scope_host_pipe";
+
+pub const CL_INTEL_MEM_CHANNEL_PROPERTY_EXTENSION_NAME: &str = "cl_intel_mem_channel_property";
+pub const CL_INTEL_MEM_FORCE_HOST_MEMORY_EXTENSION_NAME: &str = "cl_intel_mem_force_host_memory";
+pub const CL_INTEL_COMMAND_QUEUE_FAMILIES_EXTENSION_NAME: &str = "cl_intel_command_queue_families";
+pub const CL_INTEL_QUEUE_NO_SYNC_OPERATIONS_EXTENSION_NAME: &str =
+    "cl_intel_queue_no_sync_operations";
+pub const CL_INTEL_SHARING_FORMAT_QUERY_EXTENSION_NAME: &str = "cl_intel_sharing_format_query";
+
+pub const CL_EXT_IMAGE_REQUIREMENTS_INFO_EXTENSION_NAME: &str = "cl_ext_image_requirements_info";
+pub const CL_EXT_IMAGE_FROM_BUFFER_EXTENSION_NAME: &str = "cl_ext_image_from_buffer";
+pub const CL_LOADER_INFO_EXTENSION_NAME: &str = "cl_loader_info";
+pub const CL_KHR_DEPTH_IMAGES_EXTENSION_NAME: &str = "cl_khr_depth_images";
+pub const CL_EXT_FLOAT_ATOMICS_EXTENSION_NAME: &str = "cl_ext_float_atomics";
+pub const CL_INTEL_CREATE_MEM_OBJECT_PROPERTIES_EXTENSION_NAME: &str =
+    "cl_intel_create_mem_object_properties";
+
+pub const CL_POCL_CONTENT_SIZE_EXTENSION_NAME: &str = "cl_pocl_content_size";
+pub const CL_EXT_IMAGE_RAW10_RAW12_EXTENSION_NAME: &str = "cl_ext_image_raw10_raw12";
+pub const CL_KHR_3D_IMAGE_WRITES_EXTENSION_NAME: &str = "cl_khr_3d_image_writes";
+pub const CL_KHR_ASYNC_WORK_GROUP_COPY_FENCE_EXTENSION_NAME: &str =
+    "cl_khr_async_work_group_copy_fence";
+pub const CL_KHR_BYTE_ADDRESSABLE_STORE_EXTENSION_NAME: &str = "cl_khr_byte_addressable_store";
+pub const CL_KHR_COOPERATIVE_MATRIX_EXTENSION_NAME: &str = "cl_khr_cooperative_matrix";
+pub const CL_KHR_DEVICE_ENQUEUE_LOCAL_ARG_TYPES_EXTENSION_NAME: &str =
+    "cl_khr_device_enqueue_local_arg_types";
+pub const CL_KHR_EXPECT_ASSUME_EXTENSION_NAME: &str = "cl_khr_expect_assume";
+pub const CL_KHR_EXTENDED_ASYNC_COPIES_EXTENSION_NAME: &str = "cl_khr_extended_async_copies";
+pub const CL_KHR_EXTENDED_BIT_OPS_EXTENSION_NAME: &str = "cl_khr_extended_bit_ops";
+pub const CL_KHR_EXTERNAL_MEMORY_ANDROID_HARDWARE_BUFFER_EXTENSION_NAME: &str =
+    "cl_khr_external_memory_android_hardware_buffer";
+
+pub const CL_KHR_GLOBAL_INT32_BASE_ATOMICS_EXTENSION_NAME: &str =
+    "cl_khr_global_int32_base_atomics";
+pub const CL_KHR_GLOBAL_INT32_EXTENDED_ATOMICS_EXTENSION_NAME: &str =
+    "cl_khr_global_int32_extended_atomics";
+pub const CL_KHR_INT64_BASE_ATOMICS_EXTENSION_NAME: &str = "cl_khr_int64_base_atomics";
+pub const CL_KHR_INT64_EXTENDED_ATOMICS_EXTENSION_NAME: &str = "cl_khr_int64_extended_atomics";
+
+pub const CL_KHR_KERNEL_CLOCK_EXTENSION_NAME: &str = "cl_khr_kernel_clock";
+pub const CL_KHR_LOCAL_INT32_BASE_ATOMICS_EXTENSION_NAME: &str = "cl_khr_local_int32_base_atomics";
+pub const CL_KHR_LOCAL_INT32_EXTENDED_ATOMICS_EXTENSION_NAME: &str =
+    "cl_khr_local_int32_extended_atomics";
+pub const CL_KHR_MIPMAP_IMAGE_WRITES_EXTENSION_NAME: &str = "cl_khr_mipmap_image_writes";
+pub const CL_KHR_SELECT_FPROUNDING_MODE_EXTENSION_NAME: &str = "cl_khr_select_fprounding_mode";
+
+pub const CL_KHR_SPIRV_EXTENDED_DEBUG_INFO_EXTENSION_NAME: &str =
+    "cl_khr_spirv_extended_debug_info";
+pub const CL_KHR_SPIRV_LINKONCE_ODR_EXTENSION_NAME: &str = "cl_khr_spirv_linkonce_odr";
+pub const CL_KHR_SPIRV_NO_INTEGER_WRAP_DECORATION_EXTENSION_NAME: &str =
+    "cl_khr_spirv_no_integer_wrap_decoration";
+pub const CL_KHR_SPIRV_QUERIES_EXTENSION_NAME: &str = "cl_khr_spirv_queries";
+pub const CL_KHR_SRGB_IMAGE_WRITES_EXTENSION_NAME: &str = "cl_khr_srgb_image_writes";
+
+pub const CL_KHR_SUBGROUP_BALLOT_EXTENSION_NAME: &str = "cl_khr_subgroup_ballot";
+pub const CL_KHR_SUBGROUP_CLUSTERED_REDUCE_EXTENSION_NAME: &str =
+    "cl_khr_subgroup_clustered_reduce";
+pub const CL_KHR_SUBGROUP_EXTENDED_TYPES_EXTENSION_NAME: &str = "cl_khr_subgroup_extended_types";
+pub const CL_KHR_SUBGROUP_NON_UNIFORM_ARITHMETIC_EXTENSION_NAME: &str =
+    "cl_khr_subgroup_non_uniform_arithmetic";
+pub const CL_KHR_SUBGROUP_NON_UNIFORM_VOTE_EXTENSION_NAME: &str =
+    "cl_khr_subgroup_non_uniform_vote";
+pub const CL_KHR_SUBGROUP_ROTATE_EXTENSION_NAME: &str = "cl_khr_subgroup_rotate";
+pub const CL_KHR_SUBGROUP_SHUFFLE_EXTENSION_NAME: &str = "cl_khr_subgroup_shuffle";
+pub const CL_KHR_SUBGROUP_SHUFFLE_RELATIVE_EXTENSION_NAME: &str =
+    "cl_khr_subgroup_shuffle_relative";
+
+pub const CL_KHR_UNIFIED_SVM_EXTENSION_NAME: &str = "cl_khr_unified_svm";
+pub const CL_KHR_WORK_GROUP_UNIFORM_ARITHMETIC_EXTENSION_NAME: &str =
+    "cl_khr_work_group_uniform_arithmetic";
+pub const CL_EXT_BUFFER_DEVICE_ADDRESS_EXTENSION_NAME: &str = "cl_ext_buffer_device_address";
+pub const CL_EXT_IMAGE_UNORM_INT_2_101010_EXTENSION_NAME: &str = "cl_ext_image_unorm_int_2_101010";
+pub const CL_EXT_IMAGE_UNSIGNED_10X6_12X4_14X2_EXTENSION_NAME: &str =
+    "cl_ext_image_unsigned_10x6_12x4_14x2";
+pub const CL_EXT_IMMUTABLE_MEMORY_OBJECTS_EXTENSION_NAME: &str = "cl_ext_immutable_memory_objects";
+
+pub const CL_ARM_CORE_ID_EXTENSION_NAME: &str = "cl_arm_core_id";
+pub const CL_ARM_IMPORT_MEMORY_ANDROID_HARDWARE_BUFFER_EXTENSION_NAME: &str =
+    "cl_arm_import_memory_android_hardware_buffer";
+pub const CL_ARM_IMPORT_MEMORY_DMA_BUF_EXTENSION_NAME: &str = "cl_arm_import_memory_dma_buf";
+pub const CL_ARM_IMPORT_MEMORY_HOST_EXTENSION_NAME: &str = "cl_arm_import_memory_host";
+pub const CL_ARM_IMPORT_MEMORY_PROTECTED_EXTENSION_NAME: &str = "cl_arm_import_memory_protected";
+pub const CL_ARM_INTEGER_DOT_PRODUCT_ACCUMULATE_INT16_EXTENSION_NAME: &str =
+    "cl_arm_integer_dot_product_accumulate_int16";
+pub const CL_ARM_INTEGER_DOT_PRODUCT_ACCUMULATE_INT8_EXTENSION_NAME: &str =
+    "cl_arm_integer_dot_product_accumulate_int8";
+pub const CL_ARM_INTEGER_DOT_PRODUCT_ACCUMULATE_SATURATE_INT8_EXTENSION_NAME: &str =
+    "cl_arm_integer_dot_product_accumulate_saturate_int8";
+pub const CL_ARM_INTEGER_DOT_PRODUCT_INT8_EXTENSION_NAME: &str = "cl_arm_integer_dot_product_int8";
+pub const CL_ARM_MEMORY_CONTROLS_EXTENSION_NAME: &str = "cl_arm_memory_controls";
+pub const CL_ARM_NON_UNIFORM_WORK_GROUP_SIZE_EXTENSION_NAME: &str =
+    "cl_arm_non_uniform_work_group_size";
+
+pub const CL_IMG_CANCEL_COMMAND_EXTENSION_NAME: &str = "cl_img_cancel_command";
+pub const CL_IMG_EXTERNAL_SEMAPHORE_FAST_PATH_EXTENSION_NAME: &str =
+    "cl_img_external_semaphore_fast_path";
+pub const CL_IMG_SAFETY_MECHANISMS_EXTENSION_NAME: &str = "cl_img_safety_mechanisms";
+pub const CL_IMG_SCHEDULING_CONTROLS_EXTENSION_NAME: &str = "cl_img_scheduling_controls";
+pub const CL_IMG_UNIFIED_SVM_EXTERNAL_MEMORY_DMA_BUF_EXTENSION_NAME: &str =
+    "cl_img_unified_svm_external_memory_dma_buf";
+pub const CL_INTEL_KERNEL_ALLOCATIONS_INFO_EXTENSION_NAME: &str =
+    "cl_intel_kernel_allocations_info";
+pub const CL_INTEL_LEVEL_ZERO_INTEROP_EXTENSION_NAME: &str = "cl_intel_level_zero_interop";
+pub const CL_QCOM_PERF_HINT_EXTENSION_NAME: &str = "cl_qcom_perf_hint";
+
 // cl_khr_command_buffer
 
 pub type cl_platform_command_buffer_capabilities_khr = cl_bitfield;

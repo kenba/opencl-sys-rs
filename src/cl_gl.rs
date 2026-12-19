@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2023 Via Technology Ltd.
+// Copyright (c) 2022-2026 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,6 +24,13 @@ use super::cl::{
 use libc::{c_void, size_t};
 
 use super::cl_platform::{cl_int, cl_uint};
+
+// extension names
+pub const CL_KHR_GL_SHARING_EXTENSION_NAME: &str = "cl_khr_gl_sharing";
+pub const CL_KHR_GL_EVENT_EXTENSION_NAME: &str = "cl_khr_gl_event";
+pub const CL_KHR_GL_DEPTH_IMAGES_EXTENSION_NAME: &str = "cl_khr_gl_depth_images";
+pub const CL_INTEL_SHARING_FORMAT_QUERY_GL_EXTENSION_NAME: &str =
+    "cl_intel_sharing_format_query_gl";
 
 pub type cl_gl_object_type = cl_uint;
 pub type cl_gl_texture_info = cl_uint;

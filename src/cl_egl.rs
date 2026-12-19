@@ -22,6 +22,10 @@ use super::cl::{cl_command_queue, cl_command_type, cl_context, cl_event, cl_mem,
 use super::cl_platform::{cl_int, cl_uint};
 use libc::{c_void, intptr_t};
 
+// extension names
+pub const CL_KHR_EGL_IMAGE_EXTENSION_NAME: &str = "cl_khr_egl_image";
+pub const CL_KHR_EGL_EVENT_EXTENSION_NAME: &str = "cl_khr_egl_event";
+
 // Command type for events created with clEnqueueAcquireEGLObjectsKHR
 pub const CL_COMMAND_ACQUIRE_EGL_OBJECTS_KHR: cl_command_type = 0x202D;
 pub const CL_COMMAND_RELEASE_EGL_OBJECTS_KHR: cl_command_type = 0x202E;

@@ -26,6 +26,12 @@ pub use super::cl::{
 use super::cl_platform::{cl_int, cl_uint};
 use libc::c_void;
 
+// extension names
+pub const CL_KHR_DX9_MEDIA_SHARING_EXTENSION_NAME: &str = "cl_khr_dx9_media_sharing";
+pub const CL_INTEL_DX9_MEDIA_SHARING_EXTENSION_NAME: &str = "cl_intel_dx9_media_sharing";
+pub const CL_INTEL_SHARING_FORMAT_QUERY_DX9_EXTENSION_NAME: &str =
+    "cl_intel_sharing_format_query_dx9";
+
 // cl_khr_dx9_media_sharing
 
 pub type cl_dx9_media_adapter_type_khr = cl_uint;

@@ -1,4 +1,4 @@
-// Copyright (c) 2023 Via Technology Ltd.
+// Copyright (c) 2023-2026 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -20,6 +20,9 @@ pub use super::cl::cl_properties;
 pub use super::cl_icd::cl_icd_dispatch;
 use super::cl_platform::{cl_int, cl_uint};
 use libc::{c_void, size_t};
+
+// extension names
+pub const CL_LOADER_LAYERS_EXTENSION_NAME: &str = "cl_loader_layers";
 
 // cl_loader_layers
 pub type cl_layer_info = cl_uint;

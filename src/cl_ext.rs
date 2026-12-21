@@ -19,12 +19,14 @@
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
 pub use super::cl::{
-    cl_bitfield, cl_bool, cl_channel_type, cl_command_queue, cl_command_queue_properties,
-    cl_command_type, cl_context, cl_context_info, cl_device_id, cl_device_info, cl_event,
-    cl_event_info, cl_image_desc, cl_image_format, cl_kernel, cl_kernel_exec_info, cl_kernel_info,
-    cl_kernel_sub_group_info, cl_map_flags, cl_mem, cl_mem_flags, cl_mem_info,
+    cl_bitfield, cl_bool, cl_channel_order, cl_channel_type, cl_command_queue,
+    cl_command_queue_properties, cl_command_type, cl_context, cl_context_info,
+    cl_context_properties, cl_device_id, cl_device_info, cl_event, cl_event_info, cl_image_desc,
+    cl_image_format, cl_kernel, cl_kernel_exec_info, cl_kernel_info, cl_kernel_sub_group_info,
+    cl_kernel_work_group_info, cl_map_flags, cl_mem, cl_mem_flags, cl_mem_info,
     cl_mem_migration_flags, cl_mem_properties, cl_platform_id, cl_platform_info, cl_program,
-    cl_program_info, cl_properties, cl_queue_properties, cl_sampler_properties,
+    cl_program_binary_type, cl_program_info, cl_properties, cl_queue_properties,
+    cl_sampler_properties,
 };
 use super::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 
@@ -54,7 +56,7 @@ pub const CL_KHR_TERMINATE_CONTEXT_EXTENSION_NAME: &str = "cl_khr_terminate_cont
 pub const CL_KHR_SPIR_EXTENSION_NAME: &str = "cl_khr_spir";
 pub const CL_KHR_CREATE_COMMAND_QUEUE_EXTENSION_NAME: &str = "cl_khr_create_command_queue";
 pub const CL_NV_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_nv_device_attribute_query";
-pub const CL_AMD_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_amd_device_attribute_query";
+pub const CL_AMD_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_device_info";
 pub const CL_ARM_PRINTF_EXTENSION_NAME: &str = "cl_arm_printf";
 pub const CL_EXT_DEVICE_FISSION_EXTENSION_NAME: &str = "cl_ext_device_fission";
 pub const CL_EXT_MIGRATE_MEMOBJECT_EXTENSION_NAME: &str = "cl_ext_migrate_memobject";
@@ -466,35 +468,6 @@ pub type clGetCommandBufferInfoKHR_t = unsafe extern "C" fn(
 ) -> cl_int;
 pub type clGetCommandBufferInfoKHR_fn = Option<clGetCommandBufferInfoKHR_t>;
 
-pub type clCommandSVMMemcpyKHR_t = unsafe extern "C" fn(
-    command_buffer: cl_command_buffer_khr,
-    command_queue: cl_command_queue,
-    properties: *const cl_command_properties_khr,
-    dst_ptr: *mut c_void,
-    src_ptr: *const c_void,
-    size: size_t,
-    num_sync_points_in_wait_list: cl_uint,
-    sync_point_wait_list: *const cl_sync_point_khr,
-    sync_point: *mut cl_sync_point_khr,
-    mutable_handle: *mut cl_mutable_command_khr,
-) -> cl_int;
-pub type clCommandSVMMemcpyKHR_fn = Option<clCommandSVMMemcpyKHR_t>;
-
-pub type clCommandSVMMemFillKHR_t = unsafe extern "C" fn(
-    command_buffer: cl_command_buffer_khr,
-    command_queue: cl_command_queue,
-    properties: *const cl_command_properties_khr,
-    svm_ptr: *mut c_void,
-    pattern: *const c_void,
-    pattern_size: size_t,
-    size: size_t,
-    num_sync_points_in_wait_list: cl_uint,
-    sync_point_wait_list: *const cl_sync_point_khr,
-    sync_point: *mut cl_sync_point_khr,
-    mutable_handle: *mut cl_mutable_command_khr,
-) -> cl_int;
-pub type clCommandSVMMemFillKHR_fn = Option<clCommandSVMMemFillKHR_t>;
-
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
 #[cfg(feature = "cl_khr_command_buffer")]
@@ -663,7 +636,43 @@ unsafe extern "system" {
         param_value: *mut c_void,
         param_value_size_ret: *mut size_t,
     ) -> cl_int;
+}
 
+pub type clCommandSVMMemcpyKHR_t = unsafe extern "C" fn(
+    command_buffer: cl_command_buffer_khr,
+    command_queue: cl_command_queue,
+    properties: *const cl_command_properties_khr,
+    dst_ptr: *mut c_void,
+    src_ptr: *const c_void,
+    size: size_t,
+    num_sync_points_in_wait_list: cl_uint,
+    sync_point_wait_list: *const cl_sync_point_khr,
+    sync_point: *mut cl_sync_point_khr,
+    mutable_handle: *mut cl_mutable_command_khr,
+) -> cl_int;
+pub type clCommandSVMMemcpyKHR_fn = Option<clCommandSVMMemcpyKHR_t>;
+
+pub type clCommandSVMMemFillKHR_t = unsafe extern "C" fn(
+    command_buffer: cl_command_buffer_khr,
+    command_queue: cl_command_queue,
+    properties: *const cl_command_properties_khr,
+    svm_ptr: *mut c_void,
+    pattern: *const c_void,
+    pattern_size: size_t,
+    size: size_t,
+    num_sync_points_in_wait_list: cl_uint,
+    sync_point_wait_list: *const cl_sync_point_khr,
+    sync_point: *mut cl_sync_point_khr,
+    mutable_handle: *mut cl_mutable_command_khr,
+) -> cl_int;
+pub type clCommandSVMMemFillKHR_fn = Option<clCommandSVMMemFillKHR_t>;
+
+#[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
+#[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
+#[cfg(feature = "cl_khr_command_buffer")]
+#[cfg(feature = "static")]
+unsafe extern "system" {
     pub fn clCommandSVMMemcpyKHR(
         command_buffer: cl_command_buffer_khr,
         command_queue: cl_command_queue,
@@ -690,7 +699,6 @@ unsafe extern "system" {
         sync_point: *mut cl_sync_point_khr,
         mutable_handle: *mut cl_mutable_command_khr,
     ) -> cl_int;
-
 }
 
 // cl_khr_command_buffer_multi_device
@@ -731,6 +739,7 @@ pub type clRemapCommandBufferKHR_fn = Option<clRemapCommandBufferKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_command_buffer_multi_device")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -752,7 +761,6 @@ unsafe extern "system" {
 pub type cl_command_buffer_update_type_khr = cl_uint;
 pub type cl_mutable_dispatch_fields_khr = cl_bitfield;
 pub type cl_mutable_command_info_khr = cl_uint;
-pub type cl_mutable_dispatch_asserts_khr = cl_bitfield;
 
 #[derive(Debug, Copy, Clone)]
 #[repr(C)]
@@ -785,6 +793,7 @@ pub struct cl_mutable_dispatch_config_khr {
     pub global_work_size: *const size_t,
     pub local_work_size: *const size_t,
 }
+pub type cl_mutable_dispatch_asserts_khr = cl_bitfield;
 
 // cl_command_buffer_flags_khr - bitfield
 pub const CL_COMMAND_BUFFER_SIMULTANEOUS_USE_KHR: cl_command_buffer_flags_khr = 1 << 0;
@@ -844,6 +853,7 @@ pub type clGetMutableCommandInfoKHR_fn = Option<clGetMutableCommandInfoKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_command_buffer_mutable_dispatch")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -874,12 +884,30 @@ pub const CL_DEVICE_DOUBLE_FP_CONFIG: cl_device_info = 0x1032;
 // cl_khr_fp16 extension
 pub const CL_DEVICE_HALF_FP_CONFIG: cl_device_info = 0x1033;
 
+// cl_APPLE_SetMemObjectDestructor
+
 pub type clSetMemObjectDestructorAPPLE_t = unsafe extern "C" fn(
     memobj: cl_mem,
     pfn_notify: ::core::option::Option<unsafe extern "C" fn(memobj: cl_mem, user_data: *mut c_void)>,
     user_data: *mut c_void,
 ) -> cl_int;
 pub type clSetMemObjectDestructorAPPLE_fn = Option<clSetMemObjectDestructorAPPLE_t>;
+pub type clLogMessagesToStderrAPPLE_fn = Option<clLogMessagesToStderrAPPLE_t>;
+
+#[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
+#[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
+#[cfg(feature = "cl_apple_setmemobjectdestructor")]
+#[cfg(feature = "static")]
+unsafe extern "system" {
+    pub fn clSetMemObjectDestructorAPPLE(
+        memobj: cl_mem,
+        pfn_notify: Option<unsafe extern "C" fn(memobj: cl_mem, user_data: *mut c_void)>,
+        user_data: *mut c_void,
+    ) -> cl_int;
+}
+
+// cl_APPLE_ContextLoggingFunctions
 
 pub type clLogMessagesToSystemLogAPPLE_t = unsafe extern "C" fn(
     errstr: *const c_char,
@@ -903,37 +931,13 @@ pub type clLogMessagesToStderrAPPLE_t = unsafe extern "C" fn(
     cb: size_t,
     user_data: *mut c_void,
 );
-pub type clLogMessagesToStderrAPPLE_fn = Option<clLogMessagesToStderrAPPLE_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
+#[cfg(feature = "cl_apple_contextloggingfunctions")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
-
-    /* Memory object destruction
-     *
-     * Apple extension for use to manage externally allocated buffers used with cl_mem objects with CL_MEM_USE_HOST_PTR
-     *
-     * Registers a user callback function that will be called when the memory object is deleted and its resources
-     * freed. Each call to clSetMemObjectCallbackFn registers the specified user callback function on a callback
-     * stack associated with memobj. The registered user callback functions are called in the reverse order in
-     * which they were registered. The user callback functions are called and then the memory object is deleted
-     * and its resources freed. This provides a mechanism for the application (and libraries) using memobj to be
-     * notified when the memory referenced by host_ptr, specified when the memory object is created and used as
-     * the storage bits for the memory object, can be reused or freed.
-     *
-     * The application may not call CL api's with the cl_mem object passed to the pfn_notify.
-     *
-     * Please check for the "cl_APPLE_SetMemObjectDestructor" extension using clGetDeviceInfo(CL_DEVICE_EXTENSIONS)
-     * before using.
-     */
-    #[cfg(feature = "cl_apple_setmemobjectdestructor")]
-    pub fn clSetMemObjectDestructorAPPLE(
-        memobj: cl_mem,
-        pfn_notify: Option<unsafe extern "C" fn(memobj: cl_mem, user_data: *mut c_void)>,
-        user_data: *mut c_void,
-    ) -> cl_int;
-
     /* Context Logging Functions
      *
      * The next three convenience functions are intended to be used as the pfn_notify parameter to clCreateContext().
@@ -942,7 +946,6 @@ unsafe extern "system" {
      *
      * clLogMessagesToSystemLog forwards on all log messages to the Apple System Logger
      */
-    #[cfg(feature = "cl_apple_contextloggingfunctions")]
     pub fn clLogMessagesToSystemLogAPPLE(
         errstr: *const c_char,
         private_info: *const c_void,
@@ -951,7 +954,6 @@ unsafe extern "system" {
     );
 
     // clLogMessagesToStdout sends all log messages to the file descriptor stdout
-    #[cfg(feature = "cl_apple_contextloggingfunctions")]
     pub fn clLogMessagesToStdoutAPPLE(
         errstr: *const c_char,
         private_info: *const c_void,
@@ -960,14 +962,12 @@ unsafe extern "system" {
     );
 
     // clLogMessagesToStderr sends all log messages to the file descriptor stderr
-    #[cfg(feature = "cl_apple_contextloggingfunctions")]
     pub fn clLogMessagesToStderrAPPLE(
         errstr: *const c_char,
         private_info: *const c_void,
         cb: size_t,
         user_data: *mut c_void,
     );
-
 }
 
 // cl_khr_icd extension
@@ -994,6 +994,7 @@ pub type clIcdSetPlatformDispatchDataKHR_fn = Option<clIcdSetPlatformDispatchDat
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_icd")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1036,6 +1037,7 @@ pub type clCreateProgramWithILKHR_fn = Option<clCreateProgramWithILKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_il_program")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1047,64 +1049,50 @@ unsafe extern "system" {
     ) -> cl_program;
 }
 
-/* Extension: cl_khr_image2d_from_buffer
- *
- * This extension allows a 2D image to be created from a cl_mem buffer without
- * a copy. The type associated with a 2D image created from a buffer in an
- * OpenCL program is image2d_t. Both the sampler and sampler-less read_image
- * built-in functions are supported for 2D images and 2D images created from
- * a buffer.  Similarly, the write_image built-ins are also supported for 2D
- * images created from a buffer.
- *
- * When the 2D image from buffer is created, the client must specify the
- * width, height, image format (i.e. channel order and channel data type)
- * and optionally the row pitch.
- *
- * The pitch specified must be a multiple of
- * CL_DEVICE_IMAGE_PITCH_ALIGNMENT_KHR pixels.
- * The base address of the buffer must be aligned to
- * CL_DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT_KHR pixels.
- */
+// cl_khr_image2d_from_buffer
 
 pub const CL_DEVICE_IMAGE_PITCH_ALIGNMENT_KHR: cl_device_info = 0x104A;
 pub const CL_DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT_KHR: cl_device_info = 0x104B;
 
-// cl_khr_initialize_memory extension
+// cl_khr_initialize_memory
+
 pub const CL_CONTEXT_MEMORY_INITIALIZE_KHR: cl_uint = 0x2030;
 
 // cl_context_memory_initialize_khr
+
 pub type cl_context_memory_initialize_khr = cl_bitfield;
+
 pub const CL_CONTEXT_MEMORY_INITIALIZE_LOCAL_KHR: cl_context_memory_initialize_khr = 1 << 0;
 pub const CL_CONTEXT_MEMORY_INITIALIZE_PRIVATE_KHR: cl_context_memory_initialize_khr = 1 << 1;
 
-// cl_khr_terminate_context extension
-pub const CL_CONTEXT_TERMINATED_KHR: cl_int = -1121;
+// cl_khr_terminate_context
 
-pub const CL_DEVICE_TERMINATE_CAPABILITY_KHR: cl_uint = 0x2031;
-pub const CL_CONTEXT_TERMINATE_KHR: cl_uint = 0x2032;
+pub type cl_device_terminate_capability_khr = cl_bitfield;
+
+pub const CL_DEVICE_TERMINATE_CAPABILITY_KHR: cl_device_info = 0x2031;
+pub const CL_CONTEXT_TERMINATE_KHR: cl_context_properties = 0x2032;
+pub const CL_DEVICE_TERMINATE_CAPABILITY_CONTEXT_KHR: cl_device_terminate_capability_khr = 1 << 0;
+pub const CL_CONTEXT_TERMINATED_KHR: cl_int = -1121;
 
 pub type clTerminateContextKHR_t = unsafe extern "C" fn(context: cl_context) -> cl_int;
 pub type clTerminateContextKHR_fn = Option<clTerminateContextKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_terminate_context")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
     pub fn clTerminateContextKHR(context: cl_context) -> cl_int;
 }
 
-/*
- * Extension: cl_khr_spir
- *
- * This extension adds support to create an OpenCL program object from a
- * Standard Portable Intermediate Representation (SPIR) instance
- */
+// cl_khr_spir
 
-pub const CL_DEVICE_SPIR_VERSIONS: cl_uint = 0x40E0;
-pub const CL_PROGRAM_BINARY_TYPE_INTERMEDIATE: cl_uint = 0x40E1;
+pub const CL_DEVICE_SPIR_VERSIONS: cl_device_info = 0x40E0;
+pub const CL_PROGRAM_BINARY_TYPE_INTERMEDIATE: cl_program_binary_type = 0x40E1;
 
 // cl_khr_create_command_queue extension
+
 pub type cl_queue_properties_khr = cl_properties;
 
 pub type clCreateCommandQueueWithPropertiesKHR_t = unsafe extern "C" fn(
@@ -1117,6 +1105,7 @@ pub type clCreateCommandQueueWithPropertiesKHR_fn = Option<clCreateCommandQueueW
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_create_command_queue")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1130,18 +1119,17 @@ unsafe extern "system" {
 
 // cl_nv_device_attribute_query extension
 
-pub type cl_nv_device_attribute_query = cl_uint;
-pub const CL_DEVICE_COMPUTE_CAPABILITY_MAJOR_NV: cl_nv_device_attribute_query = 0x4000;
-pub const CL_DEVICE_COMPUTE_CAPABILITY_MINOR_NV: cl_nv_device_attribute_query = 0x4001;
-pub const CL_DEVICE_REGISTERS_PER_BLOCK_NV: cl_nv_device_attribute_query = 0x4002;
-pub const CL_DEVICE_WARP_SIZE_NV: cl_nv_device_attribute_query = 0x4003;
-pub const CL_DEVICE_GPU_OVERLAP_NV: cl_nv_device_attribute_query = 0x4004;
-pub const CL_DEVICE_KERNEL_EXEC_TIMEOUT_NV: cl_nv_device_attribute_query = 0x4005;
-pub const CL_DEVICE_INTEGRATED_MEMORY_NV: cl_nv_device_attribute_query = 0x4006;
+pub const CL_DEVICE_COMPUTE_CAPABILITY_MAJOR_NV: cl_device_info = 0x4000;
+pub const CL_DEVICE_COMPUTE_CAPABILITY_MINOR_NV: cl_device_info = 0x4001;
+pub const CL_DEVICE_REGISTERS_PER_BLOCK_NV: cl_device_info = 0x4002;
+pub const CL_DEVICE_WARP_SIZE_NV: cl_device_info = 0x4003;
+pub const CL_DEVICE_GPU_OVERLAP_NV: cl_device_info = 0x4004;
+pub const CL_DEVICE_KERNEL_EXEC_TIMEOUT_NV: cl_device_info = 0x4005;
+pub const CL_DEVICE_INTEGRATED_MEMORY_NV: cl_device_info = 0x4006;
 
 // undocumented tokens for clGetDeviceInfo, see: https://anteru.net/blog/2014/associating-opencl-device-ids-with-gpus/
-pub const CL_DEVICE_PCI_BUS_ID_NV: cl_nv_device_attribute_query = 0x4008;
-pub const CL_DEVICE_PCI_SLOT_ID_NV: cl_nv_device_attribute_query = 0x4009;
+pub const CL_DEVICE_PCI_BUS_ID_NV: cl_device_info = 0x4008;
+pub const CL_DEVICE_PCI_SLOT_ID_NV: cl_device_info = 0x4009;
 
 #[derive(Debug, Clone, Default)]
 #[repr(C)]
@@ -1154,38 +1142,69 @@ pub struct cl_amd_device_topology {
 }
 
 // cl_amd_device_attribute_query
-pub type cl_amd_device_attribute_query = cl_uint;
 
-pub const CL_DEVICE_PROFILING_TIMER_OFFSET_AMD: cl_amd_device_attribute_query = 0x4036;
-pub const CL_DEVICE_TOPOLOGY_AMD: cl_amd_device_attribute_query = 0x4037;
-pub const CL_DEVICE_BOARD_NAME_AMD: cl_amd_device_attribute_query = 0x4038;
-pub const CL_DEVICE_GLOBAL_FREE_MEMORY_AMD: cl_amd_device_attribute_query = 0x4039;
-pub const CL_DEVICE_SIMD_PER_COMPUTE_UNIT_AMD: cl_amd_device_attribute_query = 0x4040;
-pub const CL_DEVICE_SIMD_WIDTH_AMD: cl_amd_device_attribute_query = 0x4041;
-pub const CL_DEVICE_SIMD_INSTRUCTION_WIDTH_AMD: cl_amd_device_attribute_query = 0x4042;
-pub const CL_DEVICE_WAVEFRONT_WIDTH_AMD: cl_amd_device_attribute_query = 0x4043;
-pub const CL_DEVICE_GLOBAL_MEM_CHANNELS_AMD: cl_amd_device_attribute_query = 0x4044;
-pub const CL_DEVICE_GLOBAL_MEM_CHANNEL_BANKS_AMD: cl_amd_device_attribute_query = 0x4045;
-pub const CL_DEVICE_GLOBAL_MEM_CHANNEL_BANK_WIDTH_AMD: cl_amd_device_attribute_query = 0x4046;
-pub const CL_DEVICE_LOCAL_MEM_SIZE_PER_COMPUTE_UNIT_AMD: cl_amd_device_attribute_query = 0x4047;
-pub const CL_DEVICE_LOCAL_MEM_BANKS_AMD: cl_amd_device_attribute_query = 0x4048;
-pub const CL_DEVICE_THREAD_TRACE_SUPPORTED_AMD: cl_amd_device_attribute_query = 0x4049;
-pub const CL_DEVICE_GFXIP_MAJOR_AMD: cl_amd_device_attribute_query = 0x404A;
-pub const CL_DEVICE_GFXIP_MINOR_AMD: cl_amd_device_attribute_query = 0x404B;
-pub const CL_DEVICE_AVAILABLE_ASYNC_QUEUES_AMD: cl_amd_device_attribute_query = 0x404C;
-pub const CL_DEVICE_PREFERRED_WORK_GROUP_SIZE_AMD: cl_amd_device_attribute_query = 0x4030;
-pub const CL_DEVICE_MAX_WORK_GROUP_SIZE_AMD: cl_amd_device_attribute_query = 0x4031;
-pub const CL_DEVICE_PREFERRED_CONSTANT_BUFFER_SIZE_AMD: cl_amd_device_attribute_query = 0x4033;
-pub const CL_DEVICE_PCIE_ID_AMD: cl_amd_device_attribute_query = 0x4034;
+pub const CL_DEVICE_PROFILING_TIMER_OFFSET_AMD: cl_device_info = 0x4036;
+pub const CL_DEVICE_TOPOLOGY_AMD: cl_device_info = 0x4037;
+pub const CL_DEVICE_BOARD_NAME_AMD: cl_device_info = 0x4038;
+pub const CL_DEVICE_GLOBAL_FREE_MEMORY_AMD: cl_device_info = 0x4039;
+pub const CL_DEVICE_SIMD_PER_COMPUTE_UNIT_AMD: cl_device_info = 0x4040;
+pub const CL_DEVICE_SIMD_WIDTH_AMD: cl_device_info = 0x4041;
+pub const CL_DEVICE_SIMD_INSTRUCTION_WIDTH_AMD: cl_device_info = 0x4042;
+pub const CL_DEVICE_WAVEFRONT_WIDTH_AMD: cl_device_info = 0x4043;
+pub const CL_DEVICE_GLOBAL_MEM_CHANNELS_AMD: cl_device_info = 0x4044;
+pub const CL_DEVICE_GLOBAL_MEM_CHANNEL_BANKS_AMD: cl_device_info = 0x4045;
+pub const CL_DEVICE_GLOBAL_MEM_CHANNEL_BANK_WIDTH_AMD: cl_device_info = 0x4046;
+pub const CL_DEVICE_LOCAL_MEM_SIZE_PER_COMPUTE_UNIT_AMD: cl_device_info = 0x4047;
+pub const CL_DEVICE_LOCAL_MEM_BANKS_AMD: cl_device_info = 0x4048;
+pub const CL_DEVICE_THREAD_TRACE_SUPPORTED_AMD: cl_device_info = 0x4049;
+pub const CL_DEVICE_GFXIP_MAJOR_AMD: cl_device_info = 0x404A;
+pub const CL_DEVICE_GFXIP_MINOR_AMD: cl_device_info = 0x404B;
+pub const CL_DEVICE_AVAILABLE_ASYNC_QUEUES_AMD: cl_device_info = 0x404C;
+pub const CL_DEVICE_PREFERRED_WORK_GROUP_SIZE_AMD: cl_device_info = 0x4030;
+pub const CL_DEVICE_MAX_WORK_GROUP_SIZE_AMD: cl_device_info = 0x4031;
+pub const CL_DEVICE_PREFERRED_CONSTANT_BUFFER_SIZE_AMD: cl_device_info = 0x4033;
+pub const CL_DEVICE_PCIE_ID_AMD: cl_device_info = 0x4034;
 
 // cl_arm_printf extension
+
 pub const CL_PRINTF_CALLBACK_ARM: cl_uint = 0x40B0;
 pub const CL_PRINTF_BUFFERSIZE_ARM: cl_uint = 0x40B1;
 
 // cl_ext_device_fission extension
 
-// cl_device_partition_property_ext
 pub type cl_device_partition_property_ext = cl_ulong;
+
+// error codes
+pub const CL_DEVICE_PARTITION_FAILED_EXT: cl_int = -1057;
+pub const CL_INVALID_PARTITION_COUNT_EXT: cl_int = -1058;
+pub const CL_INVALID_PARTITION_NAME_EXT: cl_int = -1059;
+
+// clDeviceGetInfo selectors
+pub const CL_DEVICE_PARENT_DEVICE_EXT: cl_device_info = 0x4054;
+pub const CL_DEVICE_PARTITION_TYPES_EXT: cl_device_info = 0x4055;
+pub const CL_DEVICE_AFFINITY_DOMAINS_EXT: cl_device_info = 0x4056;
+pub const CL_DEVICE_REFERENCE_COUNT_EXT: cl_device_info = 0x4057;
+pub const CL_DEVICE_PARTITION_STYLE_EXT: cl_device_info = 0x4058;
+
+// cl_device_partition_property_ext
+pub const CL_DEVICE_PARTITION_EQUALLY_EXT: cl_device_partition_property_ext = 0x4050;
+pub const CL_DEVICE_PARTITION_BY_COUNTS_EXT: cl_device_partition_property_ext = 0x4051;
+pub const CL_DEVICE_PARTITION_BY_NAMES_EXT: cl_device_partition_property_ext = 0x4052;
+pub const CL_DEVICE_PARTITION_BY_AFFINITY_DOMAIN_EXT: cl_device_partition_property_ext = 0x4053;
+
+// CL_AFFINITY_DOMAINs
+pub const CL_AFFINITY_DOMAIN_L1_CACHE_EXT: cl_uint = 0x1;
+pub const CL_AFFINITY_DOMAIN_L2_CACHE_EXT: cl_uint = 0x2;
+pub const CL_AFFINITY_DOMAIN_L3_CACHE_EXT: cl_uint = 0x3;
+pub const CL_AFFINITY_DOMAIN_L4_CACHE_EXT: cl_uint = 0x4;
+pub const CL_AFFINITY_DOMAIN_NUMA_EXT: cl_uint = 0x10;
+pub const CL_AFFINITY_DOMAIN_NEXT_FISSIONABLE_EXT: cl_uint = 0x100;
+
+// cl_device_partition_property_ext list terminators
+pub const CL_PROPERTIES_LIST_END_EXT: cl_device_partition_property_ext = 0;
+pub const CL_PARTITION_BY_COUNTS_LIST_END_EXT: cl_device_partition_property_ext = 0;
+pub const CL_PARTITION_BY_NAMES_LIST_END_EXT: cl_device_partition_property_ext =
+    0xFFFF_FFFF_FFFF_FFFF;
 
 pub type clReleaseDeviceEXT_t = unsafe extern "C" fn(device: cl_device_id) -> cl_int;
 pub type clReleaseDeviceEXT_fn = Option<clReleaseDeviceEXT_t>;
@@ -1204,6 +1223,7 @@ pub type clCreateSubDevicesEXT_fn = Option<clCreateSubDevicesEXT_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_ext_device_fission")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1220,42 +1240,12 @@ unsafe extern "system" {
     ) -> cl_int;
 }
 
-// cl_device_partition_property_ext
-pub const CL_DEVICE_PARTITION_EQUALLY_EXT: cl_device_partition_property_ext = 0x4050;
-pub const CL_DEVICE_PARTITION_BY_COUNTS_EXT: cl_device_partition_property_ext = 0x4051;
-pub const CL_DEVICE_PARTITION_BY_NAMES_EXT: cl_device_partition_property_ext = 0x4052;
-pub const CL_DEVICE_PARTITION_BY_AFFINITY_DOMAIN_EXT: cl_device_partition_property_ext = 0x4053;
-
-// clDeviceGetInfo selectors
-pub const CL_DEVICE_PARENT_DEVICE_EXT: cl_device_info = 0x4054;
-pub const CL_DEVICE_PARTITION_TYPES_EXT: cl_device_info = 0x4055;
-pub const CL_DEVICE_AFFINITY_DOMAINS_EXT: cl_device_info = 0x4056;
-pub const CL_DEVICE_REFERENCE_COUNT_EXT: cl_device_info = 0x4057;
-pub const CL_DEVICE_PARTITION_STYLE_EXT: cl_device_info = 0x4058;
-
-// error codes
-pub const CL_DEVICE_PARTITION_FAILED_EXT: cl_int = -1057;
-pub const CL_INVALID_PARTITION_COUNT_EXT: cl_int = -1058;
-pub const CL_INVALID_PARTITION_NAME_EXT: cl_int = -1059;
-
-// CL_AFFINITY_DOMAINs
-pub const CL_AFFINITY_DOMAIN_L1_CACHE_EXT: cl_uint = 0x1;
-pub const CL_AFFINITY_DOMAIN_L2_CACHE_EXT: cl_uint = 0x2;
-pub const CL_AFFINITY_DOMAIN_L3_CACHE_EXT: cl_uint = 0x3;
-pub const CL_AFFINITY_DOMAIN_L4_CACHE_EXT: cl_uint = 0x4;
-pub const CL_AFFINITY_DOMAIN_NUMA_EXT: cl_uint = 0x10;
-pub const CL_AFFINITY_DOMAIN_NEXT_FISSIONABLE_EXT: cl_uint = 0x100;
-
-// cl_device_partition_property_ext list terminators
-pub const CL_PROPERTIES_LIST_END_EXT: cl_device_partition_property_ext = 0;
-pub const CL_PARTITION_BY_COUNTS_LIST_END_EXT: cl_device_partition_property_ext = 0;
-pub const CL_PARTITION_BY_NAMES_LIST_END_EXT: cl_device_partition_property_ext = 0xFFFF_FFFF;
-
 // cl_ext_migrate_memobject extension definitions
 
 pub type cl_mem_migration_flags_ext = cl_bitfield;
-pub const CL_MIGRATE_MEM_OBJECT_HOST_EXT: cl_mem_migration_flags_ext = 0x1;
-pub const CL_COMMAND_MIGRATE_MEM_OBJECT_EXT: cl_mem_migration_flags_ext = 0x4040;
+
+pub const CL_MIGRATE_MEM_OBJECT_HOST_EXT: cl_mem_migration_flags_ext = 1 << 0;
+pub const CL_COMMAND_MIGRATE_MEM_OBJECT_EXT: cl_command_type = 0x4040;
 
 pub type clEnqueueMigrateMemObjectEXT_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
@@ -1270,6 +1260,7 @@ pub type clEnqueueMigrateMemObjectEXT_fn = Option<clEnqueueMigrateMemObjectEXT_t
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_ext_migrate_memobject")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1285,22 +1276,31 @@ unsafe extern "system" {
 }
 
 // cl_ext_cxx_for_opencl extension
-pub const CL_DEVICE_CXX_FOR_OPENCL_NUMERIC_VERSION_EXT: cl_uint = 0x4230;
+pub const CL_DEVICE_CXX_FOR_OPENCL_NUMERIC_VERSION_EXT: cl_device_info = 0x4230;
 
 // cl_qcom_ext_host_ptr extension
-pub type cl_qcom_ext_host_ptr = cl_uint;
-pub const CL_MEM_EXT_HOST_PTR_QCOM: cl_qcom_ext_host_ptr = 1 << 29;
-
-pub const CL_DEVICE_EXT_MEM_PADDING_IN_BYTES_QCOM: cl_qcom_ext_host_ptr = 0x40A0;
-pub const CL_DEVICE_PAGE_SIZE_QCOM: cl_qcom_ext_host_ptr = 0x40A1;
-pub const CL_IMAGE_ROW_ALIGNMENT_QCOM: cl_qcom_ext_host_ptr = 0x40A2;
-pub const CL_IMAGE_SLICE_ALIGNMENT_QCOM: cl_qcom_ext_host_ptr = 0x40A3;
-pub const CL_MEM_HOST_UNCACHED_QCOM: cl_qcom_ext_host_ptr = 0x40A4;
-pub const CL_MEM_HOST_WRITEBACK_QCOM: cl_qcom_ext_host_ptr = 0x40A5;
-pub const CL_MEM_HOST_WRITETHROUGH_QCOM: cl_qcom_ext_host_ptr = 0x40A6;
-pub const CL_MEM_HOST_WRITE_COMBINING_QCOM: cl_qcom_ext_host_ptr = 0x40A7;
 
 pub type cl_image_pitch_info_qcom = cl_uint;
+
+#[derive(Debug, Copy, Clone, Default)]
+#[repr(C)]
+pub struct cl_mem_ext_host_ptr {
+    pub allocation_type: cl_uint,
+    pub host_cache_policy: cl_uint,
+}
+
+pub const CL_MEM_EXT_HOST_PTR_QCOM: cl_mem_flags = 1 << 29;
+
+pub const CL_DEVICE_EXT_MEM_PADDING_IN_BYTES_QCOM: cl_device_info = 0x40A0;
+pub const CL_DEVICE_PAGE_SIZE_QCOM: cl_device_info = 0x40A1;
+
+pub const CL_IMAGE_ROW_ALIGNMENT_QCOM: cl_image_pitch_info_qcom = 0x40A2;
+pub const CL_IMAGE_SLICE_ALIGNMENT_QCOM: cl_image_pitch_info_qcom = 0x40A3;
+
+pub const CL_MEM_HOST_UNCACHED_QCOM: cl_uint = 0x40A4;
+pub const CL_MEM_HOST_WRITEBACK_QCOM: cl_uint = 0x40A5;
+pub const CL_MEM_HOST_WRITETHROUGH_QCOM: cl_uint = 0x40A6;
+pub const CL_MEM_HOST_WRITE_COMBINING_QCOM: cl_uint = 0x40A7;
 
 pub type clGetDeviceImageInfoQCOM_t = unsafe extern "C" fn(
     device: cl_device_id,
@@ -1316,6 +1316,7 @@ pub type clGetDeviceImageInfoQCOM_fn = Option<clGetDeviceImageInfoQCOM_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_qcom_ext_host_ptr")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1331,19 +1332,12 @@ unsafe extern "system" {
     ) -> cl_int;
 }
 
-#[derive(Debug, Copy, Clone, Default)]
-#[repr(C)]
-pub struct cl_mem_ext_host_ptr {
-    pub allocation_type: cl_uint,
-    pub host_cache_policy: cl_uint,
-}
-
 // cl_qcom_ext_host_ptr_iocoherent extension
+
 // Cache policy specifying io-coherence
-pub const CL_MEM_HOST_IOCOHERENT_QCOM: cl_qcom_ext_host_ptr = 0x40A9;
+pub const CL_MEM_HOST_IOCOHERENT_QCOM: cl_uint = 0x40A9;
 
 // cl_qcom_ion_host_ptr extension
-pub const CL_MEM_ION_HOST_PTR_QCOM: cl_qcom_ext_host_ptr = 0x40A8;
 
 #[derive(Debug)]
 #[repr(C)]
@@ -1353,8 +1347,9 @@ pub struct cl_mem_ion_host_ptr {
     pub ion_hostptr: *mut c_void,
 }
 
-//cl_qcom_android_native_buffer_host_ptr extension
-pub const CL_MEM_ANDROID_NATIVE_BUFFER_HOST_PTR_QCOM: cl_qcom_ext_host_ptr = 0x40C6;
+pub const CL_MEM_ION_HOST_PTR_QCOM: cl_uint = 0x40A8;
+
+// cl_qcom_android_native_buffer_host_ptr extension
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -1363,24 +1358,27 @@ pub struct cl_mem_android_native_buffer_host_ptr {
     pub anb_ptr: *mut c_void,
 }
 
+pub const CL_MEM_ANDROID_NATIVE_BUFFER_HOST_PTR_QCOM: cl_uint = 0x40C6;
+
 // cl_img_yuv_image extension
-pub const CL_NV21_IMG: cl_channel_type = 0x40D0;
-pub const CL_YV12_IMG: cl_channel_type = 0x40D1;
+pub const CL_NV21_IMG: cl_channel_order = 0x40D0;
+pub const CL_YV12_IMG: cl_channel_order = 0x40D1;
 
 // cl_img_cached_allocations extension
 pub const CL_MEM_USE_UNCACHED_CPU_MEMORY_IMG: cl_mem_flags = 1 << 26;
 pub const CL_MEM_USE_CACHED_CPU_MEMORY_IMG: cl_mem_flags = 1 << 27;
 
 // cl_img_use_gralloc_ptr extension
+//
+// Error codes
+pub const CL_GRALLOC_RESOURCE_NOT_ACQUIRED_IMG: cl_int = 0x40D4;
+pub const CL_INVALID_GRALLOC_OBJECT_IMG: cl_int = 0x40D5;
+
 pub const CL_MEM_USE_GRALLOC_PTR_IMG: cl_mem_flags = 1 << 28;
 
 // To be used by clGetEventInfo:
 pub const CL_COMMAND_ACQUIRE_GRALLOC_OBJECTS_IMG: cl_event_info = 0x40D2;
 pub const CL_COMMAND_RELEASE_GRALLOC_OBJECTS_IMG: cl_event_info = 0x40D3;
-
-// Error codes from clEnqueueAcquireGrallocObjectsIMG and clEnqueueReleaseGrallocObjectsIMG
-pub const CL_GRALLOC_RESOURCE_NOT_ACQUIRED_IMG: cl_int = 0x40D4;
-pub const CL_INVALID_GRALLOC_OBJECT_IMG: cl_int = 0x40D5;
 
 pub type clEnqueueAcquireGrallocObjectsIMG_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
@@ -1404,6 +1402,7 @@ pub type clEnqueueReleaseGrallocObjectsIMG_fn = Option<clEnqueueReleaseGrallocOb
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_img_use_gralloc_ptr")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1433,8 +1432,7 @@ pub type cl_mipmap_filter_mode_img = cl_uint;
 pub const CL_MIPMAP_FILTER_ANY_IMG: cl_mipmap_filter_mode_img = 0x0;
 pub const CL_MIPMAP_FILTER_BOX_IMG: cl_mipmap_filter_mode_img = 0x1;
 
-// To be used by clGetEventInfo
-pub const CL_COMMAND_GENERATE_MIPMAP_IMG: cl_event_info = 0x40D6;
+pub const CL_COMMAND_GENERATE_MIPMAP_IMG: cl_command_type = 0x40D6;
 
 pub type clEnqueueGenerateMipmapIMG_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
@@ -1451,6 +1449,7 @@ pub type clEnqueueGenerateMipmapIMG_fn = Option<clEnqueueGenerateMipmapIMG_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_img_generate_mipmap")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1502,6 +1501,7 @@ pub type clGetKernelSubGroupInfoKHR_fn = Option<clGetKernelSubGroupInfoKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_subgroups")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1650,6 +1650,7 @@ pub type clGetKernelSuggestedLocalWorkSizeKHR_fn = Option<clGetKernelSuggestedLo
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_suggested_local_work_size")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1666,11 +1667,6 @@ unsafe extern "system" {
 // cl_khr_integer_dot_product
 
 pub type cl_device_integer_dot_product_capabilities_khr = cl_bitfield;
-// cl_device_integer_dot_product_capabilities_khr
-pub const CL_DEVICE_INTEGER_DOT_PRODUCT_INPUT_4x8BIT_PACKED_KHR:
-    cl_device_integer_dot_product_capabilities_khr = 1 << 0;
-pub const CL_DEVICE_INTEGER_DOT_PRODUCT_INPUT_4x8BIT_KHR:
-    cl_device_integer_dot_product_capabilities_khr = 1 << 1;
 
 #[repr(C)]
 #[derive(Debug, Clone, Default)]
@@ -1682,6 +1678,12 @@ pub struct cl_device_integer_dot_product_acceleration_properties_khr {
     pub accumulating_saturating_unsigned_accelerated: cl_bool,
     pub accumulating_saturating_mixed_signedness_accelerated: cl_bool,
 }
+
+// cl_device_integer_dot_product_capabilities_khr
+pub const CL_DEVICE_INTEGER_DOT_PRODUCT_INPUT_4x8BIT_PACKED_KHR:
+    cl_device_integer_dot_product_capabilities_khr = 1 << 0;
+pub const CL_DEVICE_INTEGER_DOT_PRODUCT_INPUT_4x8BIT_KHR:
+    cl_device_integer_dot_product_capabilities_khr = 1 << 1;
 
 // cl_device_info
 pub const CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES_KHR: cl_device_info = 0x1073;
@@ -1702,8 +1704,8 @@ pub const CL_DEVICE_EXTERNAL_MEMORY_IMPORT_ASSUME_LINEAR_IMAGES_HANDLE_TYPES_KHR
     0x2052;
 
 // cl_mem_properties
-pub const CL_MEM_DEVICE_HANDLE_LIST_KHR: cl_ulong = 0x2051;
-pub const CL_MEM_DEVICE_HANDLE_LIST_END_KHR: cl_ulong = 0;
+pub const CL_MEM_DEVICE_HANDLE_LIST_KHR: cl_mem_properties = 0x2051;
+pub const CL_MEM_DEVICE_HANDLE_LIST_END_KHR: cl_mem_properties = 0;
 
 // cl_command_type
 pub const CL_COMMAND_ACQUIRE_EXTERNAL_MEM_OBJECTS_KHR: cl_command_type = 0x2047;
@@ -1731,6 +1733,7 @@ pub type clEnqueueReleaseExternalMemObjectsKHR_fn = Option<clEnqueueReleaseExter
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_external_memory")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1771,11 +1774,12 @@ pub const CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_FD_KHR: cl_external_memory_handle_typ
 pub const CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KHR: cl_external_memory_handle_type_khr = 0x2061;
 pub const CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_KMT_KHR: cl_external_memory_handle_type_khr =
     0x2062;
+pub const CL_EXTERNAL_MEMORY_HANDLE_OPAQUE_WIN32_NAME_KHR: cl_external_memory_handle_type_khr =
+    0x2069;
 
 // cl_khr_external_semaphore
 pub type cl_semaphore_khr = *mut c_void;
 pub type cl_external_semaphore_handle_type_khr = cl_uint;
-pub type cl_semaphore_properties_khr = cl_properties;
 
 // cl_platform_info
 pub const CL_PLATFORM_SEMAPHORE_IMPORT_HANDLE_TYPES_KHR: cl_platform_info = 0x2037;
@@ -1786,11 +1790,13 @@ pub const CL_DEVICE_SEMAPHORE_IMPORT_HANDLE_TYPES_KHR: cl_device_info = 0x204D;
 pub const CL_DEVICE_SEMAPHORE_EXPORT_HANDLE_TYPES_KHR: cl_device_info = 0x204E;
 
 // cl_semaphore_properties_khr
+pub type cl_semaphore_properties_khr = cl_properties;
 pub const CL_SEMAPHORE_EXPORT_HANDLE_TYPES_KHR: cl_semaphore_properties_khr = 0x203F;
 pub const CL_SEMAPHORE_EXPORT_HANDLE_TYPES_LIST_END_KHR: cl_semaphore_properties_khr = 0;
 
 // cl_semaphore_info_khr
-pub const CL_SEMAPHORE_EXPORTABLE_KHR: u32 = 0x2054;
+pub type cl_semaphore_info_khr = cl_uint;
+pub const CL_SEMAPHORE_EXPORTABLE_KHR: cl_semaphore_info_khr = 0x2054;
 
 pub type clGetSemaphoreHandleForTypeKHR_t = unsafe extern "C" fn(
     sema_object: cl_semaphore_khr,
@@ -1804,6 +1810,7 @@ pub type clGetSemaphoreHandleForTypeKHR_fn = Option<clGetSemaphoreHandleForTypeK
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_external_semaphore")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1817,7 +1824,7 @@ unsafe extern "system" {
     ) -> cl_int;
 }
 
-// cl_khr_external_semaphore_dx_fence
+// cl_khr_external_semaphore_dx_fence (beta)
 
 // cl_external_semaphore_handle_type_khr
 pub const CL_SEMAPHORE_HANDLE_D3D12_FENCE_KHR: cl_external_semaphore_handle_type_khr = 0x2059;
@@ -1840,6 +1847,7 @@ pub type clReImportSemaphoreSyncFdKHR_fn = Option<clReImportSemaphoreSyncFdKHR_t
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_external_semaphore_sync_fd")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1850,7 +1858,8 @@ unsafe extern "system" {
     ) -> cl_int;
 }
 
-// cl_khr_external_semaphore_win32
+// cl_khr_external_semaphore_win32 (beta)
+
 pub const CL_SEMAPHORE_HANDLE_OPAQUE_WIN32_KHR: cl_external_semaphore_handle_type_khr = 0x2056;
 pub const CL_SEMAPHORE_HANDLE_OPAQUE_WIN32_KMT_KHR: cl_external_semaphore_handle_type_khr = 0x2057;
 pub const CL_SEMAPHORE_HANDLE_OPAQUE_WIN32_NAME_KHR: cl_external_semaphore_handle_type_khr = 0x2058;
@@ -1858,7 +1867,6 @@ pub const CL_SEMAPHORE_HANDLE_OPAQUE_WIN32_NAME_KHR: cl_external_semaphore_handl
 // cl_khr_semaphore
 
 // pub type cl_semaphore_properties_khr = cl_properties; defined above
-pub type cl_semaphore_info_khr = cl_uint;
 pub type cl_semaphore_type_khr = cl_uint;
 pub type cl_semaphore_payload_khr = cl_ulong;
 
@@ -1935,6 +1943,7 @@ pub type clRetainSemaphoreKHR_fn = Option<clRetainSemaphoreKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_semaphore")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -1984,23 +1993,6 @@ pub type cl_import_properties_arm = intptr_t;
 /// Default and valid properties name for `cl_arm_import_memory`
 pub const CL_IMPORT_TYPE_ARM: cl_import_properties_arm = 0x40B2;
 
-/* This extension adds a new function that allows for direct memory import into
- * OpenCL via the clImportMemoryARM function.
- *
- * Memory imported through this interface will be mapped into the device's page
- * tables directly, providing zero copy access. It will never fall back to copy
- * operations and aliased buffers.
- *
- * Types of memory supported for import are specified as additional extension
- * strings.
- *
- * This extension produces cl_mem allocations which are compatible with all other
- * users of cl_mem in the standard API.
- *
- * This extension maps pages with the same properties as the normal buffer creation
- * function clCreateBuffer.
- */
-
 pub type clImportMemoryARM_t = unsafe extern "C" fn(
     context: cl_context,
     flags: cl_mem_flags,
@@ -2013,6 +2005,7 @@ pub type clImportMemoryARM_fn = Option<clImportMemoryARM_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_arm_import_memory")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -2028,6 +2021,10 @@ unsafe extern "system" {
 
 // cl_arm_shared_virtual_memory extension
 
+pub type cl_svm_mem_flags_arm = cl_bitfield;
+pub type cl_kernel_exec_info_arm = cl_uint;
+pub type cl_device_svm_capabilities_arm = cl_bitfield;
+
 // Used by clGetDeviceInfo
 pub const CL_DEVICE_SVM_CAPABILITIES_ARM: cl_device_info = 0x40B6;
 
@@ -2035,7 +2032,6 @@ pub const CL_DEVICE_SVM_CAPABILITIES_ARM: cl_device_info = 0x40B6;
 pub const CL_MEM_USES_SVM_POINTER_ARM: cl_mem_info = 0x40B7;
 
 // Used by clSetKernelExecInfoARM:
-pub type cl_kernel_exec_info_arm = cl_uint;
 pub const CL_KERNEL_EXEC_INFO_SVM_PTRS_ARM: cl_kernel_exec_info_arm = 0x40B8;
 pub const CL_KERNEL_EXEC_INFO_SVM_FINE_GRAIN_SYSTEM_ARM: cl_kernel_exec_info_arm = 0x40B9;
 
@@ -2047,14 +2043,11 @@ pub const CL_COMMAND_SVM_MAP_ARM: cl_event_info = 0x40BD;
 pub const CL_COMMAND_SVM_UNMAP_ARM: cl_event_info = 0x40BF;
 
 // Flag values returned by clGetDeviceInfo with CL_DEVICE_SVM_CAPABILITIES_ARM as the param_name.
-pub type cl_device_svm_capabilities_arm = cl_bitfield;
 pub const CL_DEVICE_SVM_COARSE_GRAIN_BUFFER_ARM: cl_device_svm_capabilities_arm = 1 << 0;
 pub const CL_DEVICE_SVM_FINE_GRAIN_BUFFER_ARM: cl_device_svm_capabilities_arm = 1 << 1;
 pub const CL_DEVICE_SVM_FINE_GRAIN_SYSTEM_ARM: cl_device_svm_capabilities_arm = 1 << 2;
 pub const CL_DEVICE_SVM_ATOMICS_ARM: cl_device_svm_capabilities_arm = 1 << 3;
 
-// Flag values used by clSVMAllocARM:
-pub type cl_svm_mem_flags_arm = cl_bitfield;
 pub const CL_MEM_SVM_FINE_GRAIN_BUFFER_ARM: cl_svm_mem_flags_arm = 1 << 10;
 pub const CL_MEM_SVM_ATOMICS_ARM: cl_svm_mem_flags_arm = 1 << 11;
 
@@ -2147,6 +2140,7 @@ pub type clSetKernelExecInfoARM_fn = Option<clSetKernelExecInfoARM_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_arm_shared_virtual_memory")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -2240,10 +2234,8 @@ pub const CL_QUEUE_JOB_SLOT_ARM: cl_command_queue_properties = 0x41E1;
 
 // cl_arm_scheduling_controls
 
-// cl_device_info
-pub const CL_DEVICE_SCHEDULING_CONTROLS_CAPABILITIES_ARM: cl_device_info = 0x41E4;
-
 pub type cl_device_scheduling_controls_capabilities_arm = cl_bitfield;
+
 pub const CL_DEVICE_SCHEDULING_KERNEL_BATCHING_ARM: cl_device_scheduling_controls_capabilities_arm =
     1 << 0;
 pub const CL_DEVICE_SCHEDULING_WORKGROUP_BATCH_SIZE_ARM:
@@ -2261,21 +2253,25 @@ pub const CL_DEVICE_SCHEDULING_COMPUTE_UNIT_BATCH_QUEUE_SIZE_ARM:
 pub const CL_DEVICE_SCHEDULING_COMPUTE_UNIT_LIMIT_ARM:
     cl_device_scheduling_controls_capabilities_arm = 1 << 7;
 
+// cl_device_info
+pub const CL_DEVICE_SCHEDULING_CONTROLS_CAPABILITIES_ARM: cl_device_info = 0x41E4;
 pub const CL_DEVICE_SUPPORTED_REGISTER_ALLOCATIONS_ARM: cl_device_info = 0x41EB;
 pub const CL_DEVICE_MAX_WARP_COUNT_ARM: cl_device_info = 0x41EA;
-
-pub const CL_KERNEL_MAX_WARP_COUNT_ARM: cl_kernel_info = 0x41E9;
 
 pub const CL_KERNEL_EXEC_INFO_WORKGROUP_BATCH_SIZE_ARM: cl_kernel_exec_info = 0x41E5;
 pub const CL_KERNEL_EXEC_INFO_WORKGROUP_BATCH_SIZE_MODIFIER_ARM: cl_kernel_exec_info = 0x41E6;
 pub const CL_KERNEL_EXEC_INFO_WARP_COUNT_LIMIT_ARM: cl_kernel_exec_info = 0x41E8;
 pub const CL_KERNEL_EXEC_INFO_COMPUTE_UNIT_MAX_QUEUED_BATCHES_ARM: cl_kernel_exec_info = 0x41F1;
 
+pub const CL_KERNEL_MAX_WARP_COUNT_ARM: cl_kernel_info = 0x41E9;
+
 pub const CL_QUEUE_KERNEL_BATCHING_ARM: cl_queue_properties = 0x41E7;
 pub const CL_QUEUE_DEFERRED_FLUSH_ARM: cl_queue_properties = 0x41EC;
 pub const CL_QUEUE_COMPUTE_UNIT_LIMIT_ARM: cl_queue_properties = 0x41F3;
 
 // cl_arm_controlled_kernel_termination
+
+pub type cl_device_controlled_termination_capabilities_arm = cl_bitfield;
 
 // Error code to indicate kernel terminated with failure
 pub const CL_COMMAND_TERMINATED_ITSELF_WITH_FAILURE_ARM: cl_int = -1108;
@@ -2284,7 +2280,6 @@ pub const CL_COMMAND_TERMINATED_ITSELF_WITH_FAILURE_ARM: cl_int = -1108;
 pub const CL_DEVICE_CONTROLLED_TERMINATION_CAPABILITIES_ARM: cl_device_info = 0x41EE;
 
 // Bit fields for controlled termination feature query
-pub type cl_device_controlled_termination_capabilities_arm = cl_bitfield;
 pub const CL_DEVICE_CONTROLLED_TERMINATION_SUCCESS_ARM:
     cl_device_controlled_termination_capabilities_arm = 1 << 0;
 pub const CL_DEVICE_CONTROLLED_TERMINATION_FAILURE_ARM:
@@ -2295,12 +2290,11 @@ pub const CL_DEVICE_CONTROLLED_TERMINATION_QUERY_ARM:
 // cl_event_info
 pub const CL_EVENT_COMMAND_TERMINATION_REASON_ARM: cl_event_info = 0x41ED;
 
-// Values returned for event termination reason query
-pub type cl_command_termination_reason_arm = cl_uint;
-pub const CL_COMMAND_TERMINATION_COMPLETION_ARM: cl_command_termination_reason_arm = 0;
-pub const CL_COMMAND_TERMINATION_CONTROLLED_SUCCESS_ARM: cl_command_termination_reason_arm = 1;
-pub const CL_COMMAND_TERMINATION_CONTROLLED_FAILURE_ARM: cl_command_termination_reason_arm = 2;
-pub const CL_COMMAND_TERMINATION_ERROR_ARM: cl_command_termination_reason_arm = 3;
+// cl_command_termination_reason_arm
+pub const CL_COMMAND_TERMINATION_COMPLETION_ARM: cl_uint = 0;
+pub const CL_COMMAND_TERMINATION_CONTROLLED_SUCCESS_ARM: cl_uint = 1;
+pub const CL_COMMAND_TERMINATION_CONTROLLED_FAILURE_ARM: cl_uint = 2;
+pub const CL_COMMAND_TERMINATION_ERROR_ARM: cl_uint = 3;
 
 // cl_arm_protected_memory_allocation
 pub const CL_MEM_PROTECTED_ALLOC_ARM: cl_bitfield = 1 << 36;
@@ -2328,30 +2322,10 @@ pub const CL_DEVICE_PARTITION_BY_NAMES_INTEL: cl_device_info = 0x4052;
 pub const CL_PARTITION_BY_NAMES_LIST_END_INTEL: cl_int = -1;
 
 // cl_intel_accelerator extension
-// cl_intel_motion_estimation extension
-// cl_intel_advanced_motion_estimation extension
 
 pub type cl_accelerator_intel = *mut c_void;
 pub type cl_accelerator_type_intel = cl_uint;
 pub type cl_accelerator_info_intel = cl_uint;
-
-#[repr(C)]
-#[derive(Debug, Copy, Clone, Default)]
-pub struct cl_motion_estimation_desc_intel {
-    pub mb_block_type: cl_uint,
-    pub subpixel_mode: cl_uint,
-    pub sad_adjust_mode: cl_uint,
-    pub search_path_type: cl_uint,
-}
-
-// error codes
-pub const CL_INVALID_ACCELERATOR_INTEL: cl_int = -1094;
-pub const CL_INVALID_ACCELERATOR_TYPE_INTEL: cl_int = -1095;
-pub const CL_INVALID_ACCELERATOR_DESCRIPTOR_INTEL: cl_int = -1096;
-pub const CL_ACCELERATOR_TYPE_NOT_SUPPORTED_INTEL: cl_int = -1097;
-
-// cl_accelerator_type_intel
-pub const CL_ACCELERATOR_TYPE_MOTION_ESTIMATION_INTEL: cl_accelerator_type_intel = 0x0;
 
 // cl_accelerator_info_intel
 pub const CL_ACCELERATOR_DESCRIPTOR_INTEL: cl_accelerator_info_intel = 0x4090;
@@ -2359,71 +2333,11 @@ pub const CL_ACCELERATOR_REFERENCE_COUNT_INTEL: cl_accelerator_info_intel = 0x40
 pub const CL_ACCELERATOR_CONTEXT_INTEL: cl_accelerator_info_intel = 0x4092;
 pub const CL_ACCELERATOR_TYPE_INTEL: cl_accelerator_info_intel = 0x4093;
 
-// cl_motion_detect_desc_intel flags
-pub type cl_motion_detect_desc_intel = cl_uint;
-pub const CL_ME_MB_TYPE_16x16_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_MB_TYPE_8x8_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_MB_TYPE_4x4_INTEL: cl_motion_detect_desc_intel = 0x2;
-
-pub const CL_ME_SUBPIXEL_MODE_INTEGER_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_SUBPIXEL_MODE_HPEL_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_SUBPIXEL_MODE_QPEL_INTEL: cl_motion_detect_desc_intel = 0x2;
-
-pub const CL_ME_SAD_ADJUST_MODE_NONE_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_SAD_ADJUST_MODE_HAAR_INTEL: cl_motion_detect_desc_intel = 0x1;
-
-pub const CL_ME_SEARCH_PATH_RADIUS_2_2_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_SEARCH_PATH_RADIUS_4_4_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_SEARCH_PATH_RADIUS_16_12_INTEL: cl_motion_detect_desc_intel = 0x5;
-
-pub const CL_ME_SKIP_BLOCK_TYPE_16x16_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_CHROMA_INTRA_PREDICT_ENABLED_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_LUMA_INTRA_PREDICT_ENABLED_INTEL: cl_motion_detect_desc_intel = 0x2;
-pub const CL_ME_SKIP_BLOCK_TYPE_8x8_INTEL: cl_motion_detect_desc_intel = 0x4;
-
-pub const CL_ME_FORWARD_INPUT_MODE_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_BACKWARD_INPUT_MODE_INTEL: cl_motion_detect_desc_intel = 0x2;
-pub const CL_ME_BIDIRECTION_INPUT_MODE_INTEL: cl_motion_detect_desc_intel = 0x3;
-
-pub const CL_ME_BIDIR_WEIGHT_QUARTER_INTEL: cl_motion_detect_desc_intel = 16;
-pub const CL_ME_BIDIR_WEIGHT_THIRD_INTEL: cl_motion_detect_desc_intel = 21;
-pub const CL_ME_BIDIR_WEIGHT_HALF_INTEL: cl_motion_detect_desc_intel = 32;
-pub const CL_ME_BIDIR_WEIGHT_TWO_THIRD_INTEL: cl_motion_detect_desc_intel = 43;
-pub const CL_ME_BIDIR_WEIGHT_THREE_QUARTER_INTEL: cl_motion_detect_desc_intel = 48;
-
-pub const CL_ME_COST_PENALTY_NONE_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_COST_PENALTY_LOW_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_COST_PENALTY_NORMAL_INTEL: cl_motion_detect_desc_intel = 0x2;
-pub const CL_ME_COST_PENALTY_HIGH_INTEL: cl_motion_detect_desc_intel = 0x3;
-
-pub const CL_ME_COST_PRECISION_QPEL_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_COST_PRECISION_HPEL_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_COST_PRECISION_PEL_INTEL: cl_motion_detect_desc_intel = 0x2;
-pub const CL_ME_COST_PRECISION_DPEL_INTEL: cl_motion_detect_desc_intel = 0x3;
-
-pub const CL_ME_LUMA_PREDICTOR_MODE_VERTICAL_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_LUMA_PREDICTOR_MODE_DC_INTEL: cl_motion_detect_desc_intel = 0x2;
-pub const CL_ME_LUMA_PREDICTOR_MODE_DIAGONAL_DOWN_LEFT_INTEL: cl_motion_detect_desc_intel = 0x3;
-
-pub const CL_ME_LUMA_PREDICTOR_MODE_DIAGONAL_DOWN_RIGHT_INTEL: cl_motion_detect_desc_intel = 0x4;
-pub const CL_ME_LUMA_PREDICTOR_MODE_PLANE_INTEL: cl_motion_detect_desc_intel = 0x4;
-pub const CL_ME_LUMA_PREDICTOR_MODE_VERTICAL_RIGHT_INTEL: cl_motion_detect_desc_intel = 0x5;
-pub const CL_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_DOWN_INTEL: cl_motion_detect_desc_intel = 0x6;
-pub const CL_ME_LUMA_PREDICTOR_MODE_VERTICAL_LEFT_INTEL: cl_motion_detect_desc_intel = 0x7;
-pub const CL_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_UP_INTEL: cl_motion_detect_desc_intel = 0x8;
-
-pub const CL_ME_CHROMA_PREDICTOR_MODE_DC_INTEL: cl_motion_detect_desc_intel = 0x0;
-pub const CL_ME_CHROMA_PREDICTOR_MODE_HORIZONTAL_INTEL: cl_motion_detect_desc_intel = 0x1;
-pub const CL_ME_CHROMA_PREDICTOR_MODE_VERTICAL_INTEL: cl_motion_detect_desc_intel = 0x2;
-pub const CL_ME_CHROMA_PREDICTOR_MODE_PLANE_INTEL: cl_motion_detect_desc_intel = 0x3;
-
-// cl_device_info
-pub const CL_DEVICE_ME_VERSION_INTEL: cl_device_info = 0x407E;
-
-pub const CL_ME_VERSION_LEGACY_INTEL: cl_uint = 0x0;
-pub const CL_ME_VERSION_ADVANCED_VER_1_INTEL: cl_uint = 0x1;
-pub const CL_ME_VERSION_ADVANCED_VER_2_INTEL: cl_uint = 0x2;
+// error codes
+pub const CL_INVALID_ACCELERATOR_INTEL: cl_int = -1094;
+pub const CL_INVALID_ACCELERATOR_TYPE_INTEL: cl_int = -1095;
+pub const CL_INVALID_ACCELERATOR_DESCRIPTOR_INTEL: cl_int = -1096;
+pub const CL_ACCELERATOR_TYPE_NOT_SUPPORTED_INTEL: cl_int = -1097;
 
 pub type clCreateAcceleratorINTEL_t = unsafe extern "C" fn(
     context: cl_context,
@@ -2453,6 +2367,7 @@ pub type clReleaseAcceleratorINTEL_fn = Option<clReleaseAcceleratorINTEL_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_intel_accelerator")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -2477,48 +2392,133 @@ unsafe extern "system" {
     pub fn clReleaseAcceleratorINTEL(accelerator: cl_accelerator_intel) -> cl_int;
 }
 
+// cl_intel_motion_estimation extension
+#[repr(C)]
+#[derive(Debug, Copy, Clone, Default)]
+pub struct cl_motion_estimation_desc_intel {
+    pub mb_block_type: cl_uint,
+    pub subpixel_mode: cl_uint,
+    pub sad_adjust_mode: cl_uint,
+    pub search_path_type: cl_uint,
+}
+
+// cl_accelerator_type_intel
+pub const CL_ACCELERATOR_TYPE_MOTION_ESTIMATION_INTEL: cl_accelerator_type_intel = 0x0;
+
+// cl_motion_detect_desc_intel flags
+pub type cl_motion_detect_desc_intel = cl_uint;
+pub const CL_ME_MB_TYPE_16x16_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_MB_TYPE_8x8_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_MB_TYPE_4x4_INTEL: cl_motion_detect_desc_intel = 0x2;
+
+pub const CL_ME_SUBPIXEL_MODE_INTEGER_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_SUBPIXEL_MODE_HPEL_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_SUBPIXEL_MODE_QPEL_INTEL: cl_motion_detect_desc_intel = 0x2;
+
+pub const CL_ME_SAD_ADJUST_MODE_NONE_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_SAD_ADJUST_MODE_HAAR_INTEL: cl_motion_detect_desc_intel = 0x1;
+
+pub const CL_ME_SEARCH_PATH_RADIUS_2_2_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_SEARCH_PATH_RADIUS_4_4_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_SEARCH_PATH_RADIUS_16_12_INTEL: cl_motion_detect_desc_intel = 0x5;
+
+// cl_intel_advanced_motion_estimation extension
+
+// cl_device_info
+pub const CL_DEVICE_ME_VERSION_INTEL: cl_device_info = 0x407E;
+
+pub const CL_ME_VERSION_LEGACY_INTEL: cl_uint = 0x0;
+pub const CL_ME_VERSION_ADVANCED_VER_1_INTEL: cl_uint = 0x1;
+pub const CL_ME_VERSION_ADVANCED_VER_2_INTEL: cl_uint = 0x2;
+
+pub const CL_ME_CHROMA_INTRA_PREDICT_ENABLED_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_LUMA_INTRA_PREDICT_ENABLED_INTEL: cl_motion_detect_desc_intel = 0x2;
+
+pub const CL_ME_SKIP_BLOCK_TYPE_16x16_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_SKIP_BLOCK_TYPE_8x8_INTEL: cl_motion_detect_desc_intel = 0x4;
+
+pub const CL_ME_COST_PENALTY_NONE_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_COST_PENALTY_LOW_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_COST_PENALTY_NORMAL_INTEL: cl_motion_detect_desc_intel = 0x2;
+pub const CL_ME_COST_PENALTY_HIGH_INTEL: cl_motion_detect_desc_intel = 0x3;
+
+pub const CL_ME_COST_PRECISION_QPEL_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_COST_PRECISION_HPEL_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_COST_PRECISION_PEL_INTEL: cl_motion_detect_desc_intel = 0x2;
+pub const CL_ME_COST_PRECISION_DPEL_INTEL: cl_motion_detect_desc_intel = 0x3;
+
+pub const CL_ME_LUMA_PREDICTOR_MODE_VERTICAL_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_LUMA_PREDICTOR_MODE_DC_INTEL: cl_motion_detect_desc_intel = 0x2;
+pub const CL_ME_LUMA_PREDICTOR_MODE_DIAGONAL_DOWN_LEFT_INTEL: cl_motion_detect_desc_intel = 0x3;
+pub const CL_ME_LUMA_PREDICTOR_MODE_DIAGONAL_DOWN_RIGHT_INTEL: cl_motion_detect_desc_intel = 0x4;
+pub const CL_ME_LUMA_PREDICTOR_MODE_PLANE_INTEL: cl_motion_detect_desc_intel = 0x4;
+pub const CL_ME_LUMA_PREDICTOR_MODE_VERTICAL_RIGHT_INTEL: cl_motion_detect_desc_intel = 0x5;
+pub const CL_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_DOWN_INTEL: cl_motion_detect_desc_intel = 0x6;
+pub const CL_ME_LUMA_PREDICTOR_MODE_VERTICAL_LEFT_INTEL: cl_motion_detect_desc_intel = 0x7;
+pub const CL_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_UP_INTEL: cl_motion_detect_desc_intel = 0x8;
+
+pub const CL_ME_CHROMA_PREDICTOR_MODE_DC_INTEL: cl_motion_detect_desc_intel = 0x0;
+pub const CL_ME_CHROMA_PREDICTOR_MODE_HORIZONTAL_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_CHROMA_PREDICTOR_MODE_VERTICAL_INTEL: cl_motion_detect_desc_intel = 0x2;
+pub const CL_ME_CHROMA_PREDICTOR_MODE_PLANE_INTEL: cl_motion_detect_desc_intel = 0x3;
+
+pub const CL_ME_FORWARD_INPUT_MODE_INTEL: cl_motion_detect_desc_intel = 0x1;
+pub const CL_ME_BACKWARD_INPUT_MODE_INTEL: cl_motion_detect_desc_intel = 0x2;
+pub const CL_ME_BIDIRECTION_INPUT_MODE_INTEL: cl_motion_detect_desc_intel = 0x3;
+
+pub const CL_ME_BIDIR_WEIGHT_QUARTER_INTEL: cl_motion_detect_desc_intel = 16;
+pub const CL_ME_BIDIR_WEIGHT_THIRD_INTEL: cl_motion_detect_desc_intel = 21;
+pub const CL_ME_BIDIR_WEIGHT_HALF_INTEL: cl_motion_detect_desc_intel = 32;
+pub const CL_ME_BIDIR_WEIGHT_TWO_THIRD_INTEL: cl_motion_detect_desc_intel = 43;
+pub const CL_ME_BIDIR_WEIGHT_THREE_QUARTER_INTEL: cl_motion_detect_desc_intel = 48;
+
 // cl_intel_simultaneous_sharing extension
-pub const CL_DEVICE_SIMULTANEOUS_INTEROPS_INTEL: cl_uint = 0x4104;
-pub const CL_DEVICE_NUM_SIMULTANEOUS_INTEROPS_INTEL: cl_uint = 0x4105;
+pub const CL_DEVICE_SIMULTANEOUS_INTEROPS_INTEL: cl_device_info = 0x4104;
+pub const CL_DEVICE_NUM_SIMULTANEOUS_INTEROPS_INTEL: cl_device_info = 0x4105;
 
 // cl_intel_egl_image_yuv extension
+// cl_egl_image_properties_khr
 pub const CL_EGL_YUV_PLANE_INTEL: cl_uint = 0x4107;
 
 // cl_intel_packed_yuv extension
-pub const CL_YUYV_INTEL: cl_uint = 0x4076;
-pub const CL_UYVY_INTEL: cl_uint = 0x4077;
-pub const CL_YVYU_INTEL: cl_uint = 0x4078;
-pub const CL_VYUY_INTEL: cl_uint = 0x4079;
+pub const CL_YUYV_INTEL: cl_channel_order = 0x4076;
+pub const CL_UYVY_INTEL: cl_channel_order = 0x4077;
+pub const CL_YVYU_INTEL: cl_channel_order = 0x4078;
+pub const CL_VYUY_INTEL: cl_channel_order = 0x4079;
 
 // cl_intel_required_subgroup_size extension
-pub const CL_DEVICE_SUB_GROUP_SIZES_INTEL: cl_uint = 0x4108;
-pub const CL_KERNEL_SPILL_MEM_SIZE_INTEL: cl_uint = 0x4109;
-pub const CL_KERNEL_COMPILE_SUB_GROUP_SIZE_INTEL: cl_uint = 0x410A;
+pub const CL_DEVICE_SUB_GROUP_SIZES_INTEL: cl_device_info = 0x4108;
+
+pub const CL_KERNEL_SPILL_MEM_SIZE_INTEL: cl_kernel_work_group_info = 0x4109;
+
+pub const CL_KERNEL_COMPILE_SUB_GROUP_SIZE_INTEL: cl_kernel_sub_group_info = 0x410A;
 
 // cl_intel_driver_diagnostics extension
+pub type cl_diagnostic_verbose_level_intel = cl_bitfield;
+
 pub const CL_CONTEXT_SHOW_DIAGNOSTICS_INTEL: cl_uint = 0x4106;
 
-pub type cl_diagnostic_verbose_level_intel = cl_bitfield;
 pub const CL_CONTEXT_DIAGNOSTICS_LEVEL_ALL_INTEL: cl_diagnostic_verbose_level_intel = 0xff;
 pub const CL_CONTEXT_DIAGNOSTICS_LEVEL_GOOD_INTEL: cl_diagnostic_verbose_level_intel = 1;
 pub const CL_CONTEXT_DIAGNOSTICS_LEVEL_BAD_INTEL: cl_diagnostic_verbose_level_intel = 1 << 1;
 pub const CL_CONTEXT_DIAGNOSTICS_LEVEL_NEUTRAL_INTEL: cl_diagnostic_verbose_level_intel = 1 << 2;
 
 // cl_intel_planar_yuv extension
-pub const CL_NV12_INTEL: cl_uint = 0x410E;
+pub const CL_NV12_INTEL: cl_channel_order = 0x410E;
 
-pub const CL_MEM_NO_ACCESS_INTEL: cl_uint = 1 << 24;
-pub const CL_MEM_ACCESS_FLAGS_UNRESTRICTED_INTEL: cl_uint = 1 << 25;
+pub const CL_MEM_NO_ACCESS_INTEL: cl_mem_flags = 1 << 24;
+pub const CL_MEM_ACCESS_FLAGS_UNRESTRICTED_INTEL: cl_mem_flags = 1 << 25;
 
-pub const CL_DEVICE_PLANAR_YUV_MAX_WIDTH_INTEL: cl_uint = 0x417E;
-pub const CL_DEVICE_PLANAR_YUV_MAX_HEIGHT_INTEL: cl_uint = 0x417F;
+pub const CL_DEVICE_PLANAR_YUV_MAX_WIDTH_INTEL: cl_device_info = 0x417E;
+pub const CL_DEVICE_PLANAR_YUV_MAX_HEIGHT_INTEL: cl_device_info = 0x417F;
 
 // cl_intel_device_side_avc_motion_estimation extension
 pub type cl_intel_avc_motion_estimation = cl_uint;
 
-pub const CL_DEVICE_AVC_ME_VERSION_INTEL: cl_uint = 0x410B;
-pub const CL_DEVICE_AVC_ME_SUPPORTS_TEXTURE_SAMPLER_USE_INTEL: cl_uint = 0x410C;
-pub const CL_DEVICE_AVC_ME_SUPPORTS_PREEMPTION_INTEL: cl_uint = 0x410D;
+pub const CL_DEVICE_AVC_ME_VERSION_INTEL: cl_device_info = 0x410B;
+pub const CL_DEVICE_AVC_ME_SUPPORTS_TEXTURE_SAMPLER_USE_INTEL: cl_device_info = 0x410C;
+pub const CL_DEVICE_AVC_ME_SUPPORTS_PREEMPTION_INTEL: cl_device_info = 0x410D;
 
 pub const CL_AVC_ME_VERSION_0_INTEL: cl_intel_avc_motion_estimation = 0x0; // No support.
 pub const CL_AVC_ME_VERSION_1_INTEL: cl_intel_avc_motion_estimation = 0x1; // First supported version.
@@ -2642,6 +2642,7 @@ pub const CL_AVC_ME_LUMA_PREDICTOR_MODE_VERTICAL_RIGHT_INTEL: cl_intel_avc_motio
 pub const CL_AVC_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_DOWN_INTEL: cl_intel_avc_motion_estimation = 0x6;
 pub const CL_AVC_ME_LUMA_PREDICTOR_MODE_VERTICAL_LEFT_INTEL: cl_intel_avc_motion_estimation = 0x7;
 pub const CL_AVC_ME_LUMA_PREDICTOR_MODE_HORIZONTAL_UP_INTEL: cl_intel_avc_motion_estimation = 0x8;
+
 pub const CL_AVC_ME_CHROMA_PREDICTOR_MODE_DC_INTEL: cl_intel_avc_motion_estimation = 0x0;
 pub const CL_AVC_ME_CHROMA_PREDICTOR_MODE_HORIZONTAL_INTEL: cl_intel_avc_motion_estimation = 0x1;
 pub const CL_AVC_ME_CHROMA_PREDICTOR_MODE_VERTICAL_INTEL: cl_intel_avc_motion_estimation = 0x2;
@@ -2799,30 +2800,9 @@ pub type clEnqueueMemAdviseINTEL_t = unsafe extern "C" fn(
 ) -> cl_int;
 pub type clEnqueueMemAdviseINTEL_fn = Option<clEnqueueMemAdviseINTEL_t>;
 
-pub type clEnqueueMigrateMemINTEL_t = unsafe extern "C" fn(
-    command_queue: cl_command_queue,
-    ptr: *const c_void,
-    size: size_t,
-    flags: cl_mem_migration_flags,
-    num_events_in_wait_list: cl_uint,
-    event_wait_list: *const cl_event,
-    event: *mut cl_event,
-) -> cl_int;
-pub type clEnqueueMigrateMemINTEL_fn = Option<clEnqueueMigrateMemINTEL_t>;
-
-pub type clEnqueueMemsetINTEL_t = unsafe extern "C" fn(
-    command_queue: cl_command_queue,
-    dst_ptr: *mut c_void,
-    value: cl_int,
-    size: size_t,
-    num_events_in_wait_list: cl_uint,
-    event_wait_list: *const cl_event,
-    event: *mut cl_event,
-) -> cl_int;
-pub type clEnqueueMemsetINTEL_fn = Option<clEnqueueMemsetINTEL_t>;
-
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_intel_unified_shared_memory")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -2902,7 +2882,24 @@ unsafe extern "system" {
         event_wait_list: *const cl_event,
         event: *mut cl_event,
     ) -> cl_int;
+}
 
+pub type clEnqueueMigrateMemINTEL_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    ptr: *const c_void,
+    size: size_t,
+    flags: cl_mem_migration_flags,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueMigrateMemINTEL_fn = Option<clEnqueueMigrateMemINTEL_t>;
+
+#[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
+#[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
+#[cfg(feature = "static")]
+unsafe extern "system" {
     pub fn clEnqueueMigrateMemINTEL(
         command_queue: cl_command_queue,
         ptr: *const c_void,
@@ -2912,7 +2909,26 @@ unsafe extern "system" {
         event_wait_list: *const cl_event,
         event: *mut cl_event,
     ) -> cl_int;
+}
 
+// deprecated, use clEnqueueMemFillINTEL instead
+pub type clEnqueueMemsetINTEL_t = unsafe extern "C" fn(
+    command_queue: cl_command_queue,
+    dst_ptr: *mut c_void,
+    value: cl_int,
+    size: size_t,
+    num_events_in_wait_list: cl_uint,
+    event_wait_list: *const cl_event,
+    event: *mut cl_event,
+) -> cl_int;
+pub type clEnqueueMemsetINTEL_fn = Option<clEnqueueMemsetINTEL_t>;
+
+#[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
+#[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
+#[cfg(feature = "static")]
+unsafe extern "system" {
+    // deprecated, use clEnqueueMemFillINTEL instead
     pub fn clEnqueueMemsetINTEL(
         command_queue: cl_command_queue,
         dst_ptr: *mut c_void,
@@ -2943,6 +2959,7 @@ pub type clCreateBufferWithPropertiesINTEL_fn = Option<clCreateBufferWithPropert
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_intel_create_buffer_with_properties")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -2995,6 +3012,7 @@ pub type clEnqueueWriteHostPipeINTEL_fn = Option<clEnqueueWriteHostPipeINTEL_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_intel_program_scope_host_pipe")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -3088,8 +3106,8 @@ pub const CL_QUEUE_NO_SYNC_OPERATIONS_INTEL: cl_command_queue_properties = 1 << 
 
 pub type cl_image_requirements_info_ext = cl_uint;
 
-pub const CL_IMAGE_REQUIREMENTS_ROW_PITCH_ALIGNMENT_EXT: cl_image_requirements_info_ext = 0x1290;
 pub const CL_IMAGE_REQUIREMENTS_BASE_ADDRESS_ALIGNMENT_EXT: cl_image_requirements_info_ext = 0x1292;
+pub const CL_IMAGE_REQUIREMENTS_ROW_PITCH_ALIGNMENT_EXT: cl_image_requirements_info_ext = 0x1290;
 pub const CL_IMAGE_REQUIREMENTS_SIZE_EXT: cl_image_requirements_info_ext = 0x12B2;
 pub const CL_IMAGE_REQUIREMENTS_MAX_WIDTH_EXT: cl_image_requirements_info_ext = 0x12B3;
 pub const CL_IMAGE_REQUIREMENTS_MAX_HEIGHT_EXT: cl_image_requirements_info_ext = 0x12B4;
@@ -3111,6 +3129,7 @@ pub type clGetImageRequirementsInfoEXT_fn = Option<clGetImageRequirementsInfoEXT
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_ext_image_requirements_info")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -3136,6 +3155,11 @@ pub const CL_IMAGE_REQUIREMENTS_SLICE_PITCH_ALIGNMENT_EXT: cl_image_requirements
 
 pub type cl_icdl_info = cl_uint;
 
+pub const CL_ICDL_OCL_VERSION: cl_icdl_info = 1;
+pub const CL_ICDL_VERSION: cl_icdl_info = 2;
+pub const CL_ICDL_NAME: cl_icdl_info = 3;
+pub const CL_ICDL_VENDOR: cl_icdl_info = 4;
+
 pub type clGetICDLoaderInfoOCLICD_t = unsafe extern "C" fn(
     param_name: cl_icdl_info,
     param_value_size: size_t,
@@ -3146,6 +3170,7 @@ pub type clGetICDLoaderInfoOCLICD_fn = Option<clGetICDLoaderInfoOCLICD_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_loader_info")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -3157,9 +3182,30 @@ unsafe extern "system" {
     ) -> cl_int;
 }
 
-// cl_pocl_content_size
+// cl_ext_float_atomics
 
 pub type cl_device_fp_atomic_capabilities_ext = cl_bitfield;
+
+// cl_device_fp_atomic_capabilities_ext
+pub const CL_DEVICE_GLOBAL_FP_ATOMIC_LOAD_STORE_EXT: cl_device_fp_atomic_capabilities_ext = 1 << 0;
+pub const CL_DEVICE_GLOBAL_FP_ATOMIC_ADD_EXT: cl_device_fp_atomic_capabilities_ext = 1 << 1;
+pub const CL_DEVICE_GLOBAL_FP_ATOMIC_MIN_MAX_EXT: cl_device_fp_atomic_capabilities_ext = 1 << 2;
+pub const CL_DEVICE_LOCAL_FP_ATOMIC_LOAD_STORE_EXT: cl_device_fp_atomic_capabilities_ext = 1 << 16;
+pub const CL_DEVICE_LOCAL_FP_ATOMIC_ADD_EXT: cl_device_fp_atomic_capabilities_ext = 1 << 17;
+pub const CL_DEVICE_LOCAL_FP_ATOMIC_MIN_MAX_EXT: cl_device_fp_atomic_capabilities_ext = 1 << 18;
+
+// cl_device_info
+pub const CL_DEVICE_SINGLE_FP_ATOMIC_CAPABILITIES_EXT: cl_device_info = 0x4231;
+pub const CL_DEVICE_DOUBLE_FP_ATOMIC_CAPABILITIES_EXT: cl_device_info = 0x4232;
+pub const CL_DEVICE_HALF_FP_ATOMIC_CAPABILITIES_EXT: cl_device_info = 0x4233;
+
+// cl_intel_create_mem_object_properties
+
+// cl_mem_properties
+pub const CL_MEM_LOCALLY_UNCACHED_RESOURCE_INTEL: cl_mem_properties = 0x4218;
+pub const CL_MEM_DEVICE_ID_INTEL: cl_mem_properties = 0x4219;
+
+// cl_pocl_content_size
 
 pub type clSetContentSizeBufferPoCL_t =
     unsafe extern "C" fn(buffer: cl_mem, content_size_buffer: cl_mem) -> cl_int;
@@ -3167,6 +3213,7 @@ pub type clSetContentSizeBufferPoCL_fn = Option<clSetContentSizeBufferPoCL_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_pocl_content_size")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -3175,21 +3222,35 @@ unsafe extern "system" {
 
 // cl_ext_image_raw10_raw12
 
-pub const CL_UNSIGNED_INT_RAW10_EXT: cl_uint = 0x10E3;
-pub const CL_UNSIGNED_INT_RAW12_EXT: cl_uint = 0x10E4;
+pub const CL_UNSIGNED_INT_RAW10_EXT: cl_channel_type = 0x10E3;
+pub const CL_UNSIGNED_INT_RAW12_EXT: cl_channel_type = 0x10E4;
 
 // cl_khr_cooperative_matrix
 
 pub const CL_DEVICE_COOPERATIVE_MATRIX_POINTER_ALIGNMENT_KHR: cl_device_info = 0x107A;
 pub const CL_DEVICE_COOPERATIVE_MATRIX_STRIDE_MULTIPLE_KHR: cl_device_info = 0x107B;
 
+pub type cl_device_cooperative_matrix_component_type_khr = cl_uint;
 pub type cl_device_cooperative_matrix_info_khr = cl_uint;
+
 pub const CL_DEVICE_COOPERATIVE_MATRIX_DEFAULT_SUB_GROUP_VARIANTS_KHR:
     cl_device_cooperative_matrix_info_khr = 0x1078;
 pub const CL_DEVICE_COOPERATIVE_MATRIX_SUB_GROUP_VARIANTS_KHR:
     cl_device_cooperative_matrix_info_khr = 0x1079;
 
-pub type cl_device_cooperative_matrix_component_type_khr = cl_uint;
+#[repr(C)]
+#[derive(Debug, Copy, Clone)]
+pub struct _cl_device_cooperative_matrix_variant_khr {
+    pub m_size: cl_uint,
+    pub n_size: cl_uint,
+    pub k_size: cl_uint,
+    pub a_type: cl_device_cooperative_matrix_component_type_khr,
+    pub b_type: cl_device_cooperative_matrix_component_type_khr,
+    pub c_type: cl_device_cooperative_matrix_component_type_khr,
+    pub result_type: cl_device_cooperative_matrix_component_type_khr,
+    pub saturating_accumulation: cl_bool,
+}
+
 pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP16_KHR:
     cl_device_cooperative_matrix_component_type_khr = 0;
 pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_FP32_KHR:
@@ -3228,6 +3289,7 @@ pub type clGetDeviceCooperativeMatrixInfoKHR_fn = clGetDeviceCooperativeMatrixIn
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_khr_cooperative_matrix")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -3464,6 +3526,7 @@ pub type clSetKernelArgDevicePointerEXT_fn = Option<clSetKernelArgDevicePointerE
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_ext_buffer_device_address")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
@@ -3567,11 +3630,16 @@ pub type clCancelCommandsIMG_fn = Option<clCancelCommandsIMG_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_img_cancel_command")]
 #[cfg(feature = "static")]
 unsafe extern "system" {
     pub fn clCancelCommandsIMG(event_list: *const cl_event, num_events_in_list: usize) -> cl_int;
 }
+
+// cl_img_external_semaphore_fast_path (beta)
+
+pub const CL_SEMAPHORE_FAST_PATH_IMG: cl_semaphore_properties_khr = 0x422D;
 
 // cl_img_safety_mechanisms
 
@@ -3587,10 +3655,37 @@ pub const CL_DEVICE_WORKGROUP_PROTECTION_DEVICE_ENQUEUE_CAPABILITIES_IMG: cl_dev
 pub const CL_DEVICE_SAFETY_MEM_SIZE_IMG: cl_device_info = 0x40DC;
 
 pub const CL_ECC_RECOVERED_IMG: u32 = 0x40DD;
-pub const CL_PAGE_FAULT_IMG: i32 = -1127;
-pub const CL_SAFETY_FAULT_IMG: i32 = -1128;
-pub const CL_GENERAL_FAULT_IMG: i32 = -1129;
-pub const CL_ECC_UNRECOVERED_IMG: i32 = -1130;
+pub const CL_PAGE_FAULT_IMG: cl_int = -1127;
+pub const CL_SAFETY_FAULT_IMG: cl_int = -1128;
+pub const CL_GENERAL_FAULT_IMG: cl_int = -1129;
+pub const CL_ECC_UNRECOVERED_IMG: cl_int = -1130;
+
+// cl_img_scheduling_controls
+
+pub type cl_device_scheduling_controls_capabilities_img = cl_bitfield;
+
+pub const CL_DEVICE_WORK_GROUP_SCHEDULING_ALGORITHM_LINEAR_ORDER_IMG:
+    cl_device_scheduling_controls_capabilities_img = 1 << 0;
+pub const CL_DEVICE_WORK_GROUP_SCHEDULING_ALGORITHM_MORTON_ORDER_IMG:
+    cl_device_scheduling_controls_capabilities_img = 1 << 1;
+pub const CL_DEVICE_WORK_GROUP_SCHEDULING_ALGORITHM_TWOD_MORTON_ORDER_IMG:
+    cl_device_scheduling_controls_capabilities_img = 1 << 2;
+pub const CL_DEVICE_WORK_GROUP_SCHEDULING_ALGORITHM_THREED_MORTON_ORDER_IMG:
+    cl_device_scheduling_controls_capabilities_img = 1 << 3;
+pub const CL_DEVICE_WORK_GROUP_ARBITRATION_ALGORITHM_TASK_DEMAND_IMG:
+    cl_device_scheduling_controls_capabilities_img = 1 << 8;
+pub const CL_DEVICE_WORK_GROUP_ARBITRATION_ALGORITHM_ROUND_ROBIN_IMG:
+    cl_device_scheduling_controls_capabilities_img = 1 << 9;
+pub const CL_DEVICE_WORK_GROUP_EXECUTE_COUNT_IMG: cl_device_scheduling_controls_capabilities_img =
+    1 << 10;
+
+pub const CL_DEVICE_SCHEDULING_CONTROLS_CAPABILITIES_IMG: cl_device_info = 0x4222;
+
+pub const CL_COMMAND_QUEUE_SCHEDULING_WORK_GROUP_SCHEDULING_ALGORITHM_IMG: cl_queue_properties =
+    0x4223;
+pub const CL_COMMAND_QUEUE_SCHEDULING_WORK_GROUP_ARBITRATION_ALGORITHM_IMG: cl_queue_properties =
+    0x4224;
+pub const CL_COMMAND_QUEUE_SCHEDULING_WORK_GROUP_EXECUTE_COUNT_IMG: cl_queue_properties = 0x422B;
 
 // cl_img_unified_svm_external_memory_dma_buf (beta)
 
@@ -3602,7 +3697,7 @@ pub const CL_SVM_ALLOC_EXTERNAL_MEMORY_DMA_BUF_IMG: cl_svm_alloc_properties_khr 
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
-pub struct _cl_kernel_allocation_info_intel {
+pub struct cl_kernel_allocation_info_intel {
     pub base: *mut c_void,
     pub size: usize,
     pub type_: cl_unified_shared_memory_type_intel,
@@ -3610,7 +3705,23 @@ pub struct _cl_kernel_allocation_info_intel {
 }
 
 // cl_kernel_work_group_info
-pub const CL_KERNEL_ALLOCATIONS_INFO_INTEL: u32 = 0x425A;
+pub const CL_KERNEL_ALLOCATIONS_INFO_INTEL: cl_kernel_work_group_info = 0x425A;
+
+// cl_intel_level_zero_interop
+
+pub const CL_CONTEXT_L0_HANDLE_INTEL: cl_context_properties = 0x42B0;
+
+pub const CL_QUEUE_L0_IMMEDIATE_CMD_LIST_HANDLE_INTEL: cl_queue_properties = 0x42B1;
+
+pub const CL_EVENT_L0_HANDLE_INTEL: cl_event_info = 0x42B2;
+
+pub const CL_MEM_L0_HANDLE_INTEL: cl_mem_properties = 0x42B3;
+pub const CL_IMAGE_L0_HANDLE_INTEL: cl_mem_properties = 0x42B6;
+pub const CL_IMAGE_L0_HANDLE_LIST_END_INTEL: cl_mem_properties = 0;
+
+pub const CL_DEVICE_L0_HANDLE_INTEL: cl_device_info = 0x42B4;
+
+pub const CL_PLATFORM_L0_DRIVER_HANDLE_INTEL: cl_platform_info = 0x42B5;
 
 // cl_qcom_perf_hint
 
@@ -3628,6 +3739,7 @@ pub type clSetPerfHintQCOM_fn = Option<clSetPerfHintQCOM_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]
+#[cfg(not(feature = "CL_NO_NON_ICD_DISPATCH_EXTENSION_PROTOTYPES"))]
 #[cfg(feature = "cl_qcom_perf_hint")]
 #[cfg(feature = "static")]
 unsafe extern "system" {

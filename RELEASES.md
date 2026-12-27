@@ -1,11 +1,10 @@
 # Releases
 
-## Version 0.6.7 (2026-12-17)
+## Version 0.6.8 (2026-12-27)
 
 ### Changes
 
-* Incorporate latest OpenCL-Headers changes and
-change OpenGL and Direct3D extension function type definitions.
+* Add OpenCL extension names and change remaining function type definitions.
 
 ## Version 0.6.6 (2026-12-12)
 

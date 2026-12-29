@@ -19,14 +19,19 @@
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
 pub use super::cl::{
-    cl_bitfield, cl_bool, cl_channel_order, cl_channel_type, cl_command_queue,
-    cl_command_queue_properties, cl_command_type, cl_context, cl_context_info,
-    cl_context_properties, cl_device_id, cl_device_info, cl_event, cl_event_info, cl_image_desc,
-    cl_image_format, cl_kernel, cl_kernel_exec_info, cl_kernel_info, cl_kernel_sub_group_info,
-    cl_kernel_work_group_info, cl_map_flags, cl_mem, cl_mem_flags, cl_mem_info,
-    cl_mem_migration_flags, cl_mem_properties, cl_platform_id, cl_platform_info, cl_program,
-    cl_program_binary_type, cl_program_info, cl_properties, cl_queue_properties,
-    cl_sampler_properties,
+    CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED,
+    CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT,
+    CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES, CL_DEVICE_LUID, CL_DEVICE_LUID_VALID,
+    CL_DEVICE_NODE_MASK, CL_DEVICE_SPIRV_CAPABILITIES, CL_DEVICE_SPIRV_EXTENDED_INSTRUCTION_SETS,
+    CL_DEVICE_SPIRV_EXTENSIONS, CL_DEVICE_UUID, CL_DRIVER_UUID,
+    CL_PLATFORM_EXTENSIONS_WITH_VERSION, CL_PLATFORM_NUMERIC_VERSION, cl_bitfield, cl_bool,
+    cl_channel_order, cl_channel_type, cl_command_queue, cl_command_queue_properties,
+    cl_command_type, cl_context, cl_context_info, cl_context_properties, cl_device_id,
+    cl_device_info, cl_event, cl_event_info, cl_image_desc, cl_image_format, cl_kernel,
+    cl_kernel_exec_info, cl_kernel_info, cl_kernel_sub_group_info, cl_kernel_work_group_info,
+    cl_map_flags, cl_mem, cl_mem_flags, cl_mem_info, cl_mem_migration_flags, cl_mem_properties,
+    cl_platform_id, cl_platform_info, cl_program, cl_program_binary_type, cl_program_info,
+    cl_properties, cl_queue_properties, cl_sampler_properties,
 };
 use super::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 
@@ -1602,8 +1607,9 @@ pub struct cl_name_version_khr {
 }
 
 // cl_platform_info
-pub const CL_PLATFORM_NUMERIC_VERSION_KHR: cl_platform_info = 0x0906;
-pub const CL_PLATFORM_EXTENSIONS_WITH_VERSION_KHR: cl_platform_info = 0x0907;
+pub const CL_PLATFORM_NUMERIC_VERSION_KHR: cl_platform_info = CL_PLATFORM_NUMERIC_VERSION;
+pub const CL_PLATFORM_EXTENSIONS_WITH_VERSION_KHR: cl_platform_info =
+    CL_PLATFORM_EXTENSIONS_WITH_VERSION;
 
 // cl_device_info
 pub const CL_DEVICE_NUMERIC_VERSION_KHR: cl_device_info = 0x105E;
@@ -1617,11 +1623,11 @@ pub const CL_DEVICE_BUILT_IN_KERNELS_WITH_VERSION_KHR: cl_device_info = 0x1062;
 pub const CL_UUID_SIZE_KHR: size_t = 16;
 pub const CL_LUID_SIZE_KHR: size_t = 8;
 
-pub const CL_DEVICE_UUID_KHR: cl_device_info = 0x106A;
-pub const CL_DRIVER_UUID_KHR: cl_device_info = 0x106B;
-pub const CL_DEVICE_LUID_VALID_KHR: cl_device_info = 0x106C;
-pub const CL_DEVICE_LUID_KHR: cl_device_info = 0x106D;
-pub const CL_DEVICE_NODE_MASK_KHR: cl_device_info = 0x106E;
+pub const CL_DEVICE_UUID_KHR: cl_device_info = CL_DEVICE_UUID;
+pub const CL_DRIVER_UUID_KHR: cl_device_info = CL_DRIVER_UUID;
+pub const CL_DEVICE_LUID_VALID_KHR: cl_device_info = CL_DEVICE_LUID_VALID;
+pub const CL_DEVICE_LUID_KHR: cl_device_info = CL_DEVICE_LUID;
+pub const CL_DEVICE_NODE_MASK_KHR: cl_device_info = CL_DEVICE_NODE_MASK;
 
 // cl_khr_pci_bus_info
 #[repr(C)]
@@ -1686,10 +1692,12 @@ pub const CL_DEVICE_INTEGER_DOT_PRODUCT_INPUT_4x8BIT_KHR:
     cl_device_integer_dot_product_capabilities_khr = 1 << 1;
 
 // cl_device_info
-pub const CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES_KHR: cl_device_info = 0x1073;
-pub const CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT_KHR: cl_device_info = 0x1074;
+pub const CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES_KHR: cl_device_info =
+    CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES;
+pub const CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT_KHR: cl_device_info =
+    CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT;
 pub const CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED_KHR: cl_device_info =
-    0x1075;
+    CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED;
 
 // cl_khr_external_memory
 
@@ -3322,9 +3330,10 @@ pub const CL_DEVICE_KERNEL_CLOCK_SCOPE_SUB_GROUP_KHR: cl_device_kernel_clock_cap
 
 // cl_khr_spirv_queries
 
-pub const CL_DEVICE_SPIRV_EXTENDED_INSTRUCTION_SETS_KHR: cl_device_info = 0x12B9;
-pub const CL_DEVICE_SPIRV_EXTENSIONS_KHR: cl_device_info = 0x12BA;
-pub const CL_DEVICE_SPIRV_CAPABILITIES_KHR: cl_device_info = 0x12BB;
+pub const CL_DEVICE_SPIRV_EXTENDED_INSTRUCTION_SETS_KHR: cl_device_info =
+    CL_DEVICE_SPIRV_EXTENDED_INSTRUCTION_SETS;
+pub const CL_DEVICE_SPIRV_EXTENSIONS_KHR: cl_device_info = CL_DEVICE_SPIRV_EXTENSIONS;
+pub const CL_DEVICE_SPIRV_CAPABILITIES_KHR: cl_device_info = CL_DEVICE_SPIRV_CAPABILITIES;
 
 // cl_khr_unified_svm (beta)
 

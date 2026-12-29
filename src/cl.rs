@@ -322,10 +322,10 @@ pub const CL_DEVICE_VENDOR_ID: cl_device_info = 0x1001;
 pub const CL_DEVICE_MAX_COMPUTE_UNITS: cl_device_info = 0x1002;
 pub const CL_DEVICE_MAX_WORK_ITEM_DIMENSIONS: cl_device_info = 0x1003;
 pub const CL_DEVICE_MAX_WORK_GROUP_SIZE: cl_device_info = 0x1004;
-pub const CL_DEVICE_MAX_WORK_ITEM_SIZES: cl_device_info = 0x1005; // deprecated
 // #ifdef CL_VERSION_3_1
 pub const CL_DEVICE_MAX_WORK_GROUP_SIZES: cl_device_info = 0x1005;
 // #endif
+pub const CL_DEVICE_MAX_WORK_ITEM_SIZES: cl_device_info = CL_DEVICE_MAX_WORK_GROUP_SIZES; // deprecated
 pub const CL_DEVICE_PREFERRED_VECTOR_WIDTH_CHAR: cl_device_info = 0x1006;
 pub const CL_DEVICE_PREFERRED_VECTOR_WIDTH_SHORT: cl_device_info = 0x1007;
 pub const CL_DEVICE_PREFERRED_VECTOR_WIDTH_INT: cl_device_info = 0x1008;

@@ -75,9 +75,6 @@ cl_loader_layers = []
 cl_img_cancel_command = []
 cl_qcom_perf_hint = []
 
-[dependencies]
-libc = "0.2"
-
 [lints.clippy]
 enum_glob_use = "deny"
 nursery = "deny"

@@ -18,7 +18,7 @@
 
 use crate::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 #[allow(unused_imports)]
-use libc::{c_char, c_uchar, c_void, intptr_t, size_t};
+use core::ffi::{c_char, c_uchar, c_void};
 
 pub type cl_platform_id = *mut c_void;
 pub type cl_device_id = *mut c_void;
@@ -45,11 +45,11 @@ pub type cl_device_svm_capabilities = cl_bitfield;
 // #endif
 pub type cl_command_queue_properties = cl_bitfield;
 // #ifdef CL_VERSION_1_2
-pub type cl_device_partition_property = intptr_t;
+pub type cl_device_partition_property = isize;
 pub type cl_device_affinity_domain = cl_bitfield;
 // #endif
 
-pub type cl_context_properties = intptr_t;
+pub type cl_context_properties = isize;
 pub type cl_context_info = cl_uint;
 // #ifdef CL_VERSION_2_0
 pub type cl_queue_properties = cl_properties;
@@ -75,7 +75,7 @@ pub type cl_filter_mode = cl_uint;
 pub type cl_sampler_info = cl_uint;
 pub type cl_map_flags = cl_bitfield;
 // #ifdef CL_VERSION_2_0
-pub type cl_pipe_properties = intptr_t;
+pub type cl_pipe_properties = isize;
 pub type cl_pipe_info = cl_uint;
 // #endif
 pub type cl_program_info = cl_uint;
@@ -126,12 +126,12 @@ pub struct cl_image_format {
 #[derive(Debug, Copy, Clone)]
 pub struct _cl_image_desc {
     pub image_type: cl_mem_object_type,
-    pub image_width: size_t,
-    pub image_height: size_t,
-    pub image_depth: size_t,
-    pub image_array_size: size_t,
-    pub image_row_pitch: size_t,
-    pub image_slice_pitch: size_t,
+    pub image_width: usize,
+    pub image_height: usize,
+    pub image_depth: usize,
+    pub image_array_size: usize,
+    pub image_row_pitch: usize,
+    pub image_slice_pitch: usize,
     pub num_mip_levels: cl_uint,
     pub num_samples: cl_uint,
     pub buffer: cl_mem,
@@ -172,8 +172,8 @@ pub type cl_image_desc = _cl_image_desc;
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct cl_buffer_region {
-    pub origin: size_t,
-    pub size: size_t,
+    pub origin: usize,
+    pub size: usize,
 }
 
 // #endif
@@ -1006,9 +1006,9 @@ unsafe extern "system" {
     pub fn clGetPlatformInfo(
         platform: cl_platform_id,
         param_name: cl_platform_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     // Device APIs
@@ -1023,9 +1023,9 @@ unsafe extern "system" {
     pub fn clGetDeviceInfo(
         device: cl_device_id,
         param_name: cl_device_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_1_2")]
@@ -1069,7 +1069,7 @@ unsafe extern "system" {
             unsafe extern "C" fn(
                 errinfo: *const c_char,
                 private_info: *const c_void,
-                cb: size_t,
+                cb: usize,
                 user_data: *mut c_void,
             ),
         >,
@@ -1084,7 +1084,7 @@ unsafe extern "system" {
             unsafe extern "C" fn(
                 errinfo: *const c_char,
                 private_info: *const c_void,
-                cb: size_t,
+                cb: usize,
                 user_data: *mut c_void,
             ),
         >,
@@ -1099,9 +1099,9 @@ unsafe extern "system" {
     pub fn clGetContextInfo(
         context: cl_context,
         param_name: cl_context_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_3_0")]
@@ -1128,16 +1128,16 @@ unsafe extern "system" {
     pub fn clGetCommandQueueInfo(
         command_queue: cl_command_queue,
         param_name: cl_command_queue_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     // Memory Object APIs
     pub fn clCreateBuffer(
         context: cl_context,
         flags: cl_mem_flags,
-        size: size_t,
+        size: usize,
         host_ptr: *mut c_void,
         errcode_ret: *mut cl_int,
     ) -> cl_mem;
@@ -1175,7 +1175,7 @@ unsafe extern "system" {
         context: cl_context,
         properties: *const cl_mem_properties,
         flags: cl_mem_flags,
-        size: size_t,
+        size: usize,
         host_ptr: *mut c_void,
         errcode_ret: *mut cl_int,
     ) -> cl_mem;
@@ -1207,26 +1207,26 @@ unsafe extern "system" {
     pub fn clGetMemObjectInfo(
         memobj: cl_mem,
         param_name: cl_mem_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clGetImageInfo(
         image: cl_mem,
         param_name: cl_image_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_2_0")]
     pub fn clGetPipeInfo(
         pipe: cl_mem,
         param_name: cl_pipe_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_1_1")]
@@ -1242,7 +1242,7 @@ unsafe extern "system" {
     pub fn clSVMAlloc(
         context: cl_context,
         flags: cl_svm_mem_flags,
-        size: size_t,
+        size: usize,
         alignment: cl_uint,
     ) -> *mut c_void;
 
@@ -1265,9 +1265,9 @@ unsafe extern "system" {
     pub fn clGetSamplerInfo(
         sampler: cl_sampler,
         param_name: cl_sampler_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     // Program Object APIs
@@ -1275,7 +1275,7 @@ unsafe extern "system" {
         context: cl_context,
         count: cl_uint,
         strings: *const *const c_char,
-        lengths: *const size_t,
+        lengths: *const usize,
         errcode_ret: *mut cl_int,
     ) -> cl_program;
 
@@ -1283,7 +1283,7 @@ unsafe extern "system" {
         context: cl_context,
         num_devices: cl_uint,
         device_list: *const cl_device_id,
-        lengths: *const size_t,
+        lengths: *const usize,
         binaries: *const *const c_uchar,
         binary_status: *mut cl_int,
         errcode_ret: *mut cl_int,
@@ -1302,7 +1302,7 @@ unsafe extern "system" {
     pub fn clCreateProgramWithIL(
         context: cl_context,
         il: *const c_void,
-        length: size_t,
+        length: usize,
         errcode_ret: *mut cl_int,
     ) -> cl_program;
 
@@ -1360,7 +1360,7 @@ unsafe extern "system" {
     pub fn clSetProgramSpecializationConstant(
         program: cl_program,
         spec_id: cl_uint,
-        spec_size: size_t,
+        spec_size: usize,
         spec_value: *const c_void,
     ) -> cl_int;
 
@@ -1370,18 +1370,18 @@ unsafe extern "system" {
     pub fn clGetProgramInfo(
         program: cl_program,
         param_name: cl_program_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clGetProgramBuildInfo(
         program: cl_program,
         device: cl_device_id,
         param_name: cl_program_build_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     // Kernel Object APIs
@@ -1408,7 +1408,7 @@ unsafe extern "system" {
     pub fn clSetKernelArg(
         kernel: cl_kernel,
         arg_index: cl_uint,
-        arg_size: size_t,
+        arg_size: usize,
         arg_value: *const c_void,
     ) -> cl_int;
 
@@ -1423,16 +1423,16 @@ unsafe extern "system" {
     pub fn clSetKernelExecInfo(
         kernel: cl_kernel,
         param_name: cl_kernel_exec_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *const c_void,
     ) -> cl_int;
 
     pub fn clGetKernelInfo(
         kernel: cl_kernel,
         param_name: cl_kernel_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_1_2")]
@@ -1440,18 +1440,18 @@ unsafe extern "system" {
         kernel: cl_kernel,
         arg_index: cl_uint,
         param_name: cl_kernel_arg_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clGetKernelWorkGroupInfo(
         kernel: cl_kernel,
         device: cl_device_id,
         param_name: cl_kernel_work_group_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_2_1")]
@@ -1459,11 +1459,11 @@ unsafe extern "system" {
         kernel: cl_kernel,
         device: cl_device_id,
         param_name: cl_kernel_sub_group_info,
-        input_value_size: size_t,
+        input_value_size: usize,
         input_value: *const c_void,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     // Event Object APIs
@@ -1472,9 +1472,9 @@ unsafe extern "system" {
     pub fn clGetEventInfo(
         event: cl_event,
         param_name: cl_event_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     #[cfg(feature = "CL_VERSION_1_1")]
@@ -1505,9 +1505,9 @@ unsafe extern "system" {
     pub fn clGetEventProfilingInfo(
         event: cl_event,
         param_name: cl_profiling_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     // Flush and Finish APIs
@@ -1520,8 +1520,8 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         buffer: cl_mem,
         blocking_read: cl_bool,
-        offset: size_t,
-        cb: size_t,
+        offset: usize,
+        cb: usize,
         ptr: *mut c_void,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1533,13 +1533,13 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         buffer: cl_mem,
         blocking_read: cl_bool,
-        buffer_origin: *const size_t,
-        host_origin: *const size_t,
-        region: *const size_t,
-        buffer_row_pitch: size_t,
-        buffer_slc_pitch: size_t,
-        host_row_pitch: size_t,
-        host_slc_pitch: size_t,
+        buffer_origin: *const usize,
+        host_origin: *const usize,
+        region: *const usize,
+        buffer_row_pitch: usize,
+        buffer_slc_pitch: usize,
+        host_row_pitch: usize,
+        host_slc_pitch: usize,
         ptr: *mut c_void,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1550,8 +1550,8 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         buffer: cl_mem,
         blocking_write: cl_bool,
-        offset: size_t,
-        cb: size_t,
+        offset: usize,
+        cb: usize,
         ptr: *const c_void,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1563,13 +1563,13 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         buffer: cl_mem,
         blocking_write: cl_bool,
-        buffer_origin: *const size_t,
-        host_origin: *const size_t,
-        region: *const size_t,
-        buffer_row_pitch: size_t,
-        buffer_slc_pitch: size_t,
-        host_row_pitch: size_t,
-        host_slc_pitch: size_t,
+        buffer_origin: *const usize,
+        host_origin: *const usize,
+        region: *const usize,
+        buffer_row_pitch: usize,
+        buffer_slc_pitch: usize,
+        host_row_pitch: usize,
+        host_slc_pitch: usize,
         ptr: *const c_void,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1581,9 +1581,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         buffer: cl_mem,
         pattern: *const c_void,
-        pattern_size: size_t,
-        offset: size_t,
-        size: size_t,
+        pattern_size: usize,
+        offset: usize,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1593,9 +1593,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         src_buffer: cl_mem,
         dst_buffer: cl_mem,
-        src_offset: size_t,
-        dst_offset: size_t,
-        cb: size_t,
+        src_offset: usize,
+        dst_offset: usize,
+        cb: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1606,13 +1606,13 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         src_buffer: cl_mem,
         dst_buffer: cl_mem,
-        src_origin: *const size_t,
-        dst_origin: *const size_t,
-        region: *const size_t,
-        src_row_pitch: size_t,
-        src_slice_pitch: size_t,
-        dst_row_pitch: size_t,
-        dst_slice_pitch: size_t,
+        src_origin: *const usize,
+        dst_origin: *const usize,
+        region: *const usize,
+        src_row_pitch: usize,
+        src_slice_pitch: usize,
+        dst_row_pitch: usize,
+        dst_slice_pitch: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1622,10 +1622,10 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         image: cl_mem,
         blocking_read: cl_bool,
-        origin: *const size_t,
-        region: *const size_t,
-        row_pitch: size_t,
-        slice_pitch: size_t,
+        origin: *const usize,
+        region: *const usize,
+        row_pitch: usize,
+        slice_pitch: usize,
         ptr: *mut c_void,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1636,10 +1636,10 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         image: cl_mem,
         blocking_write: cl_bool,
-        origin: *const size_t,
-        region: *const size_t,
-        input_row_pitch: size_t,
-        input_slice_pitch: size_t,
+        origin: *const usize,
+        region: *const usize,
+        input_row_pitch: usize,
+        input_slice_pitch: usize,
         ptr: *const c_void,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1651,8 +1651,8 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         image: cl_mem,
         fill_color: *const c_void,
-        origin: *const size_t,
-        region: *const size_t,
+        origin: *const usize,
+        region: *const usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1662,9 +1662,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         src_image: cl_mem,
         dst_image: cl_mem,
-        src_origin: *const size_t,
-        dst_origin: *const size_t,
-        region: *const size_t,
+        src_origin: *const usize,
+        dst_origin: *const usize,
+        region: *const usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1674,9 +1674,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         src_image: cl_mem,
         dst_buffer: cl_mem,
-        src_origin: *const size_t,
-        region: *const size_t,
-        dst_offset: size_t,
+        src_origin: *const usize,
+        region: *const usize,
+        dst_offset: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1686,9 +1686,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         src_buffer: cl_mem,
         dst_image: cl_mem,
-        src_offset: size_t,
-        dst_origin: *const size_t,
-        region: *const size_t,
+        src_offset: usize,
+        dst_origin: *const usize,
+        region: *const usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1699,8 +1699,8 @@ unsafe extern "system" {
         buffer: cl_mem,
         blocking_map: cl_bool,
         map_flags: cl_map_flags,
-        offset: size_t,
-        size: size_t,
+        offset: usize,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1712,10 +1712,10 @@ unsafe extern "system" {
         image: cl_mem,
         blocking_map: cl_bool,
         map_flags: cl_map_flags,
-        origin: *const size_t,
-        region: *const size_t,
-        image_row_pitch: *mut size_t,
-        image_slice_pitch: *mut size_t,
+        origin: *const usize,
+        region: *const usize,
+        image_row_pitch: *mut usize,
+        image_slice_pitch: *mut usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1746,9 +1746,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         kernel: cl_kernel,
         work_dim: cl_uint,
-        global_work_offset: *const size_t,
-        global_work_dims: *const size_t,
-        local_work_dims: *const size_t,
+        global_work_offset: *const usize,
+        global_work_dims: *const usize,
+        local_work_dims: *const usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1758,7 +1758,7 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         user_func: Option<unsafe extern "C" fn(arg1: *mut c_void)>,
         args: *mut c_void,
-        cb_args: size_t,
+        cb_args: usize,
         num_mem_objects: cl_uint,
         mem_list: *const cl_mem,
         args_mem_loc: *const *const c_void,
@@ -1808,7 +1808,7 @@ unsafe extern "system" {
         blocking_copy: cl_bool,
         dst_ptr: *mut c_void,
         src_ptr: *const c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1819,8 +1819,8 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         svm_ptr: *mut c_void,
         pattern: *const c_void,
-        pattern_size: size_t,
-        size: size_t,
+        pattern_size: usize,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1832,7 +1832,7 @@ unsafe extern "system" {
         blocking_map: cl_bool,
         flags: cl_map_flags,
         svm_ptr: *mut c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1852,7 +1852,7 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         num_svm_pointers: cl_uint,
         svm_pointers: *const *const c_void,
-        sizes: *const size_t,
+        sizes: *const usize,
         flags: cl_mem_migration_flags,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -1891,9 +1891,9 @@ unsafe extern "system" {
         context: cl_context,
         flags: cl_mem_flags,
         image_format: *mut cl_image_format,
-        image_width: size_t,
-        image_depth: size_t,
-        image_row_pitch: size_t,
+        image_width: usize,
+        image_depth: usize,
+        image_row_pitch: usize,
         host_ptr: *mut c_void,
         errcode_ret: *mut cl_int,
     ) -> cl_mem;
@@ -1912,11 +1912,11 @@ unsafe extern "system" {
         context: cl_context,
         flags: cl_mem_flags,
         image_format: *mut cl_image_format,
-        image_width: size_t,
-        image_height: size_t,
-        image_depth: size_t,
-        image_row_pitch: size_t,
-        image_slice_pitch: size_t,
+        image_width: usize,
+        image_height: usize,
+        image_depth: usize,
+        image_row_pitch: usize,
+        image_slice_pitch: usize,
         host_ptr: *mut c_void,
         errcode_ret: *mut cl_int,
     ) -> cl_mem;

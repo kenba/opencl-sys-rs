@@ -72,8 +72,6 @@
 
 #![no_std]
 
-extern crate libc;
-
 // Corresponds to opencl.h
 mod cl;
 mod cl_ext;
@@ -99,3 +97,26 @@ pub mod cl_egl;
 pub mod cl_function_types;
 pub mod cl_icd;
 pub mod cl_layer;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use core::ffi::c_void;
+    use core::mem::{align_of, size_of};
+
+    #[test]
+    fn ffi_types_match_core_definitions() {
+        let _: cl_device_partition_property = 0isize;
+        let _: cl_context_properties = 0isize;
+        let _: cl_pipe_properties = 0isize;
+        let _: cl_egl::cl_egl_image_properties_khr = 0isize;
+        let _: cl_import_properties_arm = 0isize;
+        let _: cl_platform_id = core::ptr::null_mut::<c_void>();
+        let _: cl_GLsync = core::ptr::null_mut::<c_void>();
+        let _: cl_egl::CLeglImageKHR = core::ptr::null_mut::<c_void>();
+
+        assert_eq!(size_of::<cl_context_properties>(), size_of::<isize>());
+        assert_eq!(align_of::<cl_context_properties>(), align_of::<isize>());
+        assert!(size_of::<cl_icd::cl_icd_dispatch>() > 0);
+    }
+}

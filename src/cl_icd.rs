@@ -26,16 +26,13 @@ pub use crate::cl_d3d10::*;
 pub use crate::cl_d3d11::*;
 pub use crate::cl_dx9_media_sharing::*;
 
-#[allow(unused_imports)]
-use libc::intptr_t;
-
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
 pub struct _cl_icd_dispatch {
     #[cfg(not(feature = "CL_HAS_ANON_UNION"))]
     pub clGetPlatformIDs: clGetPlatformIDs_t,
     #[cfg(feature = "CL_HAS_ANON_UNION")]
-    pub clGetPlatformIDs_icd2_tag: intptr_t,
+    pub clGetPlatformIDs_icd2_tag: isize,
     pub clGetPlatformInfo: clGetPlatformInfo_t,
     pub clGetDeviceIDs: clGetDeviceIDs_t,
     pub clGetDeviceInfo: clGetDeviceInfo_t,
@@ -69,7 +66,7 @@ pub struct _cl_icd_dispatch {
     #[cfg(not(feature = "CL_HAS_ANON_UNION"))]
     pub clUnloadCompiler: clUnloadCompiler_t,
     #[cfg(feature = "CL_HAS_ANON_UNION")]
-    pub clUnloadCompiler_icd2_tag: intptr_t,
+    pub clUnloadCompiler_icd2_tag: isize,
     pub clGetProgramInfo: clGetProgramInfo_t,
     pub clGetProgramBuildInfo: clGetProgramBuildInfo_t,
     pub clCreateKernel: clCreateKernel_t,
@@ -217,6 +214,6 @@ pub struct _cl_icd_dispatch {
     #[cfg(feature = "CL_VERSION_3_1")]
     pub clGetKernelSuggestedLocalWorkSize: clGetKernelSuggestedLocalWorkSize_t,
     #[cfg(not(feature = "CL_VERSION_3_1"))]
-    pub clGetKernelSuggestedLocalWorkSize: intptr_t,
+    pub clGetKernelSuggestedLocalWorkSize: isize,
 }
 pub type cl_icd_dispatch = _cl_icd_dispatch;

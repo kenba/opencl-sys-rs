@@ -20,7 +20,7 @@
 
 use crate::cl::{cl_command_queue, cl_command_type, cl_context, cl_event, cl_mem, cl_mem_flags};
 use crate::cl_platform::{cl_int, cl_uint};
-use libc::{c_void, intptr_t};
+use core::ffi::c_void;
 
 // extension names
 pub const CL_KHR_EGL_IMAGE_EXTENSION_NAME: &str = "cl_khr_egl_image";
@@ -44,7 +44,7 @@ pub type CLeglDisplayKHR = *mut c_void;
 pub type CLeglSyncKHR = *mut c_void;
 
 // properties passed to clCreateFromEGLImageKHR
-pub type cl_egl_image_properties_khr = intptr_t;
+pub type cl_egl_image_properties_khr = isize;
 
 pub type clCreateFromEGLImageKHR_t = unsafe extern "C" fn(
     context: cl_context,

@@ -24,7 +24,7 @@ pub use crate::cl::{
     cl_image_info, cl_mem, cl_mem_flags, cl_mem_info, cl_mem_object_type, cl_platform_id,
 };
 use crate::cl_platform::{cl_int, cl_uint};
-use libc::c_void;
+use core::ffi::c_void;
 
 // extension names
 pub const CL_KHR_DX9_MEDIA_SHARING_EXTENSION_NAME: &str = "cl_khr_dx9_media_sharing";

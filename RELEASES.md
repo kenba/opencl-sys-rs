@@ -1,5 +1,11 @@
 # Releases
 
+## Version 0.6.9 (2026-12-30)
+
+### Changes
+
+* Up to date with OpenCL-Headers tag v2026.12.21.
+
 ## Version 0.6.8 (2026-12-27)
 
 ### Changes

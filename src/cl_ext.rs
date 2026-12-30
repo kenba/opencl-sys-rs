@@ -3282,18 +3282,16 @@ pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT32_KHR:
 pub const CL_DEVICE_COOPERATIVE_MATRIX_COMPONENT_TYPE_UINT64_KHR:
     cl_device_cooperative_matrix_component_type_khr = 10;
 
-pub type clGetDeviceCooperativeMatrixInfoKHR_t = Option<
-    unsafe extern "C" fn(
-        device: cl_device_id,
-        param_name: cl_device_cooperative_matrix_info_khr,
-        input_value_size: usize,
-        input_value: *const c_void,
-        param_value_size: usize,
-        param_value: *mut c_void,
-        param_value_size_ret: *mut usize,
-    ) -> cl_int,
->;
-pub type clGetDeviceCooperativeMatrixInfoKHR_fn = clGetDeviceCooperativeMatrixInfoKHR_t;
+pub type clGetDeviceCooperativeMatrixInfoKHR_t = unsafe extern "C" fn(
+    device: cl_device_id,
+    param_name: cl_device_cooperative_matrix_info_khr,
+    input_value_size: usize,
+    input_value: *const c_void,
+    param_value_size: usize,
+    param_value: *mut c_void,
+    param_value_size_ret: *mut usize,
+) -> cl_int;
+pub type clGetDeviceCooperativeMatrixInfoKHR_fn = Option<clGetDeviceCooperativeMatrixInfoKHR_t>;
 
 #[cfg_attr(not(target_os = "macos"), link(name = "OpenCL"))]
 #[cfg_attr(target_os = "macos", link(name = "OpenCL", kind = "framework"))]

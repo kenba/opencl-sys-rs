@@ -16,9 +16,9 @@
 
 #![allow(non_camel_case_types, non_snake_case)]
 
-pub use super::cl::cl_properties;
-pub use super::cl_icd::cl_icd_dispatch;
-use super::cl_platform::{cl_int, cl_uint};
+pub use crate::cl::cl_properties;
+pub use crate::cl_icd::cl_icd_dispatch;
+use crate::cl_platform::{cl_int, cl_uint};
 use libc::{c_void, size_t};
 
 // extension names

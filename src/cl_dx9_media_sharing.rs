@@ -19,11 +19,11 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
-pub use super::cl::{
+pub use crate::cl::{
     cl_command_queue, cl_command_type, cl_context, cl_context_info, cl_device_id, cl_event,
     cl_image_info, cl_mem, cl_mem_flags, cl_mem_info, cl_mem_object_type, cl_platform_id,
 };
-use super::cl_platform::{cl_int, cl_uint};
+use crate::cl_platform::{cl_int, cl_uint};
 use libc::c_void;
 
 // extension names

@@ -16,7 +16,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
-use super::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
+use crate::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 #[allow(unused_imports)]
 use libc::{c_char, c_uchar, c_void, intptr_t, size_t};
 

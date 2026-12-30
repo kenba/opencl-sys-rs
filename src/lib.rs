@@ -27,7 +27,7 @@
 //! see the [OpenCL Resource Guide](https://www.khronos.org/opencl/resources).
 //!
 //! The static API for `OpenCL` versions and extensions is controlled by Rust features
-//! such as "`static`", "`CL_VERSION_2_0`" and "`cl_khr_gl_sharing`".  
+//! such as "`static`", "`CL_VERSION_2_0`" and "`cl_khr_gl_sharing`".
 //!
 //! Rust deprecation warnings are given for `OpenCL` API functions that are
 //! deprecated by an enabled `OpenCL` version e.g., `clCreateCommandQueue` is

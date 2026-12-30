@@ -18,8 +18,8 @@
 
 #![allow(non_camel_case_types)]
 
-use super::cl::{cl_command_queue, cl_command_type, cl_context, cl_event, cl_mem, cl_mem_flags};
-use super::cl_platform::{cl_int, cl_uint};
+use crate::cl::{cl_command_queue, cl_command_type, cl_context, cl_event, cl_mem, cl_mem_flags};
+use crate::cl_platform::{cl_int, cl_uint};
 use libc::{c_void, intptr_t};
 
 // extension names

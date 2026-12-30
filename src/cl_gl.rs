@@ -17,13 +17,13 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
-use super::cl::{
+use crate::cl::{
     cl_command_queue, cl_context, cl_context_properties, cl_event, cl_mem, cl_mem_flags,
     cl_mem_object_type,
 };
 use libc::{c_void, size_t};
 
-use super::cl_platform::{cl_int, cl_uint};
+use crate::cl_platform::{cl_int, cl_uint};
 
 // extension names
 pub const CL_KHR_GL_SHARING_EXTENSION_NAME: &str = "cl_khr_gl_sharing";

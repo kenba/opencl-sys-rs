@@ -16,15 +16,15 @@
 
 #![allow(non_camel_case_types, non_snake_case)]
 
-pub use super::cl_egl::*;
-pub use super::cl_ext::*;
-pub use super::cl_function_types::*;
-pub use super::cl_gl::*;
+pub use crate::cl_egl::*;
+pub use crate::cl_ext::*;
+pub use crate::cl_function_types::*;
+pub use crate::cl_gl::*;
 
 // Windows
-pub use super::cl_d3d10::*;
-pub use super::cl_d3d11::*;
-pub use super::cl_dx9_media_sharing::*;
+pub use crate::cl_d3d10::*;
+pub use crate::cl_d3d11::*;
+pub use crate::cl_dx9_media_sharing::*;
 
 #[allow(unused_imports)]
 use libc::intptr_t;

@@ -16,7 +16,7 @@
 
 #![allow(non_camel_case_types)]
 
-pub use super::cl::{
+pub use crate::cl::{
     cl_addressing_mode, cl_bitfield, cl_bool, cl_buffer_create_type, cl_channel_type,
     cl_command_queue, cl_command_queue_info, cl_command_queue_properties, cl_command_type,
     cl_context, cl_context_info, cl_context_properties, cl_device_id, cl_device_info,
@@ -28,7 +28,7 @@ pub use super::cl::{
     cl_profiling_info, cl_program, cl_program_build_info, cl_program_info, cl_properties,
     cl_queue_properties, cl_sampler, cl_sampler_info, cl_sampler_properties, cl_svm_mem_flags,
 };
-use super::cl_platform::{cl_int, cl_uint, cl_ulong};
+use crate::cl_platform::{cl_int, cl_uint, cl_ulong};
 use libc::{c_char, c_void, size_t};
 
 pub type clGetPlatformIDs_t = unsafe extern "C" fn(

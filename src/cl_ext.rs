@@ -18,7 +18,7 @@
 
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
-pub use super::cl::{
+pub use crate::cl::{
     CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED,
     CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT,
     CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES, CL_DEVICE_LUID, CL_DEVICE_LUID_VALID,
@@ -33,7 +33,7 @@ pub use super::cl::{
     cl_platform_id, cl_platform_info, cl_program, cl_program_binary_type, cl_program_info,
     cl_properties, cl_queue_properties, cl_sampler_properties,
 };
-use super::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
+use crate::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 
 #[allow(unused_imports)]
 use libc::{c_char, c_int, c_void, intptr_t, size_t};

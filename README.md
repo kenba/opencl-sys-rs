@@ -1,6 +1,6 @@
 [![crates.io](https://img.shields.io/crates/v/opencl-sys.svg)](https://crates.io/crates/opencl-sys)
 [![docs.io](https://docs.rs/opencl-sys/badge.svg)](https://docs.rs/opencl-sys/)
-[![OpenCL 3.0](https://img.shields.io/badge/OpenCL-3.0-blue.svg)](https://www.khronos.org/registry/OpenCL/)
+[![OpenCL 3.1](https://img.shields.io/badge/OpenCL-3.1-blue.svg)](https://www.khronos.org/registry/OpenCL/)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Rust CI](https://github.com/kenba/opencl-sys-rs/actions/workflows/rust.yml/badge.svg)](https://github.com/kenba/opencl-sys-rs/actions/workflows/rust.yml)
 
@@ -16,7 +16,7 @@ see the [OpenCL Resource Guide](https://www.khronos.org/opencl/resources).
 *OpenCL Packages*
 
 The static API for OpenCL versions and extensions is controlled by Rust features
-such as "static", "CL_VERSION_2_0" and "cl_khr_gl_sharing".  
+such as "static", "CL_VERSION_2_0" and "cl_khr_il_program".  
 
 Rust deprecation warnings are given for OpenCL API functions that are deprecated
 by an enabled OpenCL version e.g., `clCreateCommandQueue` is deprecated whenever
@@ -34,27 +34,30 @@ The library is declared [no_std](https://docs.rust-embedded.org/book/intro/no-st
 
 ## Use
 
-OpenCL requires that an appropriate OpenCL hardware driver(s) and an OpenCL Installable Client Driver (ICD) are installed.  
-OpenCL GPU hardware driver(s) are installed with graphics drivers by the main manufacturers: Nvidia, AMD and Intel.  
+OpenCL requires that an appropriate OpenCL hardware driver(s) and an OpenCL Installable Client Driver (ICD) are installed.\
+OpenCL GPU hardware driver(s) are installed with graphics drivers by the main manufacturers: Nvidia, AMD and Intel.\
 However, an OpenCL ICD must usually be installed manually by:
 
-- a Linux package manager, e.g., `sudo apt-get install intel-opencl-icd`
+- a Linux package manager, e.g., `sudo apt install intel-opencl-icd`
 - or a Windows download and install from
 <https://www.intel.com/content/www/us/en/developer/articles/technical/intel-cpu-runtime-for-opencl-applications-with-sycl-support.html>
 
-Note: you do *not* need to install an OpenCL ICD from the same manufacturer as your hardware.  
-In general the more up to date the OpenCL ICD, the better.
+Note: you do *not* need to install an OpenCL ICD from the same manufacturer as your hardware.
+In general the more up to date the OpenCL ICD, the better.\
+At the time of writing, [rusticl](https://docs.mesa3d.org/rusticl.html) is the most
+up to date ICD.
+It can be installed on Linux with: `sudo apt install mesa-opencl-icd`
 
 ## Contribution
 
 If you want to contribute through code or documentation, the [Contributing](CONTRIBUTING.md)
-guide is the best place to start.  
+guide is the best place to start.\
 If you have any questions, please feel free to ask.
 Just please abide by our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## License
 
-Licensed under the Apache License, Version 2.0, as per Khronos Group OpenCL.  
+Licensed under the Apache License, Version 2.0, as per Khronos Group OpenCL.\
 You may obtain a copy of the License at: <http://www.apache.org/licenses/LICENSE-2.0>
 
 Unless you explicitly state otherwise, any contribution intentionally submitted

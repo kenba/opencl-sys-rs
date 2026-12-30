@@ -1,5 +1,5 @@
-@startuml
-'Copyright (c) 2023 Via Technology Ltd. All Rights Reserved.
+@startuml opencl_context_objects
+'Copyright (c) 2023-2026 Via Technology Ltd. All Rights Reserved.
 
 'title OpenCL packages
 
@@ -36,9 +36,11 @@ cl_egl -- cl
 package loader_layers_extension {
     object cl_icd
     object cl_layer
+    object cl_function_types
 
     cl_layer - cl_icd
     cl_icd -- cl_ext
+    cl_icd - cl_function_types
 
     cl_icd -- cl_egl
     cl_icd -- cl_gl

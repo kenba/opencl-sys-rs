@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2024 Via Technology Ltd.
+// Copyright (c) 2022-2026 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//![![crates.io](https://img.shields.io/crates/v/opencl-sys.svg)](https://crates.io/crates/opencl-sys)
+//! [![crates.io](https://img.shields.io/crates/v/opencl-sys.svg)](https://crates.io/crates/opencl-sys)
 //! [![docs.io](https://docs.rs/opencl-sys/badge.svg)](https://docs.rs/opencl-sys/)
-//! [![OpenCL 3.0](https://img.shields.io/badge/OpenCL-3.0-blue.svg)](https://www.khronos.org/registry/OpenCL/)
+//! [![OpenCL 3.1](https://img.shields.io/badge/OpenCL-3.1-blue.svg)](https://www.khronos.org/registry/OpenCL/)
 //! [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 //! ![Rust](https://github.com/kenba/cl3/workflows/Rust/badge.svg)
 //!
@@ -27,7 +27,7 @@
 //! see the [OpenCL Resource Guide](https://www.khronos.org/opencl/resources).
 //!
 //! The static API for `OpenCL` versions and extensions is controlled by Rust features
-//! such as "`static`", "`CL_VERSION_2_0`" and "`cl_khr_gl_sharing`".
+//! such as "`static`", "`CL_VERSION_2_0`" and "`cl_khr_il_program`".
 //!
 //! Rust deprecation warnings are given for `OpenCL` API functions that are
 //! deprecated by an enabled `OpenCL` version e.g., `clCreateCommandQueue` is
@@ -50,7 +50,10 @@
 //!   <https://www.intel.com/content/www/us/en/developer/articles/technical/intel-cpu-runtime-for-opencl-applications-with-sycl-support.html>
 //!
 //! Note: you do *not* need to install an `OpenCL` ICD from the same manufacturer as your hardware.\
-//! In general the more up to date the `OpenCL` ICD, the better.
+//! In general the more up to date the `OpenCL` ICD, the better.\
+//! At the time of writing, [rusticl](https://docs.mesa3d.org/rusticl.html)
+//! is the most up to date ICD.\
+//! It can be installed on Linux with: `sudo apt install mesa-opencl-icd`
 //!
 //! ## Contribution
 //!

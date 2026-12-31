@@ -1347,7 +1347,7 @@ unsafe extern "system" {
 
     #[cfg(feature = "CL_VERSION_2_2")]
     #[cfg_attr(
-        feature = "CL_VERSION_3_0",
+        any(feature = "CL_VERSION_3_0", feature = "CL_VERSION_3_1"),
         deprecated(since = "0.1.0", note = "From CL_VERSION_3_0")
     )]
     pub fn clSetProgramReleaseCallback(
@@ -1883,7 +1883,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(since = "0.1.0", note = "From CL_VERSION_1_2 use clCreateImage")
     )]
@@ -1904,7 +1905,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(since = "0.1.0", note = "From CL_VERSION_1_2 use clCreateImage")
     )]
@@ -1927,7 +1929,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",
@@ -1949,7 +1952,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",
@@ -1964,7 +1968,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",
@@ -1979,7 +1984,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",
@@ -1995,7 +2001,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",
@@ -2014,7 +2021,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",
@@ -2035,7 +2043,8 @@ unsafe extern "system" {
             feature = "CL_VERSION_2_0",
             feature = "CL_VERSION_2_1",
             feature = "CL_VERSION_2_2",
-            feature = "CL_VERSION_3_0"
+            feature = "CL_VERSION_3_0",
+            feature = "CL_VERSION_3_1"
         ),
         deprecated(
             since = "0.1.0",

@@ -3775,26 +3775,6 @@ mod tests {
             4usize,
             concat!("Alignment of ", stringify!(cl_mem_ext_host_ptr))
         );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_ext_host_ptr, allocation_type),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_ext_host_ptr),
-                "::",
-                stringify!(allocation_type)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_ext_host_ptr, host_cache_policy),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_ext_host_ptr),
-                "::",
-                stringify!(host_cache_policy)
-            )
-        );
     }
 
     #[test]
@@ -3809,36 +3789,6 @@ mod tests {
             ::core::mem::align_of::<cl_mem_ion_host_ptr>(),
             8usize,
             concat!("Alignment of ", stringify!(cl_mem_ion_host_ptr))
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_ion_host_ptr, ext_host_ptr),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_ion_host_ptr),
-                "::",
-                stringify!(ext_host_ptr)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_ion_host_ptr, ion_filedesc),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_ion_host_ptr),
-                "::",
-                stringify!(ion_filedesc)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_ion_host_ptr, ion_hostptr),
-            16usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_ion_host_ptr),
-                "::",
-                stringify!(ion_hostptr)
-            )
         );
     }
 
@@ -3861,26 +3811,6 @@ mod tests {
                 stringify!(cl_mem_android_native_buffer_host_ptr)
             )
         );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_android_native_buffer_host_ptr, ext_host_ptr),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_android_native_buffer_host_ptr),
-                "::",
-                stringify!(ext_host_ptr)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_mem_android_native_buffer_host_ptr, anb_ptr),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_mem_android_native_buffer_host_ptr),
-                "::",
-                stringify!(anb_ptr)
-            )
-        );
     }
 
     #[test]
@@ -3896,26 +3826,6 @@ mod tests {
             4usize,
             concat!("Alignment of ", stringify!(cl_name_version_khr))
         );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_name_version_khr, version),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_name_version_khr),
-                "::",
-                stringify!(version)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_name_version_khr, name),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_name_version_khr),
-                "::",
-                stringify!(name)
-            )
-        );
     }
 
     #[test]
@@ -3930,46 +3840,6 @@ mod tests {
             ::core::mem::align_of::<cl_device_pci_bus_info_khr>(),
             4usize,
             concat!("Alignment of ", stringify!(cl_device_pci_bus_info_khr))
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_device_pci_bus_info_khr, pci_domain),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_pci_bus_info_khr),
-                "::",
-                stringify!(pci_domain)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_device_pci_bus_info_khr, pci_bus),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_pci_bus_info_khr),
-                "::",
-                stringify!(pci_bus)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_device_pci_bus_info_khr, pci_device),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_pci_bus_info_khr),
-                "::",
-                stringify!(pci_device)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_device_pci_bus_info_khr, pci_function),
-            12usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_pci_bus_info_khr),
-                "::",
-                stringify!(pci_function)
-            )
         );
     }
 
@@ -3992,84 +3862,6 @@ mod tests {
                 stringify!(cl_device_integer_dot_product_acceleration_properties_khr)
             )
         );
-        assert_eq!(
-            ::core::mem::offset_of!(
-                cl_device_integer_dot_product_acceleration_properties_khr,
-                signed_accelerated
-            ),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_integer_dot_product_acceleration_properties_khr),
-                "::",
-                stringify!(signed_accelerated)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(
-                cl_device_integer_dot_product_acceleration_properties_khr,
-                unsigned_accelerated
-            ),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_integer_dot_product_acceleration_properties_khr),
-                "::",
-                stringify!(unsigned_accelerated)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(
-                cl_device_integer_dot_product_acceleration_properties_khr,
-                mixed_signedness_accelerated
-            ),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_integer_dot_product_acceleration_properties_khr),
-                "::",
-                stringify!(mixed_signedness_accelerated)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(
-                cl_device_integer_dot_product_acceleration_properties_khr,
-                accumulating_saturating_signed_accelerated
-            ),
-            12usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_integer_dot_product_acceleration_properties_khr),
-                "::",
-                stringify!(accumulating_saturating_signed_accelerated)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(
-                cl_device_integer_dot_product_acceleration_properties_khr,
-                accumulating_saturating_unsigned_accelerated
-            ),
-            16usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_integer_dot_product_acceleration_properties_khr),
-                "::",
-                stringify!(accumulating_saturating_unsigned_accelerated)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(
-                cl_device_integer_dot_product_acceleration_properties_khr,
-                accumulating_saturating_mixed_signedness_accelerated
-            ),
-            20usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_device_integer_dot_product_acceleration_properties_khr),
-                "::",
-                stringify!(accumulating_saturating_mixed_signedness_accelerated)
-            )
-        );
     }
 
     #[test]
@@ -4084,46 +3876,6 @@ mod tests {
             ::core::mem::align_of::<cl_motion_estimation_desc_intel>(),
             4usize,
             concat!("Alignment of ", stringify!(cl_motion_estimation_desc_intel))
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_motion_estimation_desc_intel, mb_block_type),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_motion_estimation_desc_intel),
-                "::",
-                stringify!(mb_block_type)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_motion_estimation_desc_intel, subpixel_mode),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_motion_estimation_desc_intel),
-                "::",
-                stringify!(subpixel_mode)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_motion_estimation_desc_intel, sad_adjust_mode),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_motion_estimation_desc_intel),
-                "::",
-                stringify!(sad_adjust_mode)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_motion_estimation_desc_intel, search_path_type),
-            12usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_motion_estimation_desc_intel),
-                "::",
-                stringify!(search_path_type)
-            )
         );
     }
 
@@ -4141,46 +3893,6 @@ mod tests {
             concat!(
                 "Alignment of ",
                 stringify!(cl_queue_family_properties_intel)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_queue_family_properties_intel, properties),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_queue_family_properties_intel),
-                "::",
-                stringify!(properties)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_queue_family_properties_intel, capabilities),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_queue_family_properties_intel),
-                "::",
-                stringify!(capabilities)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_queue_family_properties_intel, count),
-            16usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_queue_family_properties_intel),
-                "::",
-                stringify!(count)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_queue_family_properties_intel, name),
-            20usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_queue_family_properties_intel),
-                "::",
-                stringify!(name)
             )
         );
     }

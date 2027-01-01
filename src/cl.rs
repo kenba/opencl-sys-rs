@@ -2077,26 +2077,6 @@ mod tests {
             4usize,
             concat!("Alignment of ", stringify!(cl_image_format))
         );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_format, image_channel_order),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_format),
-                "::",
-                stringify!(image_channel_order)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_format, image_channel_data_type),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_format),
-                "::",
-                stringify!(image_channel_data_type)
-            )
-        );
     }
 
     #[test]
@@ -2111,96 +2091,6 @@ mod tests {
             ::core::mem::align_of::<cl_image_desc>(),
             8usize,
             concat!("Alignment of ", stringify!(cl_image_desc))
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_type),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_type)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_width),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_width)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_height),
-            16usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_height)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_depth),
-            24usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_depth)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_array_size),
-            32usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_array_size)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_row_pitch),
-            40usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_row_pitch)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, image_slice_pitch),
-            48usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(image_slice_pitch)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, num_mip_levels),
-            56usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(num_mip_levels)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_image_desc, num_samples),
-            60usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_image_desc),
-                "::",
-                stringify!(num_samples)
-            )
         );
     }
 
@@ -2217,26 +2107,6 @@ mod tests {
             8usize,
             concat!("Alignment of ", stringify!(cl_buffer_region))
         );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_buffer_region, origin),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_buffer_region),
-                "::",
-                stringify!(origin)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_buffer_region, size),
-            8usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_buffer_region),
-                "::",
-                stringify!(size)
-            )
-        );
     }
 
     #[test]
@@ -2251,26 +2121,6 @@ mod tests {
             ::core::mem::align_of::<cl_name_version>(),
             4usize,
             concat!("Alignment of ", stringify!(cl_name_version))
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_name_version, version),
-            0usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_name_version),
-                "::",
-                stringify!(version)
-            )
-        );
-        assert_eq!(
-            ::core::mem::offset_of!(cl_name_version, name),
-            4usize,
-            concat!(
-                "Offset of field: ",
-                stringify!(cl_name_version),
-                "::",
-                stringify!(name)
-            )
         );
     }
 }

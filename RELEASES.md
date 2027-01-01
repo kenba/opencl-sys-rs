@@ -1,5 +1,11 @@
 # Releases
 
+## Version 0.7.0 (2027-01-01)
+
+### Changes
+
+* Issue [#6](https://github.com/kenba/opencl-sys-rs/issues/6) Remove libc dependency.
+
 ## Version 0.6.9 (2026-12-30)
 
 ### Changes

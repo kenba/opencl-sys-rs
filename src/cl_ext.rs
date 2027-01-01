@@ -19,13 +19,16 @@
 #![allow(non_camel_case_types, non_upper_case_globals)]
 
 pub use crate::cl::{
+    CL_DEVICE_BUILT_IN_KERNELS_WITH_VERSION, CL_DEVICE_EXTENSIONS_WITH_VERSION,
+    CL_DEVICE_IL_VERSION, CL_DEVICE_ILS_WITH_VERSION, CL_DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT,
+    CL_DEVICE_IMAGE_PITCH_ALIGNMENT,
     CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_4x8BIT_PACKED,
     CL_DEVICE_INTEGER_DOT_PRODUCT_ACCELERATION_PROPERTIES_8BIT,
     CL_DEVICE_INTEGER_DOT_PRODUCT_CAPABILITIES, CL_DEVICE_LUID, CL_DEVICE_LUID_VALID,
-    CL_DEVICE_NODE_MASK, CL_DEVICE_SPIRV_CAPABILITIES, CL_DEVICE_SPIRV_EXTENDED_INSTRUCTION_SETS,
-    CL_DEVICE_SPIRV_EXTENSIONS, CL_DEVICE_UUID, CL_DRIVER_UUID,
-    CL_PLATFORM_EXTENSIONS_WITH_VERSION, CL_PLATFORM_NUMERIC_VERSION, cl_bitfield, cl_bool,
-    cl_channel_order, cl_channel_type, cl_command_queue, cl_command_queue_properties,
+    CL_DEVICE_NODE_MASK, CL_DEVICE_NUMERIC_VERSION, CL_DEVICE_SPIRV_CAPABILITIES,
+    CL_DEVICE_SPIRV_EXTENDED_INSTRUCTION_SETS, CL_DEVICE_SPIRV_EXTENSIONS, CL_DEVICE_UUID,
+    CL_DRIVER_UUID, CL_PLATFORM_EXTENSIONS_WITH_VERSION, CL_PLATFORM_NUMERIC_VERSION, cl_bitfield,
+    cl_bool, cl_channel_order, cl_channel_type, cl_command_queue, cl_command_queue_properties,
     cl_command_type, cl_context, cl_context_info, cl_context_properties, cl_device_id,
     cl_device_info, cl_event, cl_event_info, cl_image_desc, cl_image_format, cl_kernel,
     cl_kernel_exec_info, cl_kernel_info, cl_kernel_sub_group_info, cl_kernel_work_group_info,
@@ -61,7 +64,7 @@ pub const CL_KHR_TERMINATE_CONTEXT_EXTENSION_NAME: &str = "cl_khr_terminate_cont
 pub const CL_KHR_SPIR_EXTENSION_NAME: &str = "cl_khr_spir";
 pub const CL_KHR_CREATE_COMMAND_QUEUE_EXTENSION_NAME: &str = "cl_khr_create_command_queue";
 pub const CL_NV_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_nv_device_attribute_query";
-pub const CL_AMD_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_device_info";
+pub const CL_AMD_DEVICE_ATTRIBUTE_QUERY_EXTENSION_NAME: &str = "cl_amd_device_attribute_query";
 pub const CL_ARM_PRINTF_EXTENSION_NAME: &str = "cl_arm_printf";
 pub const CL_EXT_DEVICE_FISSION_EXTENSION_NAME: &str = "cl_ext_device_fission";
 pub const CL_EXT_MIGRATE_MEMOBJECT_EXTENSION_NAME: &str = "cl_ext_migrate_memobject";
@@ -1027,7 +1030,7 @@ pub const CL_PLATFORM_UNLOADABLE_KHR: cl_platform_info = 0x0921;
 // cl_khr_il_program extension
 
 /// New property to clGetDeviceInfo for retrieving supported intermediate languages.
-pub const CL_DEVICE_IL_VERSION_KHR: cl_device_info = 0x105B;
+pub const CL_DEVICE_IL_VERSION_KHR: cl_device_info = CL_DEVICE_IL_VERSION;
 
 /// New property to clGetProgramInfo for retrieving for retrieving the IL of a program.
 pub const CL_PROGRAM_IL_KHR: cl_program_info = 0x1169;
@@ -1056,8 +1059,9 @@ unsafe extern "system" {
 
 // cl_khr_image2d_from_buffer
 
-pub const CL_DEVICE_IMAGE_PITCH_ALIGNMENT_KHR: cl_device_info = 0x104A;
-pub const CL_DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT_KHR: cl_device_info = 0x104B;
+pub const CL_DEVICE_IMAGE_PITCH_ALIGNMENT_KHR: cl_device_info = CL_DEVICE_IMAGE_PITCH_ALIGNMENT;
+pub const CL_DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT_KHR: cl_device_info =
+    CL_DEVICE_IMAGE_BASE_ADDRESS_ALIGNMENT;
 
 // cl_khr_initialize_memory
 
@@ -1612,11 +1616,12 @@ pub const CL_PLATFORM_EXTENSIONS_WITH_VERSION_KHR: cl_platform_info =
     CL_PLATFORM_EXTENSIONS_WITH_VERSION;
 
 // cl_device_info
-pub const CL_DEVICE_NUMERIC_VERSION_KHR: cl_device_info = 0x105E;
+pub const CL_DEVICE_NUMERIC_VERSION_KHR: cl_device_info = CL_DEVICE_NUMERIC_VERSION;
 pub const CL_DEVICE_OPENCL_C_NUMERIC_VERSION_KHR: cl_device_info = 0x105F;
-pub const CL_DEVICE_EXTENSIONS_WITH_VERSION_KHR: cl_device_info = 0x1060;
-pub const CL_DEVICE_ILS_WITH_VERSION_KHR: cl_device_info = 0x1061;
-pub const CL_DEVICE_BUILT_IN_KERNELS_WITH_VERSION_KHR: cl_device_info = 0x1062;
+pub const CL_DEVICE_EXTENSIONS_WITH_VERSION_KHR: cl_device_info = CL_DEVICE_EXTENSIONS_WITH_VERSION;
+pub const CL_DEVICE_ILS_WITH_VERSION_KHR: cl_device_info = CL_DEVICE_ILS_WITH_VERSION;
+pub const CL_DEVICE_BUILT_IN_KERNELS_WITH_VERSION_KHR: cl_device_info =
+    CL_DEVICE_BUILT_IN_KERNELS_WITH_VERSION;
 
 // cl_khr_device_uuid extension
 

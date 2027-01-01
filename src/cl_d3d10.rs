@@ -1,4 +1,4 @@
-// Copyright (c) 2021-2026 Via Technology Ltd.
+// Copyright (c) 2021-2027 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -24,7 +24,7 @@ use crate::cl::{
     cl_image_info, cl_mem, cl_mem_flags, cl_mem_info, cl_mem_object_type, cl_platform_id,
 };
 use crate::cl_platform::{DXGI_FORMAT, cl_int, cl_uint};
-use libc::c_void;
+use core::ffi::c_void;
 
 // extension names
 pub const CL_KHR_D3D10_SHARING_EXTENSION_NAME: &str = "cl_khr_d3d10_sharing";

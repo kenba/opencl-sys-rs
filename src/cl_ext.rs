@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2026 Via Technology Ltd.
+// Copyright (c) 2022-2027 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -36,7 +36,7 @@ pub use crate::cl::{
 use crate::cl_platform::{cl_int, cl_uchar, cl_uint, cl_ulong};
 
 #[allow(unused_imports)]
-use libc::{c_char, c_int, c_void, intptr_t, size_t};
+use core::ffi::{c_char, c_int, c_void};
 
 // extension names
 pub const CL_KHR_COMMAND_BUFFER_EXTENSION_NAME: &str = "cl_khr_command_buffer";
@@ -339,9 +339,9 @@ pub type clCommandCopyBufferKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     src_buffer: cl_mem,
     dst_buffer: cl_mem,
-    src_offset: size_t,
-    dst_offset: size_t,
-    size: size_t,
+    src_offset: usize,
+    dst_offset: usize,
+    size: usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -355,13 +355,13 @@ pub type clCommandCopyBufferRectKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     src_buffer: cl_mem,
     dst_buffer: cl_mem,
-    src_origin: *const size_t,
-    dst_origin: *const size_t,
-    region: *const size_t,
-    src_row_pitch: size_t,
-    src_slice_pitch: size_t,
-    dst_row_pitch: size_t,
-    dst_slice_pitch: size_t,
+    src_origin: *const usize,
+    dst_origin: *const usize,
+    region: *const usize,
+    src_row_pitch: usize,
+    src_slice_pitch: usize,
+    dst_row_pitch: usize,
+    dst_slice_pitch: usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -375,9 +375,9 @@ pub type clCommandCopyBufferToImageKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     src_buffer: cl_mem,
     dst_image: cl_mem,
-    src_offset: size_t,
-    dst_origin: *const size_t,
-    region: *const size_t,
+    src_offset: usize,
+    dst_origin: *const usize,
+    region: *const usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -391,9 +391,9 @@ pub type clCommandCopyImageKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     src_image: cl_mem,
     dst_image: cl_mem,
-    src_origin: *const size_t,
-    dst_origin: *const size_t,
-    region: *const size_t,
+    src_origin: *const usize,
+    dst_origin: *const usize,
+    region: *const usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -407,9 +407,9 @@ pub type clCommandCopyImageToBufferKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     src_image: cl_mem,
     dst_buffer: cl_mem,
-    src_origin: *const size_t,
-    region: *const size_t,
-    dst_offset: size_t,
+    src_origin: *const usize,
+    region: *const usize,
+    dst_offset: usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -423,9 +423,9 @@ pub type clCommandFillBufferKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     buffer: cl_mem,
     pattern: *const c_void,
-    pattern_size: size_t,
-    offset: size_t,
-    size: size_t,
+    pattern_size: usize,
+    offset: usize,
+    size: usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -439,8 +439,8 @@ pub type clCommandFillImageKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     image: cl_mem,
     fill_color: *const c_void,
-    origin: *const size_t,
-    region: *const size_t,
+    origin: *const usize,
+    region: *const usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -454,9 +454,9 @@ pub type clCommandNDRangeKernelKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     kernel: cl_kernel,
     work_dim: cl_uint,
-    global_work_offset: *const size_t,
-    global_work_size: *const size_t,
-    local_work_size: *const size_t,
+    global_work_offset: *const usize,
+    global_work_size: *const usize,
+    local_work_size: *const usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -467,9 +467,9 @@ pub type clCommandNDRangeKernelKHR_fn = Option<clCommandNDRangeKernelKHR_t>;
 pub type clGetCommandBufferInfoKHR_t = unsafe extern "C" fn(
     command_buffer: cl_command_buffer_khr,
     param_name: cl_command_buffer_info_khr,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetCommandBufferInfoKHR_fn = Option<clGetCommandBufferInfoKHR_t>;
 
@@ -517,9 +517,9 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         src_buffer: cl_mem,
         dst_buffer: cl_mem,
-        src_offset: size_t,
-        dst_offset: size_t,
-        size: size_t,
+        src_offset: usize,
+        dst_offset: usize,
+        size: usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -532,13 +532,13 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         src_buffer: cl_mem,
         dst_buffer: cl_mem,
-        src_origin: *const size_t,
-        dst_origin: *const size_t,
-        region: *const size_t,
-        src_row_pitch: size_t,
-        src_slice_pitch: size_t,
-        dst_row_pitch: size_t,
-        dst_slice_pitch: size_t,
+        src_origin: *const usize,
+        dst_origin: *const usize,
+        region: *const usize,
+        src_row_pitch: usize,
+        src_slice_pitch: usize,
+        dst_row_pitch: usize,
+        dst_slice_pitch: usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -551,9 +551,9 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         src_buffer: cl_mem,
         dst_image: cl_mem,
-        src_offset: size_t,
-        dst_origin: *const size_t,
-        region: *const size_t,
+        src_offset: usize,
+        dst_origin: *const usize,
+        region: *const usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -566,9 +566,9 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         src_image: cl_mem,
         dst_image: cl_mem,
-        src_origin: *const size_t,
-        dst_origin: *const size_t,
-        region: *const size_t,
+        src_origin: *const usize,
+        dst_origin: *const usize,
+        region: *const usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -581,9 +581,9 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         src_image: cl_mem,
         dst_buffer: cl_mem,
-        src_origin: *const size_t,
-        region: *const size_t,
-        dst_offset: size_t,
+        src_origin: *const usize,
+        region: *const usize,
+        dst_offset: usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -596,9 +596,9 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         buffer: cl_mem,
         pattern: *const c_void,
-        pattern_size: size_t,
-        offset: size_t,
-        size: size_t,
+        pattern_size: usize,
+        offset: usize,
+        size: usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -611,8 +611,8 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         image: cl_mem,
         fill_color: *const c_void,
-        origin: *const size_t,
-        region: *const size_t,
+        origin: *const usize,
+        region: *const usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -625,9 +625,9 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         kernel: cl_kernel,
         work_dim: cl_uint,
-        global_work_offset: *const size_t,
-        global_work_size: *const size_t,
-        local_work_size: *const size_t,
+        global_work_offset: *const usize,
+        global_work_size: *const usize,
+        local_work_size: *const usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -637,9 +637,9 @@ unsafe extern "system" {
     pub fn clGetCommandBufferInfoKHR(
         command_buffer: cl_command_buffer_khr,
         param_name: cl_command_buffer_info_khr,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 }
 
@@ -649,7 +649,7 @@ pub type clCommandSVMMemcpyKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     dst_ptr: *mut c_void,
     src_ptr: *const c_void,
-    size: size_t,
+    size: usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -663,8 +663,8 @@ pub type clCommandSVMMemFillKHR_t = unsafe extern "C" fn(
     properties: *const cl_command_properties_khr,
     svm_ptr: *mut c_void,
     pattern: *const c_void,
-    pattern_size: size_t,
-    size: size_t,
+    pattern_size: usize,
+    size: usize,
     num_sync_points_in_wait_list: cl_uint,
     sync_point_wait_list: *const cl_sync_point_khr,
     sync_point: *mut cl_sync_point_khr,
@@ -684,7 +684,7 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         dst_ptr: *mut c_void,
         src_ptr: *const c_void,
-        size: size_t,
+        size: usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -697,8 +697,8 @@ unsafe extern "system" {
         properties: *const cl_command_properties_khr,
         svm_ptr: *mut c_void,
         pattern: *const c_void,
-        pattern_size: size_t,
-        size: size_t,
+        pattern_size: usize,
+        size: usize,
         num_sync_points_in_wait_list: cl_uint,
         sync_point_wait_list: *const cl_sync_point_khr,
         sync_point: *mut cl_sync_point_khr,
@@ -771,7 +771,7 @@ pub type cl_mutable_command_info_khr = cl_uint;
 #[repr(C)]
 pub struct cl_mutable_dispatch_arg_khr {
     pub arg_index: cl_uint,
-    pub arg_size: size_t,
+    pub arg_size: usize,
     pub arg_value: *const c_void,
 }
 
@@ -779,7 +779,7 @@ pub struct cl_mutable_dispatch_arg_khr {
 #[repr(C)]
 pub struct cl_mutable_dispatch_exec_info_khr {
     pub param_name: cl_uint,
-    pub param_value_size: size_t,
+    pub param_value_size: usize,
     pub param_value: *const c_void,
 }
 
@@ -794,9 +794,9 @@ pub struct cl_mutable_dispatch_config_khr {
     pub arg_list: *const cl_mutable_dispatch_arg_khr,
     pub arg_svm_list: *const cl_mutable_dispatch_arg_khr,
     pub exec_info_list: *const cl_mutable_dispatch_exec_info_khr,
-    pub global_work_offset: *const size_t,
-    pub global_work_size: *const size_t,
-    pub local_work_size: *const size_t,
+    pub global_work_offset: *const usize,
+    pub global_work_size: *const usize,
+    pub local_work_size: *const usize,
 }
 pub type cl_mutable_dispatch_asserts_khr = cl_bitfield;
 
@@ -850,9 +850,9 @@ pub type clUpdateMutableCommandsKHR_fn = Option<clUpdateMutableCommandsKHR_t>;
 pub type clGetMutableCommandInfoKHR_t = unsafe extern "C" fn(
     command: cl_mutable_command_khr,
     param_name: cl_mutable_command_info_khr,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetMutableCommandInfoKHR_fn = Option<clGetMutableCommandInfoKHR_t>;
 
@@ -873,9 +873,9 @@ unsafe extern "system" {
     pub fn clGetMutableCommandInfoKHR(
         command: cl_mutable_command_khr,
         param_name: cl_mutable_command_info_khr,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 }
 
@@ -917,7 +917,7 @@ unsafe extern "system" {
 pub type clLogMessagesToSystemLogAPPLE_t = unsafe extern "C" fn(
     errstr: *const c_char,
     private_info: *const c_void,
-    cb: size_t,
+    cb: usize,
     user_data: *mut c_void,
 );
 pub type clLogMessagesToSystemLogAPPLE_fn = Option<clLogMessagesToSystemLogAPPLE_t>;
@@ -925,7 +925,7 @@ pub type clLogMessagesToSystemLogAPPLE_fn = Option<clLogMessagesToSystemLogAPPLE
 pub type clLogMessagesToStdoutAPPLE_t = unsafe extern "C" fn(
     errstr: *const c_char,
     private_info: *const c_void,
-    cb: size_t,
+    cb: usize,
     user_data: *mut c_void,
 );
 pub type clLogMessagesToStdoutAPPLE_fn = Option<clLogMessagesToStdoutAPPLE_t>;
@@ -933,7 +933,7 @@ pub type clLogMessagesToStdoutAPPLE_fn = Option<clLogMessagesToStdoutAPPLE_t>;
 pub type clLogMessagesToStderrAPPLE_t = unsafe extern "C" fn(
     errstr: *const c_char,
     private_info: *const c_void,
-    cb: size_t,
+    cb: usize,
     user_data: *mut c_void,
 );
 
@@ -954,7 +954,7 @@ unsafe extern "system" {
     pub fn clLogMessagesToSystemLogAPPLE(
         errstr: *const c_char,
         private_info: *const c_void,
-        cb: size_t,
+        cb: usize,
         user_data: *mut c_void,
     );
 
@@ -962,7 +962,7 @@ unsafe extern "system" {
     pub fn clLogMessagesToStdoutAPPLE(
         errstr: *const c_char,
         private_info: *const c_void,
-        cb: size_t,
+        cb: usize,
         user_data: *mut c_void,
     );
 
@@ -970,7 +970,7 @@ unsafe extern "system" {
     pub fn clLogMessagesToStderrAPPLE(
         errstr: *const c_char,
         private_info: *const c_void,
-        cb: size_t,
+        cb: usize,
         user_data: *mut c_void,
     );
 }
@@ -1035,7 +1035,7 @@ pub const CL_PROGRAM_IL_KHR: cl_program_info = 0x1169;
 pub type clCreateProgramWithILKHR_t = unsafe extern "C" fn(
     context: cl_context,
     il: *const c_void,
-    length: size_t,
+    length: usize,
     errcode_ret: *mut cl_int,
 ) -> cl_program;
 pub type clCreateProgramWithILKHR_fn = Option<clCreateProgramWithILKHR_t>;
@@ -1049,7 +1049,7 @@ unsafe extern "system" {
     pub fn clCreateProgramWithILKHR(
         context: cl_context,
         il: *const c_void,
-        length: size_t,
+        length: usize,
         errcode_ret: *mut cl_int,
     ) -> cl_program;
 }
@@ -1309,13 +1309,13 @@ pub const CL_MEM_HOST_WRITE_COMBINING_QCOM: cl_uint = 0x40A7;
 
 pub type clGetDeviceImageInfoQCOM_t = unsafe extern "C" fn(
     device: cl_device_id,
-    image_width: size_t,
-    image_height: size_t,
+    image_width: usize,
+    image_height: usize,
     image_format: *const cl_image_format,
     param_name: cl_image_pitch_info_qcom,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetDeviceImageInfoQCOM_fn = Option<clGetDeviceImageInfoQCOM_t>;
 
@@ -1327,13 +1327,13 @@ pub type clGetDeviceImageInfoQCOM_fn = Option<clGetDeviceImageInfoQCOM_t>;
 unsafe extern "system" {
     pub fn clGetDeviceImageInfoQCOM(
         device: cl_device_id,
-        image_width: size_t,
-        image_height: size_t,
+        image_width: usize,
+        image_height: usize,
         image_format: *const cl_image_format,
         param_name: cl_image_pitch_info_qcom,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 }
 
@@ -1444,8 +1444,8 @@ pub type clEnqueueGenerateMipmapIMG_t = unsafe extern "C" fn(
     src_image: cl_mem,
     dst_image: cl_mem,
     mipmap_filter_mode: cl_mipmap_filter_mode_img,
-    array_region: *const size_t,
-    mip_region: *const size_t,
+    array_region: *const usize,
+    mip_region: *const usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -1463,8 +1463,8 @@ unsafe extern "system" {
         src_image: cl_mem,
         dst_image: cl_mem,
         mipmap_filter_mode: cl_mipmap_filter_mode_img,
-        array_region: *const size_t,
-        mip_region: *const size_t,
+        array_region: *const usize,
+        mip_region: *const usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -1496,11 +1496,11 @@ pub type clGetKernelSubGroupInfoKHR_t = unsafe extern "C" fn(
     in_kernel: cl_kernel,
     in_device: cl_device_id,
     param_name: cl_kernel_sub_group_info,
-    input_value_size: size_t,
+    input_value_size: usize,
     input_value: *const c_void,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetKernelSubGroupInfoKHR_fn = Option<clGetKernelSubGroupInfoKHR_t>;
 
@@ -1514,11 +1514,11 @@ unsafe extern "system" {
         in_kernel: cl_kernel,
         in_device: cl_device_id,
         param_name: cl_kernel_sub_group_info,
-        input_value_size: size_t,
+        input_value_size: usize,
         input_value: *const c_void,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 }
 
@@ -1597,7 +1597,7 @@ pub const fn make_version_khr(
         | (patch & CL_VERSION_PATCH_MASK_KHR)
 }
 
-pub const CL_NAME_VERSION_MAX_NAME_SIZE_KHR: size_t = 64;
+pub const CL_NAME_VERSION_MAX_NAME_SIZE_KHR: usize = 64;
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -1620,8 +1620,8 @@ pub const CL_DEVICE_BUILT_IN_KERNELS_WITH_VERSION_KHR: cl_device_info = 0x1062;
 
 // cl_khr_device_uuid extension
 
-pub const CL_UUID_SIZE_KHR: size_t = 16;
-pub const CL_LUID_SIZE_KHR: size_t = 8;
+pub const CL_UUID_SIZE_KHR: usize = 16;
+pub const CL_LUID_SIZE_KHR: usize = 8;
 
 pub const CL_DEVICE_UUID_KHR: cl_device_info = CL_DEVICE_UUID;
 pub const CL_DRIVER_UUID_KHR: cl_device_info = CL_DRIVER_UUID;
@@ -1648,9 +1648,9 @@ pub type clGetKernelSuggestedLocalWorkSizeKHR_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
     kernel: cl_kernel,
     work_dim: cl_uint,
-    global_work_offset: *const size_t,
-    global_work_size: *const size_t,
-    suggested_local_work_size: *mut size_t,
+    global_work_offset: *const usize,
+    global_work_size: *const usize,
+    suggested_local_work_size: *mut usize,
 ) -> cl_int;
 pub type clGetKernelSuggestedLocalWorkSizeKHR_fn = Option<clGetKernelSuggestedLocalWorkSizeKHR_t>;
 
@@ -1664,9 +1664,9 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         kernel: cl_kernel,
         work_dim: cl_uint,
-        global_work_offset: *const size_t,
-        global_work_size: *const size_t,
-        suggested_local_work_size: *mut size_t,
+        global_work_offset: *const usize,
+        global_work_size: *const usize,
+        suggested_local_work_size: *mut usize,
     ) -> cl_int;
 }
 
@@ -1810,9 +1810,9 @@ pub type clGetSemaphoreHandleForTypeKHR_t = unsafe extern "C" fn(
     sema_object: cl_semaphore_khr,
     device: cl_device_id,
     handle_type: cl_external_semaphore_handle_type_khr,
-    handle_size: size_t,
+    handle_size: usize,
     handle_ptr: *mut c_void,
-    handle_size_ret: *mut size_t,
+    handle_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetSemaphoreHandleForTypeKHR_fn = Option<clGetSemaphoreHandleForTypeKHR_t>;
 
@@ -1826,9 +1826,9 @@ unsafe extern "system" {
         sema_object: cl_semaphore_khr,
         device: cl_device_id,
         handle_type: cl_external_semaphore_handle_type_khr,
-        handle_size: size_t,
+        handle_size: usize,
         handle_ptr: *mut c_void,
-        handle_size_ret: *mut size_t,
+        handle_size_ret: *mut usize,
     ) -> cl_int;
 }
 
@@ -1937,9 +1937,9 @@ pub type clEnqueueSignalSemaphoresKHR_fn = Option<clEnqueueSignalSemaphoresKHR_t
 pub type clGetSemaphoreInfoKHR_t = unsafe extern "C" fn(
     sema_object: cl_semaphore_khr,
     param_name: cl_semaphore_info_khr,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetSemaphoreInfoKHR_fn = Option<clGetSemaphoreInfoKHR_t>;
 
@@ -1984,9 +1984,9 @@ unsafe extern "system" {
     pub fn clGetSemaphoreInfoKHR(
         sema_object: cl_semaphore_khr,
         param_name: cl_semaphore_info_khr,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clReleaseSemaphoreKHR(sema_object: cl_semaphore_khr) -> cl_int;
@@ -1996,7 +1996,7 @@ unsafe extern "system" {
 
 // cl_arm_import_memory extension
 
-pub type cl_import_properties_arm = intptr_t;
+pub type cl_import_properties_arm = isize;
 
 /// Default and valid properties name for `cl_arm_import_memory`
 pub const CL_IMPORT_TYPE_ARM: cl_import_properties_arm = 0x40B2;
@@ -2006,7 +2006,7 @@ pub type clImportMemoryARM_t = unsafe extern "C" fn(
     flags: cl_mem_flags,
     properties: *const cl_import_properties_arm,
     memory: *mut c_void,
-    size: size_t,
+    size: usize,
     errcode_ret: *mut cl_int,
 ) -> cl_mem;
 pub type clImportMemoryARM_fn = Option<clImportMemoryARM_t>;
@@ -2022,7 +2022,7 @@ unsafe extern "system" {
         flags: cl_mem_flags,
         properties: *const cl_import_properties_arm,
         memory: *mut c_void,
-        size: size_t,
+        size: usize,
         errcode_ret: *mut cl_int,
     ) -> cl_mem;
 }
@@ -2062,7 +2062,7 @@ pub const CL_MEM_SVM_ATOMICS_ARM: cl_svm_mem_flags_arm = 1 << 11;
 pub type clSVMAllocARM_t = unsafe extern "C" fn(
     context: cl_context,
     flags: cl_svm_mem_flags_arm,
-    size: size_t,
+    size: usize,
     alignment: cl_uint,
 ) -> *mut c_void;
 pub type clSVMAllocARM_fn = Option<clSVMAllocARM_t>;
@@ -2094,7 +2094,7 @@ pub type clEnqueueSVMMemcpyARM_t = unsafe extern "C" fn(
     blocking_copy: cl_bool,
     dst_ptr: *mut c_void,
     src_ptr: *const c_void,
-    size: size_t,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -2105,8 +2105,8 @@ pub type clEnqueueSVMMemFillARM_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
     svm_ptr: *mut c_void,
     pattern: *const c_void,
-    pattern_size: size_t,
-    size: size_t,
+    pattern_size: usize,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -2118,7 +2118,7 @@ pub type clEnqueueSVMMapARM_t = unsafe extern "C" fn(
     blocking_map: cl_bool,
     flags: cl_map_flags,
     svm_ptr: *mut c_void,
-    size: size_t,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -2141,7 +2141,7 @@ pub type clSetKernelArgSVMPointerARM_fn = Option<clSetKernelArgSVMPointerARM_t>;
 pub type clSetKernelExecInfoARM_t = unsafe extern "C" fn(
     kernel: cl_kernel,
     param_name: cl_kernel_exec_info_arm,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *const c_void,
 ) -> cl_int;
 pub type clSetKernelExecInfoARM_fn = Option<clSetKernelExecInfoARM_t>;
@@ -2155,7 +2155,7 @@ unsafe extern "system" {
     pub fn clSVMAllocARM(
         context: cl_context,
         flags: cl_svm_mem_flags_arm,
-        size: size_t,
+        size: usize,
         alignment: cl_uint,
     ) -> *mut c_void;
 
@@ -2184,7 +2184,7 @@ unsafe extern "system" {
         blocking_copy: cl_bool,
         dst_ptr: *mut c_void,
         src_ptr: *const c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -2194,8 +2194,8 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         svm_ptr: *mut c_void,
         pattern: *const c_void,
-        pattern_size: size_t,
-        size: size_t,
+        pattern_size: usize,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -2206,7 +2206,7 @@ unsafe extern "system" {
         blocking_map: cl_bool,
         flags: cl_map_flags,
         svm_ptr: *mut c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -2229,7 +2229,7 @@ unsafe extern "system" {
     pub fn clSetKernelExecInfoARM(
         kernel: cl_kernel,
         param_name: cl_kernel_exec_info_arm,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *const c_void,
     ) -> cl_int;
 }
@@ -2350,7 +2350,7 @@ pub const CL_ACCELERATOR_TYPE_NOT_SUPPORTED_INTEL: cl_int = -1097;
 pub type clCreateAcceleratorINTEL_t = unsafe extern "C" fn(
     context: cl_context,
     accelerator_type: cl_accelerator_type_intel,
-    descriptor_size: size_t,
+    descriptor_size: usize,
     descriptor: *const c_void,
     errcode_ret: *mut cl_int,
 ) -> cl_accelerator_intel;
@@ -2359,9 +2359,9 @@ pub type clCreateAcceleratorINTEL_fn = Option<clCreateAcceleratorINTEL_t>;
 pub type clGetAcceleratorInfoINTEL_t = unsafe extern "C" fn(
     accelerator: cl_accelerator_intel,
     param_name: cl_accelerator_info_intel,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetAcceleratorInfoINTEL_fn = Option<clGetAcceleratorInfoINTEL_t>;
 
@@ -2382,7 +2382,7 @@ unsafe extern "system" {
     pub fn clCreateAcceleratorINTEL(
         context: cl_context,
         accelerator_type: cl_accelerator_type_intel,
-        descriptor_size: size_t,
+        descriptor_size: usize,
         descriptor: *const c_void,
         errcode_ret: *mut cl_int,
     ) -> cl_accelerator_intel;
@@ -2390,9 +2390,9 @@ unsafe extern "system" {
     pub fn clGetAcceleratorInfoINTEL(
         accelerator: cl_accelerator_intel,
         param_name: cl_accelerator_info_intel,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clRetainAcceleratorINTEL(accelerator: cl_accelerator_intel) -> cl_int;
@@ -2726,7 +2726,7 @@ pub const CL_COMMAND_MEMADVISE_INTEL: cl_command_type = 0x4207;
 pub type clHostMemAllocINTEL_t = unsafe extern "C" fn(
     context: cl_context,
     properties: *const cl_mem_properties_intel,
-    size: size_t,
+    size: usize,
     alignment: cl_uint,
     errcode_ret: *mut cl_int,
 ) -> *mut c_void;
@@ -2736,7 +2736,7 @@ pub type clDeviceMemAllocINTEL_t = unsafe extern "C" fn(
     context: cl_context,
     device: cl_device_id,
     properties: *const cl_mem_properties_intel,
-    size: size_t,
+    size: usize,
     alignment: cl_uint,
     errcode_ret: *mut cl_int,
 ) -> *mut c_void;
@@ -2746,7 +2746,7 @@ pub type clSharedMemAllocINTEL_t = unsafe extern "C" fn(
     context: cl_context,
     device: cl_device_id,
     properties: *const cl_mem_properties_intel,
-    size: size_t,
+    size: usize,
     alignment: cl_uint,
     errcode_ret: *mut cl_int,
 ) -> *mut c_void;
@@ -2763,9 +2763,9 @@ pub type clGetMemAllocInfoINTEL_t = unsafe extern "C" fn(
     context: cl_context,
     ptr: *const c_void,
     param_name: cl_mem_info_intel,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetMemAllocInfoINTEL_fn = Option<clGetMemAllocInfoINTEL_t>;
 
@@ -2777,8 +2777,8 @@ pub type clEnqueueMemFillINTEL_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
     dst_ptr: *mut c_void,
     pattern: *const c_void,
-    pattern_size: size_t,
-    size: size_t,
+    pattern_size: usize,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -2790,7 +2790,7 @@ pub type clEnqueueMemcpyINTEL_t = unsafe extern "C" fn(
     blocking: cl_bool,
     dst_ptr: *mut c_void,
     src_ptr: *const c_void,
-    size: size_t,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -2800,7 +2800,7 @@ pub type clEnqueueMemcpyINTEL_fn = Option<clEnqueueMemcpyINTEL_t>;
 pub type clEnqueueMemAdviseINTEL_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
     ptr: *const c_void,
-    size: size_t,
+    size: usize,
     advice: cl_mem_advice_intel,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
@@ -2817,7 +2817,7 @@ unsafe extern "system" {
     pub fn clHostMemAllocINTEL(
         context: cl_context,
         properties: *const cl_mem_properties_intel,
-        size: size_t,
+        size: usize,
         alignment: cl_uint,
         errcode_ret: *mut cl_int,
     ) -> *mut c_void;
@@ -2826,7 +2826,7 @@ unsafe extern "system" {
         context: cl_context,
         device: cl_device_id,
         properties: *const cl_mem_properties_intel,
-        size: size_t,
+        size: usize,
         alignment: cl_uint,
         errcode_ret: *mut cl_int,
     ) -> *mut c_void;
@@ -2835,7 +2835,7 @@ unsafe extern "system" {
         context: cl_context,
         device: cl_device_id,
         properties: *const cl_mem_properties_intel,
-        size: size_t,
+        size: usize,
         alignment: cl_uint,
         errcode_ret: *mut cl_int,
     ) -> *mut c_void;
@@ -2848,9 +2848,9 @@ unsafe extern "system" {
         context: cl_context,
         ptr: *const c_void,
         param_name: cl_mem_info_intel,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clSetKernelArgMemPointerINTEL(
@@ -2863,8 +2863,8 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         dst_ptr: *mut c_void,
         pattern: *const c_void,
-        pattern_size: size_t,
-        size: size_t,
+        pattern_size: usize,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -2875,7 +2875,7 @@ unsafe extern "system" {
         blocking: cl_bool,
         dst_ptr: *mut c_void,
         src_ptr: *const c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -2884,7 +2884,7 @@ unsafe extern "system" {
     pub fn clEnqueueMemAdviseINTEL(
         command_queue: cl_command_queue,
         ptr: *const c_void,
-        size: size_t,
+        size: usize,
         advice: cl_mem_advice_intel,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -2895,7 +2895,7 @@ unsafe extern "system" {
 pub type clEnqueueMigrateMemINTEL_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
     ptr: *const c_void,
-    size: size_t,
+    size: usize,
     flags: cl_mem_migration_flags,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
@@ -2911,7 +2911,7 @@ unsafe extern "system" {
     pub fn clEnqueueMigrateMemINTEL(
         command_queue: cl_command_queue,
         ptr: *const c_void,
-        size: size_t,
+        size: usize,
         flags: cl_mem_migration_flags,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
@@ -2924,7 +2924,7 @@ pub type clEnqueueMemsetINTEL_t = unsafe extern "C" fn(
     command_queue: cl_command_queue,
     dst_ptr: *mut c_void,
     value: cl_int,
-    size: size_t,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -2941,7 +2941,7 @@ unsafe extern "system" {
         command_queue: cl_command_queue,
         dst_ptr: *mut c_void,
         value: cl_int,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -2959,7 +2959,7 @@ pub type clCreateBufferWithPropertiesINTEL_t = unsafe extern "C" fn(
     context: cl_context,
     properties: *const cl_mem_properties_intel,
     flags: cl_mem_flags,
-    size: size_t,
+    size: usize,
     host_ptr: *mut c_void,
     errcode_ret: *mut cl_int,
 ) -> cl_mem;
@@ -2976,7 +2976,7 @@ unsafe extern "system" {
         context: cl_context,
         properties: *const cl_mem_properties_intel,
         flags: cl_mem_flags,
-        size: size_t,
+        size: usize,
         host_ptr: *mut c_void,
         errcode_ret: *mut cl_int,
     ) -> cl_mem;
@@ -2998,7 +2998,7 @@ pub type clEnqueueReadHostPipeINTEL_t = unsafe extern "C" fn(
     pipe_symbol: *const c_char,
     blocking_read: cl_bool,
     ptr: *mut c_void,
-    size: size_t,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -3011,7 +3011,7 @@ pub type clEnqueueWriteHostPipeINTEL_t = unsafe extern "C" fn(
     pipe_symbol: *const c_char,
     blocking_write: cl_bool,
     ptr: *const c_void,
-    size: size_t,
+    size: usize,
     num_events_in_wait_list: cl_uint,
     event_wait_list: *const cl_event,
     event: *mut cl_event,
@@ -3031,7 +3031,7 @@ unsafe extern "system" {
         pipe_symbol: *const c_char,
         blocking_read: cl_bool,
         ptr: *mut c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -3043,7 +3043,7 @@ unsafe extern "system" {
         pipe_symbol: *const c_char,
         blocking_write: cl_bool,
         ptr: *const c_void,
-        size: size_t,
+        size: usize,
         num_events_in_wait_list: cl_uint,
         event_wait_list: *const cl_event,
         event: *mut cl_event,
@@ -3063,7 +3063,7 @@ pub const CL_MEM_FORCE_HOST_MEMORY_INTEL: cl_mem_flags = 1 << 20;
 
 pub type cl_command_queue_capabilities_intel = cl_bitfield;
 
-pub const CL_QUEUE_FAMILY_MAX_NAME_SIZE_INTEL: size_t = 64;
+pub const CL_QUEUE_FAMILY_MAX_NAME_SIZE_INTEL: usize = 64;
 
 #[repr(C)]
 #[derive(Debug, Copy, Clone)]
@@ -3129,9 +3129,9 @@ pub type clGetImageRequirementsInfoEXT_t = unsafe extern "C" fn(
     image_format: *const cl_image_format,
     image_desc: *const cl_image_desc,
     param_name: cl_image_requirements_info_ext,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetImageRequirementsInfoEXT_fn = Option<clGetImageRequirementsInfoEXT_t>;
 
@@ -3149,9 +3149,9 @@ unsafe extern "system" {
         image_format: *const cl_image_format,
         image_desc: *const cl_image_desc,
         param_name: cl_image_requirements_info_ext,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 }
 
@@ -3170,9 +3170,9 @@ pub const CL_ICDL_VENDOR: cl_icdl_info = 4;
 
 pub type clGetICDLoaderInfoOCLICD_t = unsafe extern "C" fn(
     param_name: cl_icdl_info,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetICDLoaderInfoOCLICD_fn = Option<clGetICDLoaderInfoOCLICD_t>;
 
@@ -3184,9 +3184,9 @@ pub type clGetICDLoaderInfoOCLICD_fn = Option<clGetICDLoaderInfoOCLICD_t>;
 unsafe extern "system" {
     pub fn clGetICDLoaderInfoOCLICD(
         param_name: cl_icdl_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 }
 

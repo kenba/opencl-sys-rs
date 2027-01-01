@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2026 Via Technology Ltd.
+// Copyright (c) 2022-2027 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -37,7 +37,8 @@
 //! C source files instead of [bindgen](https://rust-lang.github.io/rust-bindgen/)
 //! output files to ease maintenance.
 //!
-//! The library is declared [no_std](https://docs.rust-embedded.org/book/intro/no-std.html).
+//! The library is declared [no_std](https://docs.rust-embedded.org/book/intro/no-std.html)
+//! and has no dependencies.
 //!
 //! ## Use
 //!
@@ -74,8 +75,6 @@
 //! `OpenCL` and the `OpenCL` logo are trademarks of Apple Inc. used under license by Khronos.
 
 #![no_std]
-
-extern crate libc;
 
 // Corresponds to opencl.h
 mod cl;

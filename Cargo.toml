@@ -6,7 +6,7 @@ description = "OpenCL C FFI bindings for the Rust programming language."
 documentation = "https://docs.rs/opencl-sys/"
 repository = "https://github.com/kenba/opencl-sys-rs"
 readme = "README.md"
-keywords = ["opencl", "gpu", "gpgpu", "ffi", "api"]
+keywords = ["opencl", "gpu", "gpgpu", "ffi", "api", "no-dependencies"]
 categories = ["api-bindings", "asynchronous", "external-ffi-bindings", "no-std"]
 license = "Apache-2.0"
 edition = "2024"
@@ -74,9 +74,6 @@ cl_ext_buffer_device_address = []
 cl_loader_layers = []
 cl_img_cancel_command = []
 cl_qcom_perf_hint = []
-
-[dependencies]
-libc = "0.2"
 
 [lints.clippy]
 enum_glob_use = "deny"

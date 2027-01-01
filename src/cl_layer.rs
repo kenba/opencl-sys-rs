@@ -1,4 +1,4 @@
-// Copyright (c) 2023-2026 Via Technology Ltd.
+// Copyright (c) 2023-2027 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -19,7 +19,7 @@
 pub use crate::cl::cl_properties;
 pub use crate::cl_icd::cl_icd_dispatch;
 use crate::cl_platform::{cl_int, cl_uint};
-use libc::{c_void, size_t};
+use core::ffi::c_void;
 
 // extension names
 pub const CL_LOADER_LAYERS_EXTENSION_NAME: &str = "cl_loader_layers";
@@ -37,9 +37,9 @@ pub const CL_LAYER_PROPERTIES_LIST_END: cl_layer_properties = 0;
 
 pub type clGetLayerInfo_t = unsafe extern "C" fn(
     param_name: cl_layer_info,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetLayerInfo_fn = Option<clGetLayerInfo_t>;
 
@@ -76,9 +76,9 @@ pub type pfn_clDeinitLayer = clDeinitLayer_t;
 unsafe extern "system" {
     pub fn clGetLayerInfo(
         param_name: cl_layer_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clInitLayer(

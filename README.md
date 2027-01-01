@@ -30,7 +30,7 @@ output files to ease maintenance.
 bindgen ../OpenCL-Headers/CL/opencl.h -o opencl.rs -- -I ../OpenCL-Headers
 ```
 
-The library is declared [no_std](https://docs.rust-embedded.org/book/intro/no-std.html).
+The library is declared [no_std](https://docs.rust-embedded.org/book/intro/no-std.html) and has no dependencies.
 
 ## Use
 

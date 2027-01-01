@@ -1,4 +1,4 @@
-// Copyright (c) 2022-2026 Via Technology Ltd.
+// Copyright (c) 2022-2027 Via Technology Ltd.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -21,7 +21,7 @@ use crate::cl::{
     cl_command_queue, cl_context, cl_context_properties, cl_event, cl_mem, cl_mem_flags,
     cl_mem_object_type,
 };
-use libc::{c_void, size_t};
+use core::ffi::c_void;
 
 use crate::cl_platform::{cl_int, cl_uint};
 
@@ -65,9 +65,9 @@ pub const CL_GL_NUM_SAMPLES: cl_gl_texture_info = 0x2012;
 pub type clGetGLContextInfoKHR_t = unsafe extern "C" fn(
     properties: *const cl_context_properties,
     param_name: cl_gl_context_info,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetGLContextInfoKHR_fn = Option<clGetGLContextInfoKHR_t>;
 
@@ -107,9 +107,9 @@ pub type clGetGLObjectInfo_fn = Option<clGetGLObjectInfo_t>;
 pub type clGetGLTextureInfo_t = unsafe extern "C" fn(
     memobj: cl_mem,
     param_name: cl_gl_texture_info,
-    param_value_size: size_t,
+    param_value_size: usize,
     param_value: *mut c_void,
-    param_value_size_ret: *mut size_t,
+    param_value_size_ret: *mut usize,
 ) -> cl_int;
 pub type clGetGLTextureInfo_fn = Option<clGetGLTextureInfo_t>;
 
@@ -208,9 +208,9 @@ unsafe extern "system" {
     pub fn clGetGLTextureInfo(
         memobj: cl_mem,
         param_name: cl_gl_texture_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clEnqueueAcquireGLObjects(
@@ -309,9 +309,9 @@ unsafe extern "system" {
     pub fn clGetGLContextInfoKHR(
         properties: *const cl_context_properties,
         param_name: cl_gl_context_info,
-        param_value_size: size_t,
+        param_value_size: usize,
         param_value: *mut c_void,
-        param_value_size_ret: *mut size_t,
+        param_value_size_ret: *mut usize,
     ) -> cl_int;
 
     pub fn clCreateEventFromGLsyncKHR(
